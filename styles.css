@@ -323,7 +323,7 @@ body[data-active-view="index"] .pill-btn:hover {
 .view-index .view-inner,
 .view-store .view-inner {
   justify-content: flex-start;
-  padding-top: 22px;
+  padding-top: 14px;
 }
 
 /* Folio Sheet Reveal Stagger */
@@ -870,17 +870,17 @@ html[lang="en"] .section-title {
 .catalog-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 9px;
 }
 
 .catalog-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 12px 15px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   transition: border-color var(--ease);
 }
 
@@ -915,10 +915,10 @@ html[lang="en"] .section-title {
 .store-bottom-row {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   align-items: flex-start;
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
 }
 
