@@ -1,0 +1,2 @@
+# Clean SPA / fallback routes if needed
+https://www.agentry.space/* https://agentry.space/:splat 301!
