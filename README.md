@@ -1,32 +1,8 @@
-# agentry.space
+# agentry.space — AI Atelier
 
-Landing page for **Agentry** (`agentry.space`) — the unified space connecting AI agents, digital tools, and project subdomains, featuring a preview of the upcoming AI Tools Store.
+Editorial landing page and curated store preview for **Agentry** (`agentry.space`), redesigned using the **AI Atelier** design language:
 
-## Design System — Style #04 (Soft Neumorphism · Extruded UI)
-
-| Token | Value |
-|---|---|
-| Surface | `#E4EAF2` (Cool Alabaster) |
-| Highlight | `#FFFFFF` |
-| Shadow | `#ADB9CC` |
-| Primary Text | `#2B394B` |
-| Active Accent | `#4A6CF7` (Royal Blue) |
-| Extruded Shadow | `-6px -6px 14px #FFFFFF, 6px 6px 14px #ADB9CC` |
-| Inset Shadow | `inset -6px -6px 14px #FFFFFF, inset 6px 6px 14px #ADB9CC` |
-| Radius (Cards / Buttons / Circles) | `22px` / `12px` / `50%` |
-| Typography | `Tajawal` (AR/EN UI) + `Space Mono` (numbers, versions, subdomains) |
-| Motion DNA | `160ms ease-out` tactile shadow inversion |
-
-## Features
-
-- Full Arabic (RTL) & English (LTR) switching with persistent preference.
-- Accessible high-contrast `#4A6CF7` CTAs and explicit `:focus-visible` focus rings.
-- Filterable ecosystem subdomain directory (`Live` / `Coming Soon`).
-- Interactive AI Tools Store preview with concave email waitlist form.
-- Zero external runtime dependencies — instant load on Cloudflare Pages.
-
-## Local Preview
-
-```bash
-python3 -m http.server 8080
-```
+- **80% Style #45 (Editorial Boutique Commerce):** warm ivory paper `#F5F1EB`, clean `#FFFFFF` / `#FAF7F2` surfaces with `1px` hairlines, deep burgundy `#4A1216` / `#6E1D24` pill CTAs and dark numbered index (`01–05`), golden amber `#D49A3A` accents.
+- **20% Style #32 (Hand-Drawn Ink Accents):** subtle `0.04` notebook grid in the hero background, `stroke-dashoffset` animated ink SVG arrows, and a soft amber marker highlight under one headline keyword.
+- **Typography:** `Tajawal` (AR/EN RTL/LTR) + `Instrument Serif` (editorial display italic) + `Space Mono` (numbers, versions, subdomains).
+- **Zero bloat:** no WebGL/Three.js, no neumorphic shadows, no wobbly borders.
