@@ -1,21 +1,26 @@
 (() => {
   'use strict';
 
+  const VIEWS = ['cover', 'index', 'store', 'access'];
+
   const I18N = {
     ar: {
       pageTitle: 'Agentry — مرسم وكلاء الذكاء الاصطناعي والأدوات الرقمية',
       skip: 'تخطّ إلى المحتوى الرئيسي',
-      navEcosystem: 'النطاقات',
-      navStore: 'المتجر',
-      navJoin: 'قائمة الإطلاق',
-      heroBadge: 'AI ATELIER · v2.0',
+      statusShort: 'ONLINE',
+      dockCover: 'المرسم',
+      dockIndex: 'النطاقات',
+      dockStore: 'المتجر',
+      dockAccess: 'الإطلاق',
+      heroBadge: 'AI ATELIER · v2.1',
       heroMeta: 'متجر أدوات ووكلاء منتقى',
       heroTitleHtml:
         'مرسم موحّد لوكلاء <span class="marker-highlight">الذكاء الاصطناعي</span> والأدوات الرقمية',
       heroSubtitle:
-        'تجمع Agentry مشاريعنا في بوابة تحريرية واحدة عبر خمسة نطاقات فرعية، وتفتح قريباً متجراً متخصصاً للأدوات والوكلاء المفحوصين الجاهزين للعمل.',
+        'تجمع Agentry مشاريعنا في أربع شاشات تحريرية مستقلة عبر خمسة نطاقات فرعية، وتفتح قريباً متجراً متخصصاً لأدوات الوكلاء المفحوصة.',
       ctaExplore: 'استعرض النطاقات 01–05',
       ctaStore: 'معاينة المتجر',
+      ctaEarlyAccess: 'انضم لقائمة الإطلاق',
       inkHeroNoteHtml:
         'إصدار Q1 المنتظر: <span class="mono ink-domain">store.agentry.space</span>',
       featureCardTitle: 'متجر أدوات الوكلاء المنتقى',
@@ -41,14 +46,12 @@
       catWorkflows: 'أتمتة',
       storeNote: 'جميع الأدوات تُفحص مصدرياً قبل إدراجها في المتجر',
       waitlistTitle: 'كن أول من يدخل المرسم عند الإطلاق',
-      waitlistDesc: 'سجّل بريدك الإلكتروني لنرسل لك تنبيهاً واحداً فور فتح متجر أدوات Agentry.',
+      waitlistDesc: 'سجّل بريدك الإلكتروني لنرسل لك تنبيهاً واحداً فور فتح متجر أدوات Agentry ودعوات الوصول المبكر.',
       emailLabel: 'البريد الإلكتروني',
       waitlistBtn: 'إشعارني عند الإطلاق',
       waitlistNote: 'بدون رسائل مزعجة — تحديث واحد فقط عند الإطلاق.',
       waitlistInvalid: 'يرجى إدخال بريد إلكتروني صحيح.',
       waitlistSuccess: 'تم حفظ بريدك محلياً في قائمة الإطلاق:',
-      footerTagline: 'مرسم تحريري هادئ لوكلاء الذكاء الاصطناعي وأدواته.',
-      footerStatus: 'جميع الأنظمة جاهزة',
       toastPrefix: 'النطاق',
       toastSoon: 'قيد التجهيز وسيُطلق قريباً.',
       toastLang: 'تم التحويل إلى العربية (RTL)',
@@ -56,17 +59,20 @@
     en: {
       pageTitle: 'Agentry — AI Atelier & Curated Agent Tools',
       skip: 'Skip to main content',
-      navEcosystem: 'Subdomains',
-      navStore: 'Store',
-      navJoin: 'Waitlist',
-      heroBadge: 'AI ATELIER · v2.0',
+      statusShort: 'ONLINE',
+      dockCover: 'Atelier',
+      dockIndex: 'Index',
+      dockStore: 'Store',
+      dockAccess: 'Access',
+      heroBadge: 'AI ATELIER · v2.1',
       heroMeta: 'Curated tools & agents storefront',
       heroTitleHtml:
         'A Quiet Atelier for <span class="marker-highlight">AI Agents</span> &amp; Digital Craft',
       heroSubtitle:
-        'Agentry brings our projects together under five organized subdomains and prepares a curated marketplace of verified, ready-to-run agent tools.',
+        'Agentry brings our projects into four independent editorial views across five subdomains and prepares a curated tools marketplace.',
       ctaExplore: 'Browse Index 01–05',
       ctaStore: 'Preview Store',
+      ctaEarlyAccess: 'Join Launch List',
       inkHeroNoteHtml:
         'Upcoming Q1 launch: <span class="mono ink-domain">store.agentry.space</span>',
       featureCardTitle: 'Curated AI Tools Store',
@@ -98,8 +104,6 @@
       waitlistNote: 'No spam — one launch update only.',
       waitlistInvalid: 'Please enter a valid email address.',
       waitlistSuccess: 'Saved locally to the launch list:',
-      footerTagline: 'An editorial atelier for AI agents and focused digital tools.',
-      footerStatus: 'All systems ready',
       toastPrefix: 'Subdomain',
       toastSoon: 'is in preparation and launches soon.',
       toastLang: 'Switched to English (LTR)',
@@ -215,17 +219,21 @@
   let lang = localStorage.getItem('agentry_lang') || 'ar';
   let activeFilter = 'all';
   let activeCategory = 'agents';
+  let activeView = 'cover';
+  let isTransitioning = false;
   let toastTimer = null;
 
   const listEl = document.getElementById('subdomains-list');
   const storeGridEl = document.getElementById('store-grid');
   const langBtn = document.getElementById('lang-toggle');
-  const menuBtn = document.getElementById('menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
   const toastEl = document.getElementById('toast');
+  const curtainEl = document.getElementById('curtain');
+  const dockIndicator = document.getElementById('dock-indicator');
+  const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
   const waitlistForm = document.getElementById('waitlist-form');
   const waitlistEmail = document.getElementById('waitlist-email');
   const waitlistFeedback = document.getElementById('waitlist-feedback');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function showToast(message) {
     if (!toastEl) return;
@@ -234,7 +242,73 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 3000);
+    }, 2800);
+  }
+
+  function positionDockIndicator() {
+    if (!dockIndicator) return;
+    const activeBtn = dockBtns.find((btn) => btn.getAttribute('data-nav') === activeView);
+    if (!activeBtn) return;
+    dockIndicator.style.width = `${activeBtn.offsetWidth}px`;
+    dockIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  }
+
+  function setActiveViewDOM(viewName) {
+    activeView = viewName;
+    document.body.setAttribute('data-active-view', viewName);
+
+    VIEWS.forEach((name) => {
+      const el = document.getElementById(`view-${name}`);
+      if (!el) return;
+      const isTarget = name === viewName;
+      el.hidden = !isTarget;
+      el.classList.toggle('is-active', isTarget);
+      if (isTarget) {
+        const scroller = el.querySelector('.view-scroll');
+        if (scroller) scroller.scrollTop = 0;
+      }
+    });
+
+    dockBtns.forEach((btn) => {
+      const isTarget = btn.getAttribute('data-nav') === viewName;
+      btn.classList.toggle('is-active', isTarget);
+      if (isTarget) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+
+    requestAnimationFrame(positionDockIndicator);
+  }
+
+  function navigateTo(target, { updateHash = true, instant = false } = {}) {
+    if (!VIEWS.includes(target)) target = 'cover';
+    if (target === activeView && !instant) return;
+    if (isTransitioning) return;
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+      history.pushState(null, '', `#${target}`);
+    }
+
+    if (instant || reducedMotion.matches || !curtainEl) {
+      setActiveViewDOM(target);
+      return;
+    }
+
+    isTransitioning = true;
+    curtainEl.classList.remove('is-exiting');
+    void curtainEl.offsetWidth;
+    curtainEl.classList.add('is-entering');
+
+    setTimeout(() => {
+      setActiveViewDOM(target);
+      curtainEl.classList.remove('is-entering');
+      void curtainEl.offsetWidth;
+      curtainEl.classList.add('is-exiting');
+
+      setTimeout(() => {
+        curtainEl.classList.remove('is-exiting');
+        isTransitioning = false;
+      }, 420);
+    }, 340);
   }
 
   function applyStaticTranslations() {
@@ -253,6 +327,8 @@
       const key = el.getAttribute('data-i18n-html');
       if (dict[key]) el.innerHTML = dict[key];
     });
+
+    requestAnimationFrame(positionDockIndicator);
   }
 
   function renderSubdomains() {
@@ -266,16 +342,13 @@
       .map((item) => {
         const copy = item[lang];
         const isLive = item.status === 'live';
-        const badgeLabel = isLive ? dict.badgeLive : dict.badgeSoon;
-        const actionLabel = isLive ? dict.actionVisit : dict.actionPreview;
-
         return `
           <li class="index-row">
             <span class="index-num" aria-hidden="true">${item.index}</span>
             <div class="index-main">
               <div class="index-domain-line">
                 <span class="index-domain mono">${item.subdomain}</span>
-                <span class="status-tag mono ${isLive ? 'live' : 'soon'}">${badgeLabel}</span>
+                <span class="status-tag mono ${isLive ? 'live' : 'soon'}">${isLive ? dict.badgeLive : dict.badgeSoon}</span>
               </div>
               <h3 class="index-title">${copy.title}</h3>
               <p class="index-desc">${copy.desc}</p>
@@ -283,7 +356,7 @@
             <div class="index-right">
               <span class="index-ver mono">${item.version}</span>
               <button type="button" class="index-action" data-subdomain="${item.subdomain}" data-status="${item.status}">
-                ${actionLabel}
+                ${isLive ? dict.actionVisit : dict.actionPreview}
               </button>
             </div>
           </li>
@@ -312,6 +385,23 @@
       .join('');
   }
 
+  // Global delegated navigation (zero scrollIntoView)
+  document.addEventListener('click', (e) => {
+    const navTrigger = e.target.closest('[data-nav]');
+    if (!navTrigger) return;
+    const target = navTrigger.getAttribute('data-nav');
+    if (target) navigateTo(target);
+  });
+
+  // Sync with browser Back / Forward via URL Hash
+  window.addEventListener('hashchange', () => {
+    const hashView = window.location.hash.replace('#', '');
+    navigateTo(VIEWS.includes(hashView) ? hashView : 'cover', { updateHash: false });
+  });
+
+  window.addEventListener('resize', positionDockIndicator, { passive: true });
+
+  // Language switch
   if (langBtn) {
     langBtn.addEventListener('click', () => {
       lang = lang === 'ar' ? 'en' : 'ar';
@@ -323,21 +413,7 @@
     });
   }
 
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.hidden = expanded;
-    });
-
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
-    });
-  }
-
+  // Subdomain filters
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach((b) => {
@@ -351,6 +427,7 @@
     });
   });
 
+  // Subdomain actions -> jump to #access via curtain wipe if soon
   if (listEl) {
     listEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.index-action');
@@ -359,15 +436,15 @@
       const status = btn.getAttribute('data-status');
       const dict = I18N[lang];
       if (status === 'soon') {
-        const wl = document.getElementById('waitlist');
-        if (wl) wl.scrollIntoView({ behavior: 'smooth' });
         showToast(`${dict.toastPrefix} ${domain} ${dict.toastSoon}`);
+        navigateTo('access');
       } else {
         showToast(`${dict.toastPrefix} ${domain} — ${dict.badgeLive}`);
       }
     });
   }
 
+  // Store category tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => {
@@ -381,6 +458,7 @@
     });
   });
 
+  // Waitlist form
   if (waitlistForm && waitlistEmail && waitlistFeedback) {
     const saved = localStorage.getItem('agentry_waitlist_email');
     if (saved) waitlistEmail.value = saved;
@@ -405,10 +483,15 @@
     });
   }
 
+  // Init
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   applyStaticTranslations();
   renderSubdomains();
   renderStoreGrid();
+
+  const initialHash = window.location.hash.replace('#', '');
+  setActiveViewDOM(VIEWS.includes(initialHash) ? initialHash : 'cover');
+  setTimeout(positionDockIndicator, 80);
 })();
