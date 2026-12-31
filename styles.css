@@ -1366,6 +1366,7 @@ body[data-active-view="index"] .dock-btn.is-active {
 .st-swatches i { flex: 1; display: block; }
 
 /* Style Detail Modal */
+.sm-backdrop[hidden] { display: none !important; }
 .sm-backdrop {
   position: fixed; inset: 0; z-index: 320; background: rgba(20, 16, 14, 0.58);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
