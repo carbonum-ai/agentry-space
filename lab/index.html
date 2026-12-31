@@ -571,6 +571,7 @@
 
       <div class="top-icons">
         <button type="button" id="lang-toggle" class="icon-btn mono">EN</button>
+        <a href="https://agentry.space/#catalog" class="icon-btn hide-xs">50</a>
         <a href="../#store" class="icon-btn hide-xs">Store ↗</a>
       </div>
     </header>
@@ -1321,6 +1322,41 @@
           renderPreview();
         }
       });
+
+      // Load style directly from URL query params (from #catalog "Try in Lab")
+      (function applyUrlStyle() {
+        const qp = new URLSearchParams(window.location.search);
+        const cleanHex = (v) => {
+          if (!v) return null;
+          const h = v.startsWith('#') ? v : '#' + v;
+          return /^#[0-9a-fA-F]{6}$/.test(h) ? h.toUpperCase() : null;
+        };
+        const bg = cleanHex(qp.get('bg'));
+        const surface = cleanHex(qp.get('surface'));
+        const accent = cleanHex(qp.get('accent'));
+        const ink = cleanHex(qp.get('ink'));
+        const border = cleanHex(qp.get('border'));
+        const muted = cleanHex(qp.get('muted'));
+        const name = qp.get('name');
+        const num = qp.get('num');
+        const rad = parseInt(qp.get('radius') || '', 10);
+        if (bg || surface || accent || ink) {
+          state = {
+            ...state,
+            id: 'custom',
+            num: num ? `#${num}` : 'CAT',
+            label_en: name || state.label_en,
+            label_ar: name || state.label_ar,
+            bg: bg || state.bg,
+            surface: surface || state.surface,
+            accent: accent || state.accent,
+            ink: ink || state.ink,
+            border: border || state.border,
+            muted: muted || state.muted,
+            radius: Number.isFinite(rad) ? Math.min(28, Math.max(0, rad)) : state.radius,
+          };
+        }
+      })();
 
       renderAll();
       runRtlScan();

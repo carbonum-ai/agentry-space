@@ -1,0 +1,2464 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-31",
+  "totalStyles": 50,
+  "freeCount": 5,
+  "freeIds": [
+    "01",
+    "13",
+    "22",
+    "31",
+    "47"
+  ],
+  "samplePdfAr": "./assets/catalog/UI-UX-Catalog-Sample-AR.pdf",
+  "samplePdfEn": "./assets/catalog/UI-UX-Catalog-Sample-EN.pdf",
+  "families": [
+    {
+      "id": "materials",
+      "num": "01",
+      "range": "01–10",
+      "titleAr": "الخامات والواقعية الملموسة",
+      "titleEn": "Tactile & Material Realism",
+      "accent": "#E85D2A"
+    },
+    {
+      "id": "swiss",
+      "num": "02",
+      "range": "11–20",
+      "titleAr": "البساطة والطباعة السويسرية",
+      "titleEn": "Minimalism & Swiss Typography",
+      "accent": "#D9231A"
+    },
+    {
+      "id": "tech",
+      "num": "03",
+      "range": "21–30",
+      "titleAr": "التقنية والبيانات والخيال العلمي",
+      "titleEn": "Tech, Data & Sci-Fi",
+      "accent": "#2563EB"
+    },
+    {
+      "id": "bold",
+      "num": "04",
+      "range": "31–40",
+      "titleAr": "الجرأة والتمرد والتعبير البصري",
+      "titleEn": "Bold, Rebel & Expressive",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": "sector",
+      "num": "05",
+      "range": "41–50",
+      "titleAr": "الهويات القطاعية والعضوية الحديثة",
+      "titleEn": "Industry & Modern Organic",
+      "accent": "#0F766E"
+    }
+  ],
+  "styles": [
+    {
+      "num": "01",
+      "page": 3,
+      "slug": "01-tactile-industrial",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الصناعي الملموس",
+      "nameEn": "Tactile Industrial",
+      "essence": "جوهر النمط واجهة تُعامَل كجهاز مادي دقيق من الألمنيوم المؤكسد والمطاط المطفي؛ كل زر له سماكة، وصوت ضغطة متخيّل، وإشارة ضوئية حقيقية.",
+      "colors": {
+        "bg": "#DFDDD6",
+        "surface": "#ECEAE3",
+        "ink": "#1D1C19",
+        "accent": "#FF5A1F",
+        "border": "#B8B4AA"
+      },
+      "swatches": [
+        {
+          "hex": "#DFDDD6",
+          "nameAr": "الخلفية (ألمنيوم)"
+        },
+        {
+          "hex": "#ECEAE3",
+          "nameAr": "السطح (لوحة)"
+        },
+        {
+          "hex": "#1D1C19",
+          "nameAr": "النص (جرافيت)"
+        },
+        {
+          "hex": "#FF5A1F",
+          "nameAr": "التمييز (إشارة)"
+        },
+        {
+          "hex": "#B8B4AA",
+          "nameAr": "الحدود (حفر)"
+        }
+      ],
+      "radius": "12px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بأوزان واضحة ومقطوعة. الإنجليزي والأرقام: Space Mono لعرض القراءات والعدادات بمحاذاة دقيقة.",
+      "guide": {
+        "whenToUse": "تطبيقات الصوت والموسيقى، أدوات المطورين والـ IoT ، لوحات التحكم بالأجهزة، الحاسبات المتخصصة، ومواقع عرض المنتجات الهندسية.",
+        "strengths": "هوية فريدة يصعب تقليدها أو نسيانها، استجابة حسية فورية تشعر المستخدم بالتحكم الدقيق، وتفريق واضح بين حالات العناصر.",
+        "warning": ""
+      },
+      "locked": false,
+      "skillPrompt": "Use Style #01 (Tactile Industrial / Field Hardware): anodized warm-gray aluminum #DFDDD6 surface, matte graphite #1D1C19 controls, signal orange #FF5A1F accents, recessed olive LCD #2D3628 inputs, concentric radii (12/9/7px), beveled top specular + crisp mechanical press feedback, Space Mono + Cairo RTL."
+    },
+    {
+      "num": "02",
+      "page": 4,
+      "slug": "02-spatial-glass",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الزجاجي المكاني",
+      "nameEn": "Spatial Glass (visionOS)",
+      "essence": "نوافذ زجاجية مصنفرة تطفو في فضاء ضوئي عميق، تعكس ألوان الخلفية بنعومة وتستقبل حافة إضاءة علوية دقيقة تشعر بالعمق والهواء.",
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#0F172A",
+        "ink": "#F4F7FF",
+        "accent": "#60A5FA",
+        "border": "#888888"
+      },
+      "swatches": [
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0F172A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4F7FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#60A5FA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#888888",
+          "nameAr": "ثانوي"
+        }
+      ],
+      "radius": "18px",
+      "fonts": "العربي: Tajawal / Cairo بأوزان متوسطة وسميكة تمنع تآكل الحروف فوق الزجاج. الأرقام والبيانات: Space Mono بوضوح عالٍ.",
+      "guide": {
+        "whenToUse": "تطبيقات الواقع المكاني، مشغّلات الوسائط والموسيقى، لوحات النظام، أدوات الإنتاجية الحديثة، وعروض المنتجات التقنية الفاخرة.",
+        "strengths": "إحساس فوري بالحداثة والرحابة البصرية، انسجام سلس مع الصور والخلفيات المتغيرة، وتدرج عمق طبيعي بدون خطوط قاسية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "03",
+      "page": 5,
+      "slug": "03-warm-skeuomorphism",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الدافئ الملموس",
+      "nameEn": "Warm Skeuomorphism",
+      "essence": "جماليات الآلات الحرفية الدافئة: نحاس مصقول، خشب الجوز، جلد مخيط، وظلال دافئة تمنح الواجهة روح المقتنيات اليدوية الأصيلة.",
+      "colors": {
+        "bg": "#8C5A2B",
+        "surface": "#9A6E3A",
+        "ink": "#1F120A",
+        "accent": "#C89B4D",
+        "border": "#FBF3E4"
+      },
+      "swatches": [
+        {
+          "hex": "#8C5A2B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#9A6E3A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1F120A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C89B4D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FBF3E4",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بدرجة تباين مريحة للعين. اللاتيني: Instrument Serif Italic لإحساس الكلاسيكية الحرفية مع Space Mono للمؤقتات.",
+      "guide": {
+        "whenToUse": "تطبيقات القهوة المختصة والمطبخ، أدوات المؤقتات والبودكاست، دفاتر اليوميات الرقمية، ومتاجر الحرف والمنتجات الجلدية.",
+        "strengths": "دفء عاطفي فوري يبني الألفة والثقة، تجربة ملموسة مريحة، وتميّز واضح وسط موجة الواجهات المسطّحة الباردة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "04",
+      "page": 6,
+      "slug": "04-soft-neumorphism",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "النيومورفيزم الناعم",
+      "nameEn": "Soft Neumorphism",
+      "essence": "سطح واحد متصل ومنحوت بالضوء والظل؛ ترتفع الأزرار للخارج وتغوص حقول الإدخال للداخل بلا حدود صلبة أو فواصل حادة.",
+      "colors": {
+        "bg": "#46576E",
+        "surface": "#4A6CF7",
+        "ink": "#E4EAF2",
+        "accent": "#FFFFFF",
+        "border": "#2B394B"
+      },
+      "swatches": [
+        {
+          "hex": "#46576E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#4A6CF7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E4EAF2",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2B394B",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: Tajawal لإحساسه الهندسي الناعم، مع Space Mono لدرجات الحرارة والمقاييس بدقة بصرية عالية.",
+      "guide": {
+        "whenToUse": "أجهزة المنزل الذكي، منظمات الحرارة، مشغّلات الموسيقى الهادئة، وتطبيقات الصحة والقياس ذات العناصر القليلة.",
+        "strengths": "مظهر مستقبلي نظيف ومريح للعين، إحساس فريد بالهدوء والوحدة البصرية، وخلوّ كامل من ضجيج الألوان.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "05",
+      "page": 7,
+      "slug": "05-claymorphism",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الطين ثلاثي الأبعاد",
+      "nameEn": "Claymorphism 3D",
+      "essence": "أشكال منتفخة ناعمة تشبه الصلصال المطفي أو الحلوى ثلاثية الأبعاد؛ زوايا دائرية سخية وظلال داخلية سميكة تمنح بهجة ودفئاً فورياً.",
+      "colors": {
+        "bg": "#8E6EFF",
+        "surface": "#413266",
+        "ink": "#56C2A8",
+        "accent": "#FF8A6B",
+        "border": "#6E5F96"
+      },
+      "swatches": [
+        {
+          "hex": "#8E6EFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#413266",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#56C2A8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FF8A6B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#6E5F96",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "9px",
+      "fonts": "العربي: Cairo Black / Tajawal ExtraBold بامتلاء بصري يناسب الكتل المنتفخة، مع Space Mono لنقاط المكافآت.",
+      "guide": {
+        "whenToUse": "التطبيقات التعليمية والترفيهية، منصات الأطفال، تتبّع العادات والمكافآت، وصفحات الهبوط الودودة للعملات والمنتجات الإبداعية.",
+        "strengths": "جاذبية عاطفية عالية، مظهر مرح يشجّع التفاعل والنقر، وتميّز واضح في لقطات العرض التسويقية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "06",
+      "page": 8,
+      "slug": "06-zen-paper",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الورق الياباني",
+      "nameEn": "Zen Paper",
+      "essence": "سكينة الورق غير المبيّض وحبر السومي الأسود وختم هانكو قرمزي وحيد؛ جمال ينبع من الفراغ المتنفس وهدوء الخامة الطبيعية.",
+      "colors": {
+        "bg": "#7B7062",
+        "surface": "#B5382A",
+        "ink": "#6E6254",
+        "accent": "#F2ECE1",
+        "border": "#FAF6EF"
+      },
+      "swatches": [
+        {
+          "hex": "#7B7062",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#B5382A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#6E6254",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F2ECE1",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FAF6EF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic بأوزان هادئة مريحة للقراءة الطويلة، مع Instrument Serif Italic للعناوين الشاعرية.",
+      "guide": {
+        "whenToUse": "تطبيقات القراءة والتدوين، علامات الشاي والعطور، المنتجعات الهادئة، المعارض الفنية، والمحتوى الثقافي والتأملي.",
+        "strengths": "أعلى مستوى من الراحة البصرية والقراءة المديدة، فخامة هادئة لا تشيخ، وتميّز ثقافي راقٍ بأقل عناصر ممكنة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "07",
+      "page": 9,
+      "slug": "07-dark-titanium",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "المعدن المؤكسد",
+      "nameEn": "Dark Titanium",
+      "essence": "تيتانيوم داكن مصقول بحواف مشطوفة تلتقط ضوءاً فضياً بارداً؛ دقة صناعية فاخرة تشبه الساعات الميكانيكية وأجهزة القياس الاحترافية.",
+      "colors": {
+        "bg": "#94B4D4",
+        "surface": "#8FA5BD",
+        "ink": "#9AB0C8",
+        "accent": "#DCE7F5",
+        "border": "#12151A"
+      },
+      "swatches": [
+        {
+          "hex": "#94B4D4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#8FA5BD",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#9AB0C8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#DCE7F5",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#12151A",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "5px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بخطوط واضحة غير مزخرفة، مع Space Mono لعرض الأرقام والمفاتيح.",
+      "guide": {
+        "whenToUse": "تطبيقات الأمن السيبراني، محافظ التشفير، منتجات الهاردوير الفاخرة، الساعات الذكية، ولوحات التحليل المتقدمة.",
+        "strengths": "إحساس فوري بالثقة والصلابة والفخامة الهندسية، راحة ممتازة للوضع الداكن، وتميّز راقٍ دون صخب نيوني.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "08",
+      "page": 10,
+      "slug": "08-matte-ceramic",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "السيراميك المطفي",
+      "nameEn": "Matte Ceramic",
+      "essence": "أسطح عاجية ملساء كالبورسلين غير اللامع، تتنفس بهدوء مع لمسة تيراكوتا دافئة وظلال ناعمة للغاية بلا حواف قاسية.",
+      "colors": {
+        "bg": "#B3674A",
+        "surface": "#7B6F65",
+        "ink": "#2F2925",
+        "accent": "#7D7066",
+        "border": "#EFEAE2"
+      },
+      "swatches": [
+        {
+          "hex": "#B3674A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#7B6F65",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2F2925",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#7D7066",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#EFEAE2",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "6px",
+      "fonts": "العربي: Tajawal / IBM Plex Sans Arabic بخطوط دائرية متوازنة، مع Instrument Serif لإحساس الكتالوج الفاخر.",
+      "guide": {
+        "whenToUse": "متاجر الديكور والمنزل، علامات العناية بالبشرة والعطور، المعارض المعمارية، وتطبيقات الصحة والهدوء.",
+        "strengths": "إحساس حسي فائق بالنظافة والرقي، يعرض صور المنتجات بشكل مذهل، ويخلق تجربة تصفح مريحة وغير متعبة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "09",
+      "page": 11,
+      "slug": "09-leather-paper",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الجلد والورق الفاخر",
+      "nameEn": "Leather & Atelier Paper",
+      "essence": "تجليد جلدي فاخر بلون الإسبريسو مع تطريز ذهبي يحيط بورق قطني كريمي؛ هوية تحاكي دور الأزياء والساعات وبطاقات العضوية الخاصة.",
+      "colors": {
+        "bg": "#9A7735",
+        "surface": "#C9A45C",
+        "ink": "#2A1D15",
+        "accent": "#F8F3EA",
+        "border": "#2C211A"
+      },
+      "swatches": [
+        {
+          "hex": "#9A7735",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C9A45C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2A1D15",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F8F3EA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2C211A",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "3px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بتباعد متزن، مع Instrument Serif Italic للأناقة الكلاسيكية.",
+      "guide": {
+        "whenToUse": "الفنادق التراثية، الساعات الفاخرة، بطاقات الدعوة الرقمية، دور الخياطة والعطور، والخدمات المصرفية الخاصة.",
+        "strengths": "يمنح شعوراً فورياً بالندرة والأصالة والترف الكلاسيكي، ويخلق إطاراً بصرياً فريداً ومميزاً للعلامات الراقية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "10",
+      "page": 12,
+      "slug": "10-liquid-glass",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "الزجاج البلوري السائل",
+      "nameEn": "Liquid Glass",
+      "essence": "أسطح زجاجية حية عالية الانكسار تلمع بأطياف ضوئية قزحية وحواف بلورية مضيئة تشبه قطرات الماء فوق لوح زجاجي صافٍ.",
+      "colors": {
+        "bg": "#6366F1",
+        "surface": "#475D87",
+        "ink": "#2E3E5C",
+        "accent": "#4F46E5",
+        "border": "#EAF3FF"
+      },
+      "swatches": [
+        {
+          "hex": "#6366F1",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#475D87",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2E3E5C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#4F46E5",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#EAF3FF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "6px",
+      "fonts": "العربي: Cairo / Tajawal بتباين داكن واضح فوق البلور، مع Space Mono لعرض الزمن والمقاييس.",
+      "guide": {
+        "whenToUse": "تطبيقات الموسيقى والإبداع، المنتجات التقنية الحديثة، الواجهات الاستعراضية التفاعلية، ومنصات الذكاء الاصطناعي المستقبلية.",
+        "strengths": "مظهر عصري مبهر ومفعَم بالحياة، يلفت الانتباه فوراً ويبرز تطور العلامة التقني وذوقها البصري.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "11",
+      "page": 13,
+      "slug": "11-swiss-editorial",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "التحريري السويسري الحركي",
+      "nameEn": "Kinetic Swiss Editorial",
+      "essence": "صرامة الشبكة الرياضية السويسرية بزوايا حادة ( 0px )، وتباين أسود وأبيض جريء، ولمسة أحمر قرمزي تحكم الإيقاع والتراتب الطباعي.",
+      "colors": {
+        "bg": "#D9231A",
+        "surface": "#F7F7F4",
+        "ink": "#FFFFFF",
+        "accent": "#0B0B0A",
+        "border": "#D8D8D2"
+      },
+      "swatches": [
+        {
+          "hex": "#D9231A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F7F7F4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0B0B0A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#D8D8D2",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "0px",
+      "fonts": "العربي: Cairo Black للعناوين العملاقة مع IBM Plex Sans Arabic للنصوص. الإنجليزي: Instrument Serif Italic مع Space Mono للأرقام المرجعية.",
+      "guide": {
+        "whenToUse": "",
+        "strengths": "",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "12",
+      "page": 14,
+      "slug": "12-linear-functional",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "المينيماليزم الوظيفي",
+      "nameEn": "Linear Functionalism",
+      "essence": "دقة هندسية داكنة بأقل قدر من التشتيت؛ حدود شعرية 1px ، اختصارات لوحة مفاتيح، وتباين صارم يجعل العمل اليومي أسرع وأهدأ.",
+      "colors": {
+        "bg": "#09090B",
+        "surface": "#111114",
+        "ink": "#EDEDEF",
+        "accent": "#5E6AD2",
+        "border": "#27272A"
+      },
+      "swatches": [
+        {
+          "hex": "#09090B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#111114",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#EDEDEF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#5E6AD2",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#27272A",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "1px",
+      "fonts": "العربي: IBM Plex Sans Arabic بوضوح رقمي ممتاز في المقاسات الصغيرة. الإنجليزي والأرقام: Space Mono للمعرفات والاختصارات.",
+      "guide": {
+        "whenToUse": "أدوات إدارة المشاريع، تطبيقات الـ SaaS للمطورين، لوحات المراقبة السريعة، ومحررات الأكواد والوثائق التقنية.",
+        "strengths": "كثافة معلوماتية عالية بدون فوضى، سهولة مسح بصري فائقة، ومظهر تقني احترافي يحبه المطورون وفرق المنتجات.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "13",
+      "page": 15,
+      "slug": "13-bento-grid",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "شبكة البنتو",
+      "nameEn": "Bento Grid",
+      "essence": "",
+      "colors": {
+        "bg": "#A1A5AE",
+        "surface": "#D2FF4C",
+        "ink": "#F4F5F7",
+        "accent": "#FFFFFF",
+        "border": "#141517"
+      },
+      "swatches": [
+        {
+          "hex": "#A1A5AE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#D2FF4C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4F5F7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#141517",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "2px",
+      "fonts": "العربي: Cairo Bold / IBM Plex Sans Arabic مع أرقام ضخمة بـ Space Mono لملء الخلايا القيادية.",
+      "guide": {
+        "whenToUse": "صفحات استعراض الميزات (مثل Apple وVercel)، لوحات المعلومات الشخصية، والبورتفوليو الإبداعي الحديث.",
+        "strengths": "يستوعب معلومات متباينة في شاشة واحدة، يخلق إيقاعاً بصرياً جذاباً، وسهل التحويل لشاشات الهاتف.",
+        "warning": ""
+      },
+      "locked": false,
+      "skillPrompt": "Use Style #13 (Bento Grid): clean off-white canvas #F4F5F7, asymmetric modular rounded tiles (16px radius, 10px gap), high-contrast hero cells (#141517 dark, #D2FF4C lime, #4F46E5 indigo), one clear metric/idea per tile, Cairo RTL + Space Mono."
+    },
+    {
+      "num": "14",
+      "page": 16,
+      "slug": "14-flat-2",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "المسطّح الحديث",
+      "nameEn": "Flat 2.0",
+      "essence": "تطوّر التصميم المسطّح بإضافة ظلال دقيقة جداً وحدود واضحة وألوان وظيفية صريحة؛ أسلوب قياسي للوضوح وسهولة التعلّم الفوري.",
+      "colors": {
+        "bg": "#94A3B8",
+        "surface": "#2563EB",
+        "ink": "#10B981",
+        "accent": "#F8FAFC",
+        "border": "#FFFFFF"
+      },
+      "swatches": [
+        {
+          "hex": "#94A3B8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2563EB",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#10B981",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F8FAFC",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Tajawal لقراءة فورية على كل الشاشات، مع Space Mono للأرقام والنسب.",
+      "guide": {
+        "whenToUse": "منصات التعليم، تطبيقات الأعمال والـ SaaS ، البوابات الحكومية الحديثة، وأنظمة إدارة المهام اليومية.",
+        "strengths": "أعلى قابلية وصول وتعلّم للمستخدم العادي، خفيف جداً على الأداء، وسهل التوسع لمئات الشاشات.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "15",
+      "page": 17,
+      "slug": "15-architectural-minimal",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "المينيمال المعماري",
+      "nameEn": "Architectural Minimal",
+      "essence": "نِسب معمارية هادئة بألوان الحجر الجيري وخطوط التخطيط الشعرية؛ تجعل كل صورة ومشروع يتنفس بوقار صالة عرض هندسية.",
+      "colors": {
+        "bg": "#B8B2A6",
+        "surface": "#ECEAE4",
+        "ink": "#F6F5F1",
+        "accent": "#1F1D1A",
+        "border": "#7D7466"
+      },
+      "swatches": [
+        {
+          "hex": "#B8B2A6",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#ECEAE4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F6F5F1",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1F1D1A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#7D7466",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بأوزان متزنة، مع Instrument Serif لأرقام المشاريع الكبرى.",
+      "guide": {
+        "whenToUse": "مكاتب العمارة والهندسة، التطوير العقاري الفاخر، معارض الأثاث والتصميم الداخلي، وملفات الأعمال الراقية.",
+        "strengths": "يمنح هيبة فكرية وفنية عالية، يجعل الصور الفوتوغرافية بطلة المشهد، وخالٍ من الصرعات العابرة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "16",
+      "page": 18,
+      "slug": "16-kinetic-typography",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "التايبوغرافي الحركي",
+      "nameEn": "Kinetic Typography",
+      "essence": "الخط هنا هو البطل والمشهد والصورة معاً؛ كتل نصية عملاقة تتداخل مع شريط لوني حاد يخلق طاقة فورية تشبه الملصقات الموسيقية المعاصرة.",
+      "colors": {
+        "bg": "#E5FF3B",
+        "surface": "#0D0D0C",
+        "ink": "#141412",
+        "accent": "#F7F7F2",
+        "border": "#3F3F3A"
+      },
+      "swatches": [
+        {
+          "hex": "#E5FF3B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0D0D0C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#141412",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F7F7F2",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#3F3F3A",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "العربي: Cairo Black بضغط سطري مشدود ( line-height: 1.05 )، مع Space Mono لعناصر الترقيم والأشرطة المتحركة.",
+      "guide": {
+        "whenToUse": "المهرجانات الثقافية والموسيقية، إطلاق العلامات الجريئة، صفحات الهبوط الدعائية، ومواقع الوكالات الإبداعية.",
+        "strengths": "خطف فوري للانتباه خلال ثانية واحدة، سرعة تحميل مذهلة لغياب الصور الثقيلة، وشخصية شبابية متقدة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "17",
+      "page": 19,
+      "slug": "17-luxury-magazine",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "المجلة الرقمية الفاخرة",
+      "nameEn": "Luxury Digital Magazine",
+      "essence": "جماليات الدوريات المطبوعة الرفيعة: ورق عاجي دافئ، لمسة نبيذية داكنة، وتوليفة خطوط فنية تجعل القراءة متعة بصرية.",
+      "colors": {
+        "bg": "#1D1816",
+        "surface": "#6E1D2A",
+        "ink": "#5E524C",
+        "accent": "#FBF8F3",
+        "border": "#FFFFFF"
+      },
+      "swatches": [
+        {
+          "hex": "#1D1816",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#6E1D2A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#5E524C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FBF8F3",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "5px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بتباعد أسطر مريح، مع Instrument Serif Italic للعناوين الفرعية الراقية.",
+      "guide": {
+        "whenToUse": "المجلات الثقافية والفنية، المنصات الإخبارية النوعية، مواقع الأزياء والعطور، والتقارير السنوية الفاخرة.",
+        "strengths": "يمنح المحتوى النصي هيبة وجاذبية عالية، يعزّز طول مدة القراءة، ويبرز الصور التحريرية بأناقة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "18",
+      "page": 20,
+      "slug": "18-monochrome-minimal",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "المينيمال أحادي اللون",
+      "nameEn": "Monochrome Minimal",
+      "essence": "انضباط تام بتدرجات الأسود والأبيض والرمادي فقط بدون أي لون آخر؛ كل التراتب البصري يصنعه الوزن والحجم والفراغ.",
+      "colors": {
+        "bg": "#555555",
+        "surface": "#FFFFFF",
+        "ink": "#F5F5F5",
+        "accent": "#666666",
+        "border": "#000000"
+      },
+      "swatches": [
+        {
+          "hex": "#555555",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F5F5F5",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#666666",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#000000",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "6px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بتباين واضح بين العريض والخفيف. الأرقام: Space Mono .",
+      "guide": {
+        "whenToUse": "تطبيقات الملاحظات والكتابة، معارض التصوير الفوتوغرافي، الأزياء الحديثة، وأدوات التركيز العميق.",
+        "strengths": "لا يصطدم أبداً مع ألوان الصور المرفوعة، أسرع نمط في البناء والصيانة، وقيمة جمالية خالدة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "19",
+      "page": 21,
+      "slug": "19-math-grid",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "الشبكة الرياضية الصارمة",
+      "nameEn": "Strict Mathematical Grid",
+      "essence": "كل عنصر مضبوط على معادلة رياضية واضحة ووحدة قياس موحّدة ( 4px / 8px ) مع كشف خطوط الشبكة كجزء من الجمال البصري.",
+      "colors": {
+        "bg": "#93C5FD",
+        "surface": "#94A3B8",
+        "ink": "#F3F6FA",
+        "accent": "#FFFFFF",
+        "border": "#0F172A"
+      },
+      "swatches": [
+        {
+          "hex": "#93C5FD",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#94A3B8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F3F6FA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0F172A",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بمحاذاة عمودية دقيقة، مع Space Mono لعرض النسب والأبعاد ( tabular-nums ).",
+      "guide": {
+        "whenToUse": "أنظمة التصميم ( Design Systems )، أدوات الحساب والقياس، التوثيق الهندسي، ومواقع استوديوهات الأرقام.",
+        "strengths": "اتساق بصري مطلق، قابلية قراءة وتنظيم مذهلة للبيانات المركبة، وشخصية عقلانية موثوقة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "20",
+      "page": 22,
+      "slug": "20-high-contrast-editorial",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "التباين العالي التحريري",
+      "nameEn": "High-Contrast Editorial",
+      "essence": "تقسيم صارم بين الأسود القاتم والأبيض الناصع مع شريط تمييز أصفر فاقع؛ مصمّم لتحقيق أعلى وضوح صحفي وسرعة قراءة في العالم الرقمي.",
+      "colors": {
+        "bg": "#CCCCCC",
+        "surface": "#FFFFFF",
+        "ink": "#F4F4F4",
+        "accent": "#0A0A0A",
+        "border": "#FACC15"
+      },
+      "swatches": [
+        {
+          "hex": "#CCCCCC",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4F4F4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0A0A0A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FACC15",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: Cairo Black لعناوين التقارير الصادمة مع IBM Plex Sans Arabic للمتن. الإنجليزي: Instrument Serif Italic .",
+      "guide": {
+        "whenToUse": "الصحافة الاستقصائية، التقارير السنوية، المواقع الإخبارية، ومنصات التوعية وإمكانية الوصول العالية.",
+        "strengths": "أعلى معدل وضوح وقراءة لجميع الفئات، سلطة تحريرية فورية، وتأثير بصري جريء يصعب تجاهله.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "21",
+      "page": 23,
+      "slug": "21-blueprint-hud",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "المخطط الهندسي",
+      "nameEn": "Blueprint HUD",
+      "essence": "ورق الزرقة البروسية الهندسي مع شبكة إحداثيات مزدوجة وخطوط متقطعة ورموز قياس تمنح الواجهة دقة رسوم الـ CAD .",
+      "colors": {
+        "bg": "#60A5FA",
+        "surface": "#93C5FD",
+        "ink": "#BFDBFE",
+        "accent": "#091B36",
+        "border": "#0E274D"
+      },
+      "swatches": [
+        {
+          "hex": "#60A5FA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#93C5FD",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#BFDBFE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#091B36",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0E274D",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بخطوط مستقيمة واضحة، مع Space Mono للإحداثيات والزوايا ومقاييس الرسم.",
+      "guide": {
+        "whenToUse": "أدوات الهندسة والـ CAD ، مواقع الشركات الصناعية والعقارية التقنية، والوثائق المعمارية والروبوتات.",
+        "strengths": "إيحاء فوري بالموثوقية والعمق الهندسي، تباين مريح للعين، وقابلية ممتازة لعرض الرسوم المتجهية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "22",
+      "page": 24,
+      "slug": "22-modern-terminal",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الطرفية الحديثة",
+      "nameEn": "Modern Terminal",
+      "essence": "لغة سطر الأوامر بثوب عصري مرتّب: رموز ASCII ، ألوان حالة فورية، وسرعة قراءة استثنائية للمطورين وعمليات التشغيل.",
+      "colors": {
+        "bg": "#FF5F56",
+        "surface": "#FFBD2E",
+        "ink": "#27C93F",
+        "accent": "#34D399",
+        "border": "#FBBF24"
+      },
+      "swatches": [
+        {
+          "hex": "#FF5F56",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFBD2E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#27C93F",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#34D399",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FBBF24",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic للواجهات المرافقة، مع هيمنة كاملة لـ Space Mono في الأوامر والسجلات والعدادات.",
+      "guide": {
+        "whenToUse": "أدوات الـ DevOps ، منصات السحابة والـ API ، لوحات مراقبة الخوادم، ومواقع المطورين المستقلين.",
+        "strengths": "يعكس مصداقية تقنية عالية فوراً، خفيف جداً على الأداء، ومألوف بشكل طبيعي لجمهور المهندسين.",
+        "warning": ""
+      },
+      "locked": false,
+      "skillPrompt": "Use Style #22 (Modern Terminal): carbon CLI surface #0B0E11/#11161C, macOS/tmux window bar, emerald #34D399 & amber #FBBF24 ANSI accents, dashed dividers, crisp 4-7px radii, Space Mono + IBM Plex Sans Arabic."
+    },
+    {
+      "num": "23",
+      "page": 25,
+      "slug": "23-refined-cyberpunk",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "سايبر بانك الراقي",
+      "nameEn": "Refined Cyberpunk",
+      "essence": "مستقبلية ناضجة بزوايا مشطوفة 45° ولمسات نيون جراحية محسوبة (ماجنتا وسماوي) بدون فوضى لونية مبتذلة.",
+      "colors": {
+        "bg": "#00E5FF",
+        "surface": "#C5BEDA",
+        "ink": "#FF78B4",
+        "accent": "#0A0912",
+        "border": "#12101E"
+      },
+      "swatches": [
+        {
+          "hex": "#00E5FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C5BEDA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FF78B4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0A0912",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#12101E",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black لعناوين حادة هندسية، مع Space Mono لعناوين البروتوكولات والبيانات الحية.",
+      "guide": {
+        "whenToUse": "منصات الألعاب الإلكترونية والـ Esports ، مؤتمرات الأمن السيبراني، والموسيقى الإلكترونية الحديثة.",
+        "strengths": "طاقة بصرية آسرة وتميّز شبابي طاغٍ مع الحفاظ على الرقي عبر تقنين النيون واستخدام زوايا نظيفة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "24",
+      "page": 26,
+      "slug": "24-dot-matrix",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الأسلوب النقطي",
+      "nameEn": "Dot-Matrix (Nothing)",
+      "essence": "تزاوج بين بساطة الأبيض والأسود وتصاميم مصفوفة النقاط ( Dot-Matrix ) مع نقطة حمراء وحيدة تعرّف هوية العلامة من النظرة الأولى.",
+      "colors": {
+        "bg": "#D71921",
+        "surface": "#AAAAAA",
+        "ink": "#888888",
+        "accent": "#F2F2F0",
+        "border": "#FFFFFF"
+      },
+      "swatches": [
+        {
+          "hex": "#D71921",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#AAAAAA",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#888888",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F2F2F0",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بوضوح هندسي نظيف، مع Space Mono ورسوم Dot-Matrix للأرقام والأيقونات.",
+      "guide": {
+        "whenToUse": "تطبيقات السماعات والأجهزة الذكية، ودجات الطقس والساعة، ومنتجات التقنية الاستهلاكية المتمردة.",
+        "strengths": "بصمة بصرية فورية عالية التذكّر، بساطة منعشة، وتفرّد صناعي بدون تعقيد رسومي ثقيل.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "25",
+      "page": 27,
+      "slug": "25-aerospace-telemetry",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "لوحة قيادة الفضاء",
+      "nameEn": "Aerospace Telemetry",
+      "essence": "واجهات المهمات الحرجة المستلهمة من قمرات المركبات الحديثة: حلقات قياس دقيقة، ألوان إنذار واضحة، وصفر غموض بصري.",
+      "colors": {
+        "bg": "#38BDF8",
+        "surface": "#1E2C42",
+        "ink": "#FFFFFF",
+        "accent": "#8CA3BE",
+        "border": "#22C55E"
+      },
+      "swatches": [
+        {
+          "hex": "#38BDF8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1E2C42",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#8CA3BE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#22C55E",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بوضوح قراءة سريع من مسافة، مع Space Mono للعدادات والسرعات.",
+      "guide": {
+        "whenToUse": "لوحات تتبّع الطيران والمسيّرات، السيارات الكهربائية، مراكز العمليات، وأنظمة مراقبة الطاقة والأساطيل.",
+        "strengths": "قراءة فائقة السرعة في الظروف الحرجة، فصل تام بين الطبيعي والتحذيري، ومظهر تقني فائق الرصانة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "26",
+      "page": 28,
+      "slug": "26-retro-crt",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الرترو المستقبلي",
+      "nameEn": "Retro-Futuristic CRT",
+      "essence": "حنين شاشات الـ CRT الكهرمانية بخطوط المسح الأفقية ( scanlines ) وإطار الشاشة المقعّر ووهج الفوسفور الدافئ.",
+      "colors": {
+        "bg": "#D99616",
+        "surface": "#FFB000",
+        "ink": "#C98F24",
+        "accent": "#0E0A04",
+        "border": "#1B1712"
+      },
+      "swatches": [
+        {
+          "hex": "#D99616",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFB000",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C98F24",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0E0A04",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1B1712",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بتباين عالٍ على الخلفية الكهرمانية الداكنة، مع Space Mono للأوامر والمؤشرات.",
+      "guide": {
+        "whenToUse": "ألعاب الـ Indie ، أدوات الموسيقى التناظرية، معارض تاريخ الحوسبة، والمواقع القصصية التفاعلية.",
+        "strengths": "هوية عاطفية آسرة لا تُنسى، دفء لوني مريح مقارنة بالأخضر الصارخ، وروح إبداعية مرحة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "27",
+      "page": 29,
+      "slug": "27-optical-hologram",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الهولوغرام الضوئي",
+      "nameEn": "Optical Hologram",
+      "essence": "طبقات إسقاط ضوئي شبه شفافة تلمع بانكسار طيفي سماوي وبنفسجي ومجسمات سلكية ثلاثية الأبعاد تطفو فوق خلفية كونية عميقة.",
+      "colors": {
+        "bg": "#67E8F9",
+        "surface": "#22D3EE",
+        "ink": "#C084FC",
+        "accent": "#34D399",
+        "border": "#FFFFFF"
+      },
+      "swatches": [
+        {
+          "hex": "#67E8F9",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#22D3EE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C084FC",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#34D399",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / Tajawal بوضوح ساطع فوق الإسقاط، مع Space Mono لإحداثيات العمق والمحاور.",
+      "guide": {
+        "whenToUse": "منصات الذكاء الاصطناعي، عروض الواقع المختلط، متاحف العلوم المستقبلية، وتطبيقات التصوّر ثلاثي الأبعاد.",
+        "strengths": "إبهار بصري مستقبلي راقٍ، عمق طبقي مدهش، ويُبرز الأفكار التقنية المبتكرة بجاذبية عالية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "28",
+      "page": 30,
+      "slug": "28-clinical-monitor",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "شاشات القياس الطبي",
+      "nameEn": "Clinical / Lab Monitor",
+      "essence": "نظافة مخبرية فائقة ودقة قياس حيوية: أبيض معقّم، فيروزي طبي، ومؤشرات إنذار حمراء صريحة لقراءة النتائج بلا أي لبس.",
+      "colors": {
+        "bg": "#0D9488",
+        "surface": "#5EEAD4",
+        "ink": "#FB7185",
+        "accent": "#2DD4BF",
+        "border": "#99D6CF"
+      },
+      "swatches": [
+        {
+          "hex": "#0D9488",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#5EEAD4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FB7185",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2DD4BF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#99D6CF",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic لتمييز الأرقام والحروف بدقة تامة، مع Space Mono لنتائج التحاليل والوحدات.",
+      "guide": {
+        "whenToUse": "تطبيقات الصحة الرقمية، المختبرات الطبية، أجهزة القياس الحيوية، ومنصات السجلات السريرية.",
+        "strengths": "يبني الثقة والطمأنينة الفورية، يقلّل الأخطاء البشرية، ويوازن بين راحة الوضع النهاري ودقة الموجات.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "29",
+      "page": 31,
+      "slug": "29-ide-aesthetic",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الكود الحي",
+      "nameEn": "IDE Aesthetic",
+      "essence": "جماليات بيئات التطوير الحديثة: تبويبات ملفات، أرقام أسطر، وتلوين برمجي متناغم يحوّل المحتوى التقني لتجربة مألوفة ومحبّبة.",
+      "colors": {
+        "bg": "#6D7894",
+        "surface": "#9ECE6A",
+        "ink": "#7AA2F7",
+        "accent": "#13161F",
+        "border": "#1A1E2B"
+      },
+      "swatches": [
+        {
+          "hex": "#6D7894",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#9ECE6A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#7AA2F7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#13161F",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1A1E2B",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "10px",
+      "fonts": "العربي: IBM Plex Sans Arabic لشرح التوثيق بوضوح، مع Space Mono للأكواد وأرقام الأسطر والتبويبات.",
+      "guide": {
+        "whenToUse": "منصات تعليم البرمجة، توثيق المكتبات والـ SDK ، ساحات تجربة الكود، ومواقع المطورين.",
+        "strengths": "ارتياح بصري طويل الأمد، ألفة فورية للمبرمجين، وسهولة دمج مقاطع الشيفرة داخل الصفحة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "30",
+      "page": 32,
+      "slug": "30-wireframe-luxe",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "الشبكي المتجهي الفاخر",
+      "nameEn": "Wireframe Luxe",
+      "essence": "هندسة سلكية دقيقة بسماكة شعرية 0.8px فوق ورق عاجي نقي مع نقاط ارتكاز ذهبية مطفية تجمع بين التقنية والفخامة.",
+      "colors": {
+        "bg": "#B48A3E",
+        "surface": "#161513",
+        "ink": "#9A732D",
+        "accent": "#6E665B",
+        "border": "#F7F5F0"
+      },
+      "swatches": [
+        {
+          "hex": "#B48A3E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#161513",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#9A732D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#6E665B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F7F5F0",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بوضوح هندسي هادئ، مع Instrument Serif Italic و Space Mono .",
+      "guide": {
+        "whenToUse": "شركات التصميم الصناعي، المجوهرات التقنية، معارض الهندسة والعمارة الرقمية، ومواقع الـ Web3 الراقية.",
+        "strengths": "يجمع بين الوضوح التقني والفخامة الفنية النادرة، خفيف جداً بالـ SVG ، ولا يشيخ بصرياً.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "31",
+      "page": 33,
+      "slug": "31-neo-brutalism",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الوحشية الجديدة",
+      "nameEn": "Neo-Brutalism",
+      "essence": "حدود سوداء سميكة وظلال صلبة بلا ضبابية ( 4px 4px 0 #000 ) مع ألوان صاخبة مرحة تكسر رتابة القوالب المهذّبة.",
+      "colors": {
+        "bg": "#0D0D0D",
+        "surface": "#FFF3C4",
+        "ink": "#FF6B9D",
+        "accent": "#38E8FF",
+        "border": "#FFE500"
+      },
+      "swatches": [
+        {
+          "hex": "#0D0D0D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFF3C4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FF6B9D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#38E8FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFE500",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "العربي: Cairo Black بوزن ثقيل وحضور صارخ، مع Space Mono Bold للأسعار والأكواد.",
+      "guide": {
+        "whenToUse": "منصات بيع المنتجات الرقمية، المحافظ الشخصية، الشركات الناشئة المتمردة، ومشاريع المبدعين الشباب.",
+        "strengths": "شخصية مرحة لا تُخطئها العين، وضوح فائق للعناصر القابلة للنقر، وكسر تام لملل التصميم المؤسسي.",
+        "warning": ""
+      },
+      "locked": false,
+      "skillPrompt": "Use Style #31 (Neo-Brutalism): butter yellow #FFF3C4 canvas, thick 2.5px black #0D0D0D borders, hard zero-blur offset shadows (4px 4px 0 #0D0D0D), punchy pink #FF6B9D / cyan #38E8FF / yellow #FFE500 blocks, 0px corners, Cairo Black + Space Mono."
+    },
+    {
+      "num": "32",
+      "page": 34,
+      "slug": "32-hand-drawn",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "المرسوم يدوياً",
+      "nameEn": "Hand-Drawn Doodles",
+      "essence": "حواف عضوية غير منتظمة تشبه الرسم بقلم الحبر فوق دفتر مربّعات مع تظليل ماركر أصفر يضفي دفئاً إنسانياً عفوياً.",
+      "colors": {
+        "bg": "#FF6B6B",
+        "surface": "#E85D5D",
+        "ink": "#FFFFFF",
+        "accent": "#1D2B53",
+        "border": "#FFE66D"
+      },
+      "swatches": [
+        {
+          "hex": "#FF6B6B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E85D5D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1D2B53",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFE66D",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Tajawal / Cairo لمرونتهما الودودة، مع Instrument Serif Italic للعناوين المرسومة.",
+      "guide": {
+        "whenToUse": "أدوات العصف الذهني والسبورات (مثل Excalidraw )، المنصات التعليمية، وتطبيقات التدوين والمذكرات الإبداعية.",
+        "strengths": "يزيل رهبة البرمجيات الرسمية فوراً، يشجع التجربة والخطأ، ويمنح دفئاً بشرياً صادقاً.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "33",
+      "page": 35,
+      "slug": "33-sticker-pop",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "البوب والملصقات",
+      "nameEn": "Collage & Sticker Pop",
+      "essence": "ملصقات مقصوصة بإطارات بيضاء سميكة وزوايا مائلة خفيفة وأشرطة لاصقة تحوّل الشاشة إلى دفتر كولاج شبابي نابض.",
+      "colors": {
+        "bg": "#E0249A",
+        "surface": "#FDE047",
+        "ink": "#34D399",
+        "accent": "#082B1E",
+        "border": "#FF6B2B"
+      },
+      "swatches": [
+        {
+          "hex": "#E0249A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FDE047",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#34D399",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#082B1E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FF6B2B",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black / Tajawal بامتلاء عالٍ، مع Space Mono للتواريخ وأرقام الإصدارات.",
+      "guide": {
+        "whenToUse": "التطبيقات الاجتماعية للجيل الجديد، متاجر الأزياء الشبابية، الفعاليات الفنية، وتطبيقات الموسيقى.",
+        "strengths": "طاقة مرحة معدية، قابلية عالية للمشاركة على السوشيال ميديا، وهوية بصرية محبّبة وفريدة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "34",
+      "page": 36,
+      "slug": "34-modern-y2k",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الـ Y2K العصري",
+      "nameEn": "Modern Y2K",
+      "essence": "تفاؤل الألفية الجديدة بأسلوب متجدّد: تدرجات كروم فضي لامع، أزرار جلّية كبسولية، وأزرق سماوي ووردي لامع بلمسة نجمية.",
+      "colors": {
+        "bg": "#E622B6",
+        "surface": "#94A3B8",
+        "ink": "#CBD5E1",
+        "accent": "#FF8CE8",
+        "border": "#DDE6F2"
+      },
+      "swatches": [
+        {
+          "hex": "#E622B6",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#94A3B8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#CBD5E1",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FF8CE8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#DDE6F2",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black بخطوط مستقبلية عريضة، مع Space Mono لعرض أرقام المسارات والشاشات.",
+      "guide": {
+        "whenToUse": "علامات الأزياء الشبابية، منصات الموسيقى الـ Pop ، تطبيقات الصور والفلاتر، والحملات التفاعلية.",
+        "strengths": "جاذبية فورية لجمهور الـ Gen-Z ، بريق بصري مبهج، وحنين ذكي مطوّر بجودة حديثة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "35",
+      "page": 37,
+      "slug": "35-graphic-comic",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الكوميكس الجرافيكي",
+      "nameEn": "Graphic Comic UI",
+      "essence": "إطارات قصص مصوّرة سميكة بنقاط طباعة Ben-Day Halftone وفقاعات حوار وألوان أولية صارخة تنبض بالحركة والدراما.",
+      "colors": {
+        "bg": "#E62429",
+        "surface": "#FFD600",
+        "ink": "#FFF8E3",
+        "accent": "#0057B8",
+        "border": "#111111"
+      },
+      "swatches": [
+        {
+          "hex": "#E62429",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFD600",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFF8E3",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0057B8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#111111",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black لعناوين الفقاعات الصاخبة، مع Space Mono Bold لأرقام الأعداد والمؤثرات.",
+      "guide": {
+        "whenToUse": "منصات الألعاب والـ Gamification ، تطبيقات القصص والمانغا، تعليم الصغار، والحملات التفاعلية المرحة.",
+        "strengths": "سرد بصري ممتع لا يُمل، توجيه قوي لعين المستخدم من إطار لآخر، وروح إبداعية لافتة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "36",
+      "page": 38,
+      "slug": "36-dark-swiss-brutal",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الوحشية السويسرية الداكنة",
+      "nameEn": "Dark Swiss Brutalism",
+      "essence": "صرامة الشبكة السويسرية مقلوبة إلى ظلام خرساني خام مع حدود بيضاء مكشوفة وبرتقالي سلامة صناعي حاد بلا أي تجميل.",
+      "colors": {
+        "bg": "#FF3B00",
+        "surface": "#080808",
+        "ink": "#101010",
+        "accent": "#F5F5F2",
+        "border": "#40403D"
+      },
+      "swatches": [
+        {
+          "hex": "#FF3B00",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#080808",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#101010",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F5F5F2",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#40403D",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "6px",
+      "fonts": "العربي: Cairo Black بتراص حاد، مع Space Mono Bold للترقيم الصناعي والتواريخ.",
+      "guide": {
+        "whenToUse": "المعارض الفنية الطليعية، علامات الأزياء الـ Streetwear ، الموسيقى الإلكترونية، وأرشيفات العمارة.",
+        "strengths": "هيبة طليعية جريئة وقوية جداً، وضوح تنظيمي صارم، وتفرّد حاد عن التصاميم التقليدية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "37",
+      "page": 39,
+      "slug": "37-aurora-mesh",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "التدرجات الضوئية الحية",
+      "nameEn": "Aurora Mesh",
+      "essence": "أضواء شفق قطبي متعددة البؤر تسبح بسلاسة خلف ألواح داكنة شبه شفافة؛ تمنح الواجهة طاقة عاطفية وحضوراً فنياً حياً.",
+      "colors": {
+        "bg": "#5EEAD4",
+        "surface": "#EEF2FF",
+        "ink": "#FFFFFF",
+        "accent": "#E2E8FF",
+        "border": "#080B1E"
+      },
+      "swatches": [
+        {
+          "hex": "#5EEAD4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#EEF2FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E2E8FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#080B1E",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / Tajawal بوزن متوسط إلى سميك فوق التدرجات، مع Space Mono للمؤشرات.",
+      "guide": {
+        "whenToUse": "منصات الذكاء الاصطناعي، أدوات الموسيقى والتأمل، صفحات إطلاق المنتجات الإبداعية، وتطبيقات الـ SaaS العصرية.",
+        "strengths": "ثراء عاطفي وجمالي فوري دون الحاجة لصور، إحساس بالحداثة والحيوية، وسهولة التخصيص.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "38",
+      "page": 40,
+      "slug": "38-acid-graphics",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الألوان المتصادمة",
+      "nameEn": "Acid Graphics",
+      "essence": "تصادم كهربائي مقصود بين الليموني المشعّ وفوق البنفسجي والأسود القاتم؛ جمالية ملصقات الموسيقى التجريبية والفن الرقمي الثائر.",
+      "colors": {
+        "bg": "#9D00FF",
+        "surface": "#070707",
+        "ink": "#CCFF00",
+        "accent": "#101014",
+        "border": "#F4FFE0"
+      },
+      "swatches": [
+        {
+          "hex": "#9D00FF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#070707",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#CCFF00",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#101014",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4FFE0",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black بتأثير صدمة بصرية، مع Space Mono Bold للأكواد والتوقيتات.",
+      "guide": {
+        "whenToUse": "حفلات الموسيقى الإلكترونية، المعارض الرقمية التجريبية، علامات الأزياء الجريئة، والحملات الفيروسية.",
+        "strengths": "يستحيل مروره مرور الكرام؛ يمنح طاقة ثورية حادة ويثبّت الهوية في الذاكرة خلال لحظات.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "39",
+      "page": 41,
+      "slug": "39-noir-ui",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الطابع السينمائي الداكن",
+      "nameEn": "Noir UI",
+      "essence": "أجواء صالات السينما المظلمة بأشرطة عرض 2.35:1 وإضاءة موضعية قرمزية خافتة وفضي مدخّن يرفع الدراما والغموض.",
+      "colors": {
+        "bg": "#C81E1E",
+        "surface": "#E04F4F",
+        "ink": "#FFFFFF",
+        "accent": "#B8AEA3",
+        "border": "#090808"
+      },
+      "swatches": [
+        {
+          "hex": "#C81E1E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E04F4F",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#B8AEA3",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#090808",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / IBM Plex Sans Arabic بدرجة فضية هادئة غير مبهرة، مع Instrument Serif Italic لعناوين الأفلام.",
+      "guide": {
+        "whenToUse": "منصات بث الأفلام والوثائقيات، مواقع المخرجين والمصورين، المهرجانات السينمائية، والقصص الدرامية.",
+        "strengths": "انغماس عاطفي فوري، إبراز مذهل للفيديو والتصوير، وفخامة ليلية مسرحية يصعب مقاومتها.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "40",
+      "page": 42,
+      "slug": "40-bauhaus-web",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الفن الهندسي",
+      "nameEn": "Bauhaus Web",
+      "essence": "مدرسة باوهاوس الخالدة: الشكل يتبع الوظيفة عبر الدائرة والمثلث والمربع والألوان الأساسية الثلاثة (أحمر، أزرق، أصفر) فوق ورق دافئ.",
+      "colors": {
+        "bg": "#D62828",
+        "surface": "#1D4E89",
+        "ink": "#F7B801",
+        "accent": "#111111",
+        "border": "#D4CFC5"
+      },
+      "swatches": [
+        {
+          "hex": "#D62828",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#1D4E89",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F7B801",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#111111",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#D4CFC5",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black / Tajawal بأبعاد هندسية متناسقة، مع Space Mono للتواريخ والأرقام.",
+      "guide": {
+        "whenToUse": "مدارس التصميم والعمارة، المتاحف، المؤتمرات الإبداعية، ومنصات التعليم الثقافي والفني.",
+        "strengths": "تراث بصري عالمي رفيع لا يشيخ، وضوح هندسي مبهج، وتميّز ثقافي وفني أصيل.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "41",
+      "page": 43,
+      "slug": "41-quiet-luxury",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "الفخامة الهادئة",
+      "nameEn": "Quiet Luxury",
+      "essence": "ثراء بصري يهمس ولا يصرخ: درجات الكشمير والشامبانيا، خطوط شعرية 0.7px ، ومساحات بيضاء سخية تعكس الثقة المطلقة.",
+      "colors": {
+        "bg": "#9C856B",
+        "surface": "#C5B7A7",
+        "ink": "#FAF8F5",
+        "accent": "#F4EFE9",
+        "border": "#241F1C"
+      },
+      "swatches": [
+        {
+          "hex": "#9C856B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#C5B7A7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FAF8F5",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4EFE9",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#241F1C",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بأوزان متوسطة خفيفة، مع Instrument Serif Italic للأناقة التحريرية.",
+      "guide": {
+        "whenToUse": "الفنادق الخمس نجوم، دور المجوهرات والساعات، إدارة الثروات الخاصة، والأزياء الراقية.",
+        "strengths": "يرفع القيمة المدركة للمنتج فوراً دون شعارات ضخمة، ومثالي لعرض التصوير الاحترافي.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "42",
+      "page": 44,
+      "slug": "42-fintech-trust",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "الفينتك والثقة المالية",
+      "nameEn": "Fintech Trust",
+      "essence": "ثقة مصرفية حديثة بأزرق بحري رصين وأخضر نمو موثّق وأرقام متراصة دقيقة تجعل التحويلات والقرارات المالية خالية من القلق.",
+      "colors": {
+        "bg": "#0B2545",
+        "surface": "#A5C0DE",
+        "ink": "#34D399",
+        "accent": "#FFFFFF",
+        "border": "#F4F7FA"
+      },
+      "swatches": [
+        {
+          "hex": "#0B2545",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#A5C0DE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#34D399",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#F4F7FA",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic لوضوحه المصرفي الفائق، مع Space Mono للعملات وأرقام البطاقات.",
+      "guide": {
+        "whenToUse": "البنوك الرقمية، المحافظ الإلكترونية، بوابات الدفع، المحاسبة السحابية، ومنصات الاستثمار.",
+        "strengths": "يبني الثقة الفورية لدى العميل، يقلّل أخطاء إدخال المبالغ، ويُسهّل مراجعة العمليات المالية.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "43",
+      "page": 45,
+      "slug": "43-wellness-organic",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "الصحي الهادئ",
+      "nameEn": "Wellness Organic",
+      "essence": "أشكال حصوية عضوية ناعمة بألوان الميرمية والكتان والطين الدافئ؛ مصمّمة لتهدئة الجهاز العصبي وتشجيع العادات الصحية.",
+      "colors": {
+        "bg": "#3F6B54",
+        "surface": "#213429",
+        "ink": "#5D7466",
+        "accent": "#EFF4EE",
+        "border": "#FAF9F5"
+      },
+      "swatches": [
+        {
+          "hex": "#3F6B54",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#213429",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#5D7466",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#EFF4EE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FAF9F5",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Tajawal / IBM Plex Sans Arabic لليونتهما الهادئة، مع Instrument Serif Italic للعناوين الروحية.",
+      "guide": {
+        "whenToUse": "تطبيقات التأمل والنوم، التغذية واليوغا، العيادات النفسية، ومنتجات العناية الطبيعية والعضوية.",
+        "strengths": "يُشعر المستخدم بالراحة والاحتواء فوراً، يرفع الاستمرارية اليومية، وخالٍ من الضغط النفسي.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "44",
+      "page": 46,
+      "slug": "44-game-hud",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "الألعاب الحديثة",
+      "nameEn": "Modern Game HUD",
+      "essence": "واجهات ألعاب تكتيكية بأشرطة طاقة مائلة وزوايا مشطوفة وألوان رتبة ذهبية وسماوية تُقرأ بطرف العين أثناء اللعب السريع.",
+      "colors": {
+        "bg": "#22D3EE",
+        "surface": "#FBBF24",
+        "ink": "#8BA1B8",
+        "accent": "#0A0D14",
+        "border": "#121824"
+      },
+      "swatches": [
+        {
+          "hex": "#22D3EE",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FBBF24",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#8BA1B8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0A0D14",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#121824",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black لعناوين القوائم الحماسية، مع Space Mono Bold للنقاط ومعدل الإطارات.",
+      "guide": {
+        "whenToUse": "ألعاب الفيديو ومنصات الـ Esports ، تطبيقات البطولات، متاجر عتاد اللاعبين، ولوحات التصنيف التنافسية.",
+        "strengths": "يرفع الحماس والانغماس، يبرز التقدم والرتب بوضوح، ومحبوب فوراً لدى مجتمع اللاعبين.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "45",
+      "page": 47,
+      "slug": "45-boutique-commerce",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "التجارة البوتيكية 3D",
+      "nameEn": "Luxury 3D Editorial Boutique",
+      "essence": "مزج سينمائي بين العاج الدافئ والعنابي الملكي ومجسمات ثلاثية الأبعاد تدور مع التمرير، تحيط بها نصوص دائرية ومعارض مقوّسة.",
+      "colors": {
+        "bg": "#FFFDF8",
+        "surface": "#E5B966",
+        "ink": "#8C4F16",
+        "accent": "#2D090C",
+        "border": "#6E1D24"
+      },
+      "swatches": [
+        {
+          "hex": "#FFFDF8",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E5B966",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#8C4F16",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#2D090C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#6E1D24",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "مزج تحريري حاد بين العريض المكثّف ( Condensed Bold ) والمائل الكلاسيكي ( Italic Serif ) في العنوان نفسه، مع نصوص منحنية عبر SVG textPath .",
+      "guide": {
+        "whenToUse": "دور العطور الفاخرة، المجوهرات، مستحضرات التجميل الراقية، ومتاجر المنتجات البوتيكية ذات القطع المختارة.",
+        "strengths": "يحوّل التسوّق إلى عرض أزياء رقمي لا يُنسى، يرفع معدل التحويل للمنتجات عالية السعر، ويبهر من أول تمريرة.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "46",
+      "page": 48,
+      "slug": "46-playful-edtech",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "التعليم التفاعلي المرح",
+      "nameEn": "Playful EdTech",
+      "essence": "أزرار سميكة مبهجة بحافة سفلية ثلاثية الأبعاد وأشرطة تقدم ومكافآت فورية تحوّل الدراسة والتدريب اليومي إلى عادة ممتعة.",
+      "colors": {
+        "bg": "#0284C7",
+        "surface": "#166534",
+        "ink": "#15803D",
+        "accent": "#22C55E",
+        "border": "#FFFDF5"
+      },
+      "swatches": [
+        {
+          "hex": "#0284C7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#166534",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#15803D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#22C55E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFDF5",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo ExtraBold / Tajawal لقراءة مشرقة وودودة لجميع الأعمار، مع Space Mono للنقاط.",
+      "guide": {
+        "whenToUse": "تطبيقات تعلّم اللغات والبرمجة، المنصات المدرسية، الاختبارات التفاعلية، وتطبيقات بناء العادات.",
+        "strengths": "يرفع معدلات العودة اليومية ( Retention )، يزيل الملل التعليمي، ويشجع النقر والاستكشاف.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "47",
+      "page": 49,
+      "slug": "47-neo-arabic",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "التراث العربي المعاصر",
+      "nameEn": "Neo-Arabic Geometric",
+      "essence": "إعادة قراءة معاصرة للهندسة الإسلامية (النجمة الثمانية والأقواس المعمارية) بألوان الحجر الصحراوي واللازورد الملكي والنحاس المصقول دون مبالغة زخرفية.",
+      "colors": {
+        "bg": "#17375E",
+        "surface": "#B8862D",
+        "ink": "#0F2642",
+        "accent": "#E3BD6B",
+        "border": "#BFD0E6"
+      },
+      "swatches": [
+        {
+          "hex": "#17375E",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#B8862D",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#0F2642",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#E3BD6B",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#BFD0E6",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo Black / IBM Plex Sans Arabic بتماسك هندسي يليق بروح الخط الكوفي المعاصر، مع Instrument Serif .",
+      "guide": {
+        "whenToUse": "المتاحف والمؤسسات الثقافية العربية، الضيافة الفاخرة، العلامات التراثية الحديثة، ومنصات الكتب والخط.",
+        "strengths": "اعتزاز ثقافي عالمي المستوى، تفرّد واضح في السوق العربي، وتوازن مذهل بين الأصالة والحداثة.",
+        "warning": ""
+      },
+      "locked": false,
+      "skillPrompt": "Use Style #47 (Neo-Arabic Geometric): warm desert limestone #F6F0E4/#FCF9F2, deep royal lapis blue #17375E, burnished antique brass #B8862D, restrained SVG 8-point geometric star & pointed arch hairlines, clean 0-5px radii, Cairo + IBM Plex Sans Arabic."
+    },
+    {
+      "num": "48",
+      "page": 50,
+      "slug": "48-scrollytelling",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "السرد بالتمرير",
+      "nameEn": "Editorial Scrollytelling",
+      "essence": "تحويل التمرير إلى تجربة سردية متصلة الفصول: مشاهد ثابتة ( position: sticky ) وشريط تقدّم جانبي يربط القارئ بالقصة.",
+      "colors": {
+        "bg": "#C2410C",
+        "surface": "#B2B6C4",
+        "ink": "#FAF9F6",
+        "accent": "#FFFFFF",
+        "border": "#181A1F"
+      },
+      "swatches": [
+        {
+          "hex": "#C2410C",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#B2B6C4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FAF9F6",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#181A1F",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بتباين واضح بين عنوان الفصل والمتن، مع Instrument Serif للاقتباسات.",
+      "guide": {
+        "whenToUse": "التحقيقات التفاعلية (مثل NYT )، قصص تأسيس الشركات، التقارير السنوية، وعرض المنتجات الرائدة.",
+        "strengths": "أعلى معدل بقاء وتفاعل في الصفحة، يشرح المفاهيم المعقدة خطوة بخطوة، ويصنع تجربة لا تُنسى.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "49",
+      "page": 51,
+      "slug": "49-micro-spatial",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "البطاقات المكانية الدقيقة",
+      "nameEn": "Micro-Spatial Cards",
+      "essence": "طبقات بطاقات متراكبة بعمق 2.5D وانحناءات متمركزة دقيقة ( 18 / 12 / 8px ) تمنح الواجهة جودة هندسية متناهية الصقل.",
+      "colors": {
+        "bg": "#E85D4A",
+        "surface": "#5D6C8A",
+        "ink": "#ECEFF4",
+        "accent": "#FFFFFF",
+        "border": "#35476B"
+      },
+      "swatches": [
+        {
+          "hex": "#E85D4A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#5D6C8A",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#ECEFF4",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#35476B",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "8px",
+      "fonts": "العربي: IBM Plex Sans Arabic / Cairo بتباين واضح، مع Space Mono لعرض الطبقات والمقاييس.",
+      "guide": {
+        "whenToUse": "تطبيقات الإشعارات والـ Toasts (مثل Sonner )، المحافظ الرقمية، تصفح البطاقات، وتطبيقات الهواتف الراقية.",
+        "strengths": "إتقان هندسي ملموس في أصغر التفاصيل، توفير ممتاز لمساحة الشاشة، ومتعة عالية في التفاعل.",
+        "warning": ""
+      },
+      "locked": true
+    },
+    {
+      "num": "50",
+      "page": 52,
+      "slug": "50-ar-overlay",
+      "familyId": "sector",
+      "familyAr": "الهويات القطاعية والعضوية الحديثة",
+      "familyEn": "Industry & Modern Organic",
+      "nameAr": "الواقع المعزز الشفاف",
+      "nameEn": "Transparent AR Overlay",
+      "essence": "طبقة معلومات خفيفة جداً تطفو فوق عدسة الكاميرا الحية: مؤشرات مسافة، دبابيس مكانية، وزوايا عدسة لا تحجب الواقع أبداً.",
+      "colors": {
+        "bg": "#6EE7B7",
+        "surface": "#BAE6FD",
+        "ink": "#34D399",
+        "accent": "#FFFFFF",
+        "border": "#B4CFE2"
+      },
+      "swatches": [
+        {
+          "hex": "#6EE7B7",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#BAE6FD",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#34D399",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "لون"
+        },
+        {
+          "hex": "#B4CFE2",
+          "nameAr": "لون"
+        }
+      ],
+      "radius": "7px",
+      "fonts": "العربي: Cairo / Tajawal بوضوح عالٍ مع هالة خلفية داكنة خفيفة، و Space Mono للمسافات والبوصلة.",
+      "guide": {
+        "whenToUse": "الملاحة الحية بالكاميرا، تجربة الأثاث بالواقع المعزز، أدلة المتاحف السياحية، وتطبيقات القياس والنظارات الذكية.",
+        "strengths": "دمج سحري للمعلومة الرقمية في العالم الحقيقي دون تشويش، وتجربة مستقبلية ملموسة.",
+        "warning": ""
+      },
+      "locked": true
+    }
+  ]
+}

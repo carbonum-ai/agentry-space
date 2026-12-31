@@ -1,10 +1,37 @@
 {
-  "version": "2.0",
+  "version": "3.0",
   "updated": "2026-12-31",
   "storeUrl": "https://store.agentry.space",
   "labUrl": "https://lab.agentry.space",
+  "catalogUrl": "https://agentry.space/#catalog",
   "agensiReferralUrl": "https://www.agensi.io/r/AGENTRYSPACE",
   "products": [
+    {
+      "id": "ui-ux-catalog-vol1",
+      "num": "00",
+      "name": "UI/UX Design Systems Catalog Vol. 1 (50 Styles)",
+      "title_ar": "كتالوك الهويات البصرية وأنماط UI/UX — الجزء الأول (50 نمطاً)",
+      "title_en": "UI/UX Design Systems Catalog Vol. 1 (50 Styles)",
+      "price": 9,
+      "priceLabel": "AR $9 · EN $15 · Pro $19",
+      "priceLabel_ar": "عربي $9 · إنجليزي $15 · برو $19",
+      "tiers": [
+        { "id": "ar", "label_ar": "النسخة العربية (52 صفحة)", "label_en": "AR Edition (52p RTL)", "price": 9 },
+        { "id": "en", "label_ar": "النسخة الإنجليزية (52 صفحة)", "label_en": "EN Edition (52p LTR)", "price": 15 },
+        { "id": "pro", "label_ar": "حزمة Pro الكاملة (AR+EN+كود+مهارات)", "label_en": "Pro Bundle (AR+EN+Tokens+Prompts)", "price": 19 }
+      ],
+      "status": "live",
+      "featured": true,
+      "category": "ui",
+      "categoryLabel": "Flagship · Catalog & Code Pack",
+      "agensiUrl": "https://www.agensi.io/r/AGENTRYSPACE",
+      "samplePdfAr": "./assets/catalog/UI-UX-Catalog-Sample-AR.pdf",
+      "samplePdfEn": "./assets/catalog/UI-UX-Catalog-Sample-EN.pdf",
+      "getlyUrl": "",
+      "waylUrl": "",
+      "description_ar": "50 هوية بصرية كاملة في 52 صفحة + حزمة المطورين (tokens.json، styles.css، Tailwind @theme، و50 مهارة للوكلاء).",
+      "description_en": "50 cohesive anti-slop visual systems (52-page PDF) plus Developer Pack (tokens.json, CSS, Tailwind @theme, and 50 prompts)."
+    },
     {
       "id": "tactile-metaphor-spatial-ui-designer",
       "num": "01",

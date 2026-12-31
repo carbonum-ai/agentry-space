@@ -10,11 +10,11 @@
   <meta property="og:title" content="Agentry — AI Atelier" />
   <meta property="og:description" content="مرسم وكلاء الذكاء الاصطناعي والأدوات الرقمية على agentry.space." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <a href="#stage" class="skip-link" data-i18n="skip">تخطّ إلى المحتوى الرئيسي</a>
@@ -187,6 +187,34 @@
       </div>
     </section>
 
+    <!-- VIEW 3B: #catalog (Interactive 50-Style Catalog) -->
+    <section class="view view-catalog" id="view-catalog" data-view="catalog" aria-labelledby="catalog-title" hidden>
+      <div class="view-scroll">
+        <div class="container view-inner">
+          <div class="section-head folio-item">
+            <div>
+              <p class="section-kicker mono">VOL.01 · 50 SPECIMENS</p>
+              <h2 id="catalog-title" class="section-title" data-i18n="catalogTitle">الكتالوك التفاعلي (50 نمطاً)</h2>
+              <p class="section-desc" data-i18n="catalogDesc">
+                5 أنماط مجانية مفتوحة بالكامل للنسخ والتجربة الفورية في المختبر، و45 نمطاً لمعاينة الهوية والألوان.
+              </p>
+            </div>
+            <div class="cat-sample-links">
+              <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn btn-outline cat-dl-btn mono" dir="ltr">PDF Sample AR ↓</a>
+              <a href="./assets/catalog/UI-UX-Catalog-Sample-EN.pdf" target="_blank" rel="noopener" class="btn btn-burgundy cat-dl-btn mono" dir="ltr">PDF Sample EN ↓</a>
+            </div>
+          </div>
+
+          <div class="cat-toolbar folio-item">
+            <input type="search" id="cat-search" class="atelier-input cat-search" placeholder="ابحث عن نمط أو لون..." aria-label="Search styles" />
+            <div class="cat-filters" id="cat-filters" role="tablist" aria-label="Style families"></div>
+          </div>
+
+          <div class="cat-50-grid folio-item" id="cat-50-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 4: #access (Focused Early Access + Compact Footer) -->
     <section class="view view-access" id="view-access" data-view="access" aria-labelledby="waitlist-title" hidden>
       <div class="view-scroll">
@@ -257,6 +285,9 @@
       <button type="button" class="dock-btn" data-nav="index">
         <span data-i18n="dockIndex">النطاقات</span>
       </button>
+      <button type="button" class="dock-btn" data-nav="catalog">
+        <span data-i18n="dockCatalog">الكتالوك</span>
+      </button>
       <button type="button" class="dock-btn" data-nav="store">
         <span data-i18n="dockStore">المتجر</span>
       </button>
@@ -266,8 +297,22 @@
     </div>
   </nav>
 
+  <!-- Style Specimen Detail Modal -->
+  <div id="style-modal" class="sm-backdrop" role="dialog" aria-modal="true" aria-labelledby="sm-title" hidden>
+    <div class="sm-sheet">
+      <div class="sm-head">
+        <div>
+          <span class="mono sm-fam" id="sm-fam"></span>
+          <h3 class="sm-title" id="sm-title"></h3>
+        </div>
+        <button type="button" class="sm-close" id="sm-close" aria-label="Close">×</button>
+      </div>
+      <div class="sm-body" id="sm-body"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=4" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </body>
 </html>

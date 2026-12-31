@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VIEWS = ['cover', 'index', 'store', 'access'];
+  const VIEWS = ['cover', 'index', 'catalog', 'store', 'access'];
 
   const I18N = {
     ar: {
@@ -10,8 +10,11 @@
       statusShort: 'ONLINE',
       dockCover: 'المرسم',
       dockIndex: 'النطاقات',
+      dockCatalog: 'الكتالوك',
       dockStore: 'المتجر',
       dockAccess: 'الإطلاق',
+      catalogTitle: 'الكتالوك التفاعلي (50 نمطاً)',
+      catalogDesc: '5 أنماط مجانية مفتوحة بالكامل للنسخ والتجربة الفورية في المختبر، و45 نمطاً لمعاينة الهوية والألوان.',
       heroBadge: 'AI ATELIER · v2.1',
       heroMeta: 'متجر أدوات ووكلاء منتقى',
       heroTitleHtml:
@@ -64,8 +67,11 @@
       statusShort: 'ONLINE',
       dockCover: 'Atelier',
       dockIndex: 'Index',
+      dockCatalog: 'Catalog',
       dockStore: 'Store',
       dockAccess: 'Access',
+      catalogTitle: 'Interactive Catalog (50 Styles)',
+      catalogDesc: '5 free unlocked styles ready to copy & launch in the Lab, plus 45 visual identity previews.',
       heroBadge: 'AI ATELIER · v2.1',
       heroMeta: 'Curated tools & agents storefront',
       heroTitleHtml:
@@ -226,6 +232,9 @@
   let activeView = 'cover';
   let isTransitioning = false;
   let toastTimer = null;
+  let catalogData = null;
+  let catFamily = 'all';
+  let catQuery = '';
   let catalogProducts = [
     {
       id: 'tactile-metaphor-spatial-ui-designer',
@@ -299,6 +308,14 @@
 
   const listEl = document.getElementById('subdomains-list');
   const storeGridEl = document.getElementById('store-grid');
+  const catGridEl = document.getElementById('cat-50-grid');
+  const catFiltersEl = document.getElementById('cat-filters');
+  const catSearchEl = document.getElementById('cat-search');
+  const styleModalEl = document.getElementById('style-modal');
+  const smTitleEl = document.getElementById('sm-title');
+  const smFamEl = document.getElementById('sm-fam');
+  const smBodyEl = document.getElementById('sm-body');
+  const smCloseEl = document.getElementById('sm-close');
   const langBtn = document.getElementById('lang-toggle');
   const toastEl = document.getElementById('toast');
   const curtainEl = document.getElementById('curtain');
@@ -529,6 +546,8 @@
       applyStaticTranslations();
       renderSubdomains();
       renderStoreGrid();
+      renderCatalogFilters();
+      renderCatalogGrid();
       showToast(I18N[lang].toastLang);
     });
   }
@@ -615,10 +634,215 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  function hexLuminance(hex) {
+    const c = String(hex || '#FFFFFF').replace('#', '');
+    if (c.length !== 6) return 1;
+    const r = parseInt(c.slice(0, 2), 16) || 0;
+    const g = parseInt(c.slice(2, 4), 16) || 0;
+    const b = parseInt(c.slice(4, 6), 16) || 0;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  function renderCatalogFilters() {
+    if (!catFiltersEl || !catalogData) return;
+    const pills = [
+      { id: 'all', label: lang === 'ar' ? 'الكل (50)' : 'All (50)' },
+      { id: 'free', label: lang === 'ar' ? 'المجانية (5)' : 'Free (5)' },
+      ...catalogData.families.map((f) => ({
+        id: f.id,
+        label: lang === 'ar' ? `${f.num} ${f.titleAr}` : `${f.num} ${f.titleEn}`,
+      })),
+    ];
+    catFiltersEl.innerHTML = pills
+      .map(
+        (p) =>
+          `<button type="button" class="cat-chip${catFamily === p.id ? ' is-active' : ''}" data-fam="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
+      )
+      .join('');
+    if (catSearchEl) {
+      catSearchEl.placeholder = lang === 'ar' ? 'ابحث عن نمط أو لون HEX...' : 'Search style or HEX color...';
+    }
+  }
+
+  function renderCatalogGrid() {
+    if (!catGridEl || !catalogData) return;
+    const q = catQuery.trim().toLowerCase();
+    const list = catalogData.styles.filter((st) => {
+      if (catFamily === 'free' && st.locked) return false;
+      if (catFamily !== 'all' && catFamily !== 'free' && st.familyId !== catFamily) return false;
+      if (!q) return true;
+      const hay = `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${st.familyEn} ${(st.swatches || []).map((s) => s.hex).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+    catGridEl.innerHTML = list
+      .map((st) => {
+        const bg = st.colors.bg || '#FFFFFF';
+        const dark = hexLuminance(bg) < 0.45;
+        const txtColor = dark ? '#F5F1EB' : '#1C1917';
+        const rad = st.radius || '12px';
+        const badge = st.locked
+          ? `<span class="st-badge lock mono">🔒 PRO</span>`
+          : `<span class="st-badge free mono">${lang === 'ar' ? 'مجاني ✓' : 'FREE ✓'}</span>`;
+        const dots = (st.swatches || [])
+          .slice(0, 5)
+          .map((s) => `<i style="background:${escapeHtml(s.hex)};"></i>`)
+          .join('');
+        return `
+          <button type="button" class="st-card" data-style-num="${escapeHtml(st.num)}"
+            style="background:${escapeHtml(bg)};color:${txtColor};border-radius:${escapeHtml(rad)};border-color:${escapeHtml(st.colors.border || 'rgba(0,0,0,0.14)')};">
+            <div class="st-card-top">
+              <span class="st-num mono" dir="ltr">#${escapeHtml(st.num)}</span>
+              ${badge}
+            </div>
+            <h3 class="st-name">${escapeHtml(lang === 'ar' ? st.nameAr : st.nameEn)}</h3>
+            <span class="st-en mono" dir="ltr">${escapeHtml(lang === 'ar' ? st.nameEn : st.nameAr)}</span>
+            <div class="st-swatches">${dots}</div>
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  function closeStyleModal() {
+    if (styleModalEl) styleModalEl.hidden = true;
+  }
+
+  function openStyleModal(num) {
+    if (!styleModalEl || !catalogData) return;
+    const st = catalogData.styles.find((x) => x.num === num);
+    if (!st) return;
+    const title = lang === 'ar' ? `${st.nameAr} (${st.nameEn})` : `${st.nameEn} (${st.nameAr})`;
+    smFamEl.textContent = `#${st.num} · ${lang === 'ar' ? st.familyAr : st.familyEn} · P.${st.page}`;
+    smTitleEl.textContent = title;
+
+    const darkBg = hexLuminance(st.colors.bg) < 0.45;
+    const darkSurf = hexLuminance(st.colors.surface) < 0.45;
+    const surfText = darkSurf ? '#F5F1EB' : '#1C1917';
+    const labUrl = `https://lab.agentry.space/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(st.colors.bg)}&surface=${encodeURIComponent(st.colors.surface)}&accent=${encodeURIComponent(st.colors.accent)}&ink=${encodeURIComponent(st.colors.ink)}&border=${encodeURIComponent(st.colors.border)}&radius=${encodeURIComponent(parseInt(st.radius, 10) || 12)}`;
+
+    const swatchesHtml = (st.swatches || [])
+      .slice(0, 5)
+      .map(
+        (s) => `
+      <button type="button" class="sm-sw" data-copy-hex="${escapeHtml(s.hex)}" title="Copy ${escapeHtml(s.hex)}">
+        <i style="background:${escapeHtml(s.hex)};"></i>
+        <span class="mono" dir="ltr">${escapeHtml(s.hex)}</span>
+      </button>`
+      )
+      .join('');
+
+    const promptSection = !st.locked && st.skillPrompt
+      ? `
+      <div class="sm-prompt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:#D49A3A;" class="mono">
+          <span>AGENT SKILL / PROMPT</span>
+          <span style="color:#34D399;">FREE UNLOCKED</span>
+        </div>
+        <pre class="sm-prompt-code mono">${escapeHtml(st.skillPrompt)}</pre>
+      </div>
+      <div class="sm-actions">
+        <button type="button" class="btn btn-burgundy" id="sm-copy-prompt">${lang === 'ar' ? 'نسخ المهارة' : 'Copy Skill Prompt'}</button>
+        <a href="${escapeHtml(labUrl)}" target="_blank" rel="noopener" class="btn btn-outline">${lang === 'ar' ? 'جرّبه في المختبر ↗' : 'Try in Lab ↗'}</a>
+      </div>`
+      : `
+      <div class="sm-prompt-box">
+        <div style="font-size:0.7rem;color:#D49A3A;" class="mono">AGENT SKILL / PROMPT · PRO</div>
+        <pre class="sm-prompt-code mono sm-locked-blur">Use Style #${escapeHtml(st.num)} (${escapeHtml(st.nameEn)}): tokenized palette, typography scale, motion physics, concentric radii, and RTL/LTR guardrails...</pre>
+        <div class="sm-lock-overlay">
+          <strong style="font-size:0.9rem;">${lang === 'ar' ? '🔒 متاح ضمن الكتالوك الكامل (50 نمطاً)' : '🔒 Included in the Full 50-Style Catalog'}</strong>
+          <button type="button" class="btn btn-burgundy" id="sm-unlock-cta" style="min-height:36px;padding:6px 16px;">${lang === 'ar' ? 'افتح الـ 50 مهارة والكتالوك الكامل' : 'Unlock All 50 Skills & Catalog'}</button>
+        </div>
+      </div>`;
+
+    smBodyEl.innerHTML = `
+      <div class="sm-preview" style="background:${escapeHtml(st.colors.bg)};border-color:${escapeHtml(st.colors.border)};color:${darkBg ? '#F5F1EB' : '#1C1917'};">
+        <div style="background:${escapeHtml(st.colors.surface)};color:${surfText};border:1px solid ${escapeHtml(st.colors.border)};border-radius:${escapeHtml(st.radius || '12px')};padding:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.68rem;margin-bottom:6px;" class="mono">
+            <span style="color:${escapeHtml(st.colors.accent)};font-weight:700;">#${escapeHtml(st.num)}</span>
+            <span style="opacity:0.65;">RADIUS ${escapeHtml(st.radius || '12px')}</span>
+          </div>
+          <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">${escapeHtml(lang === 'ar' ? st.nameAr : st.nameEn)}</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <span style="background:${escapeHtml(st.colors.accent)};color:${hexLuminance(st.colors.accent) < 0.5 ? '#F5F1EB' : '#111827'};padding:5px 12px;border-radius:999px;font-size:0.74rem;font-weight:700;">${lang === 'ar' ? 'زر رئيسي' : 'Primary'}</span>
+            <span style="border:1px solid ${escapeHtml(st.colors.border)};padding:5px 12px;border-radius:999px;font-size:0.74rem;">${lang === 'ar' ? 'ثانوي' : 'Secondary'}</span>
+          </div>
+        </div>
+      </div>
+      <div class="sm-swatches">${swatchesHtml}</div>
+      <div class="sm-guide">
+        ${st.fonts ? `<div><strong>${lang === 'ar' ? 'الخطوط' : 'Typography'}</strong>${escapeHtml(st.fonts)}</div>` : ''}
+        ${st.guide && st.guide.whenToUse ? `<div><strong>${lang === 'ar' ? 'متى أستخدمه؟' : 'When to use'}</strong>${escapeHtml(st.guide.whenToUse)}</div>` : ''}
+        ${st.guide && st.guide.strengths ? `<div><strong>${lang === 'ar' ? 'نقاط القوة' : 'Strengths'}</strong>${escapeHtml(st.guide.strengths)}</div>` : ''}
+      </div>
+      ${promptSection}
+    `;
+
+    smBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
+      b.onclick = async () => {
+        const hx = b.getAttribute('data-copy-hex');
+        try { await navigator.clipboard.writeText(hx); } catch (_) {}
+        showToast(`${lang === 'ar' ? 'تم نسخ اللون' : 'Copied'} ${hx}`);
+      };
+    });
+    const cpBtn = document.getElementById('sm-copy-prompt');
+    if (cpBtn) {
+      cpBtn.onclick = async () => {
+        try { await navigator.clipboard.writeText(st.skillPrompt); } catch (_) {}
+        showToast(lang === 'ar' ? 'تم نسخ المهارة بالكامل' : 'Skill prompt copied');
+      };
+    }
+    const ulBtn = document.getElementById('sm-unlock-cta');
+    if (ulBtn) {
+      ulBtn.onclick = () => { closeStyleModal(); navigateTo('store'); };
+    }
+
+    styleModalEl.hidden = false;
+  }
+
+  async function loadCatalogData() {
+    try {
+      const res = await fetch('./data/catalog.json?v=5', { cache: 'no-store' });
+      if (!res.ok) return;
+      catalogData = await res.json();
+      renderCatalogFilters();
+      renderCatalogGrid();
+    } catch (_) {}
+  }
+
+  if (catFiltersEl) {
+    catFiltersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fam]');
+      if (!btn) return;
+      catFamily = btn.getAttribute('data-fam') || 'all';
+      renderCatalogFilters();
+      renderCatalogGrid();
+    });
+  }
+  if (catSearchEl) {
+    catSearchEl.addEventListener('input', () => {
+      catQuery = catSearchEl.value || '';
+      renderCatalogGrid();
+    });
+  }
+  if (catGridEl) {
+    catGridEl.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-style-num]');
+      if (!card) return;
+      openStyleModal(card.getAttribute('data-style-num'));
+    });
+  }
+  if (smCloseEl) smCloseEl.addEventListener('click', closeStyleModal);
+  if (styleModalEl) {
+    styleModalEl.addEventListener('click', (e) => {
+      if (e.target === styleModalEl) closeStyleModal();
+    });
+  }
+
   applyStaticTranslations();
   renderSubdomains();
   renderStoreGrid();
   loadCatalogProducts();
+  loadCatalogData();
 
   const initialHash = window.location.hash.replace('#', '');
   const isStoreSubdomain = window.location.hostname === 'store.agentry.space';
