@@ -38,7 +38,7 @@
 
   /* Layout */
   --header-h: 62px;
-  --dock-safe: calc(88px + env(safe-area-inset-bottom, 0px));
+  --dock-safe: calc(112px + env(safe-area-inset-bottom, 0px));
   --container-max: 1120px;
 }
 
@@ -239,6 +239,11 @@ body[data-active-view="index"] .system-pill {
   border-radius: 999px;
   background: var(--amber);
   flex-shrink: 0;
+}
+
+.dot-online {
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(29, 110, 73, 0.16);
 }
 
 .pill-btn {
@@ -522,17 +527,16 @@ html[lang="en"] .hero-title {
   position: relative;
   display: inline-block;
   z-index: 1;
-  padding-inline: 2px;
 }
 
 .marker-highlight::after {
   content: '';
   position: absolute;
-  inset-inline: -2px;
-  bottom: 0.08em;
-  height: 0.36em;
-  background: rgba(212, 154, 58, 0.32);
-  border-radius: 3px;
+  inset-inline: -1px;
+  bottom: 0.14em;
+  height: 0.38em;
+  background: rgba(212, 154, 58, 0.34);
+  border-radius: 4px;
   z-index: -1;
 }
 
@@ -673,6 +677,8 @@ html[dir="rtl"] .ink-arrow {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--charcoal);
+  text-align: start;
+  direction: inherit;
 }
 
 /* ==========================================================================
@@ -692,6 +698,14 @@ html[dir="rtl"] .ink-arrow {
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--burgundy-mid);
+  text-align: start;
+  direction: inherit;
+}
+
+.section-kicker.mono {
+  direction: inherit;
+  unicode-bidi: normal;
+  text-align: start;
 }
 
 .kicker-gold {
@@ -873,14 +887,18 @@ html[lang="en"] .section-title {
   gap: 9px;
 }
 
+.view-store .section-head {
+  margin-bottom: 12px;
+}
+
 .catalog-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 12px 15px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   transition: border-color var(--ease);
 }
 
@@ -1203,6 +1221,10 @@ body[data-active-view="index"] .dock-track {
   pointer-events: none;
 }
 
+.dock-indicator.no-anim {
+  transition: none !important;
+}
+
 body[data-active-view="index"] .dock-indicator {
   background: var(--burgundy);
   border-color: transparent;
@@ -1268,7 +1290,13 @@ body[data-active-view="index"] .dock-btn.is-active {
 
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
+  }
+
+  .catalog-card.is-featured {
+    grid-column: 1 / -1;
+    border-color: rgba(74, 18, 22, 0.24);
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF5EC 100%);
   }
 
   .store-bottom-row {
@@ -1336,8 +1364,14 @@ body[data-active-view="index"] .dock-btn.is-active {
 .cat-toolbar { display: grid; gap: 10px; margin-bottom: 14px; }
 .cat-search { min-height: 42px; padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; }
 .cat-filters {
-  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px; padding-inline-end: 24px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 100%);
+}
+html[dir="ltr"] .cat-filters {
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 32px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 32px), transparent 100%);
 }
 .cat-filters::-webkit-scrollbar { display: none; }
 .cat-chip {
@@ -1358,8 +1392,8 @@ body[data-active-view="index"] .dock-btn.is-active {
 .st-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .st-num { font-size: 0.72rem; font-weight: 700; opacity: 0.75; }
 .st-badge { font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
-.st-badge.free { background: rgba(15, 118, 110, 0.16); color: #0F766E; }
-.st-badge.lock { background: rgba(28, 25, 23, 0.12); color: inherit; opacity: 0.85; }
+.st-badge.free { background: rgba(15, 118, 110, 0.18); color: #0B5D56; border: 1px solid rgba(15, 118, 110, 0.28); }
+.st-badge.lock { background: rgba(20, 18, 16, 0.62); color: #F5F1EB; border: 1px solid rgba(255, 255, 255, 0.18); }
 .st-name { margin: 0; font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
 .st-en { font-size: 0.68rem; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-swatches { display: flex; height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); margin-top: auto; }

@@ -127,7 +127,7 @@
     .icon-btn.primary { background: var(--burgundy); color: #F5F1EB; border-color: var(--burgundy); }
     .icon-btn.primary:hover { background: var(--burgundy-mid); color: #F5F1EB; }
     .icon-btn.hide-xs { display: none; }
-    @media (min-width: 420px) { .icon-btn.hide-xs { display: inline-flex; } }
+    @media (min-width: 360px) { .icon-btn.hide-xs { display: inline-flex; padding-inline: 6px; font-size: 0.68rem; } }
 
     /* TOOL 1: DESIGN.md Studio */
     .studio {
@@ -291,7 +291,7 @@
 
     .preview-card {
       width: 100%;
-      max-width: 420px;
+      max-width: clamp(420px, 42vw, 560px);
       min-width: 0;
       position: relative;
       z-index: 2;
@@ -378,9 +378,15 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+    }
+    html[dir="ltr"] .presets-wrap {
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
     }
     .presets-wrap::-webkit-scrollbar { display: none; }
-    .presets-rail { display: flex; flex-wrap: nowrap; gap: 6px; width: max-content; }
+    .presets-rail { display: flex; flex-wrap: nowrap; gap: 6px; width: max-content; padding-inline-end: 16px; }
     .preset-chip {
       display: inline-flex; align-items: center; gap: 5px; height: 29px; padding-inline: 10px;
       border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--surface);
@@ -388,6 +394,7 @@
     }
     .preset-chip.is-active { background: var(--burgundy); color: #F5F1EB; border-color: var(--burgundy); }
     .chip-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+    .preset-chip.is-active .chip-dot { border: 1.5px solid rgba(245, 241, 235, 0.92); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16); }
 
     .insp-tabs {
       display: grid;
@@ -424,6 +431,11 @@
       gap: 8px;
       width: max-content;
       min-width: 100%;
+    }
+    @media (min-width: 960px) {
+      .swatches-scroll { overflow-x: visible; }
+      .swatches-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+      .swatch-btn { min-width: 0; flex: initial; }
     }
     .swatch-btn {
       position: relative;
@@ -586,7 +598,7 @@
           </div>
           <div class="hud-group">
             <button type="button" class="hud-btn mono" id="btn-code">&lt;/&gt;</button>
-            <button type="button" class="hud-btn" id="btn-dl">↓ .md</button>
+            <button type="button" class="hud-btn" id="btn-dl" dir="ltr">↓ .md</button>
             <button type="button" class="hud-btn accent" id="btn-copy"></button>
           </div>
         </div>

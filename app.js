@@ -20,8 +20,9 @@
       heroTitleHtml:
         'مرسم موحّد لوكلاء <span class="marker-highlight">الذكاء الاصطناعي</span> والأدوات الرقمية',
       heroSubtitle:
-        'تجمع Agentry مشاريعنا في أربع شاشات تحريرية مستقلة عبر خمسة نطاقات فرعية، وتفتح قريباً متجراً متخصصاً لأدوات الوكلاء المفحوصة.',
+        'تجمع Agentry مشاريعنا في خمس شاشات تحريرية مستقلة عبر خمسة نطاقات فرعية، وتفتح قريباً متجراً متخصصاً لأدوات الوكلاء المفحوصة.',
       ctaExplore: 'استعرض النطاقات 01–05',
+      ctaExploreHtml: 'النطاقات <span class="mono" dir="ltr">01–05</span>',
       ctaStore: 'معاينة المتجر',
       ctaEarlyAccess: 'انضم لقائمة الإطلاق',
       inkHeroNoteHtml:
@@ -43,10 +44,10 @@
       actionPreview: 'تنبيه',
       actionVisit: 'معاينة',
       storeTitle: 'متجر مهارات Agentry على Agensi',
-      storeDesc: 'الأربع مهارات الرسمية المبنية والمفحوصة أمنياً من Agentry Studio — متاحة ومجدولة للنشر على Agensi.io.',
-      catAll: 'الكل (4)',
+      storeDesc: 'الكتالوك التفاعلي وأربع مهارات رسمية مفحوصة أمنياً من Agentry Studio — متاحة ومجدولة للنشر على Agensi.io.',
+      catAll: 'الكل (5)',
       catUi: 'واجهات وتصميم',
-      catAgents: 'وكلاء وMCP',
+      catAgents: 'وكلاء / MCP',
       ctaOpenLab: 'افتح المختبر المجاني',
       ctaAgensiAll: 'تصفّح على Agensi ↗',
       storeNote: 'جميع المهارات مفحوصة أمنياً مصدرياً على Agensi.io',
@@ -77,8 +78,9 @@
       heroTitleHtml:
         'A Quiet Atelier for <span class="marker-highlight">AI Agents</span> &amp; Digital Craft',
       heroSubtitle:
-        'Agentry brings our projects into four independent editorial views across five subdomains and prepares a curated tools marketplace.',
+        'Agentry brings our projects into five independent editorial views across five subdomains and prepares a curated tools marketplace.',
       ctaExplore: 'Browse Index 01–05',
+      ctaExploreHtml: 'Index <span class="mono" dir="ltr">01–05</span>',
       ctaStore: 'Preview Store',
       ctaEarlyAccess: 'Join Launch List',
       inkHeroNoteHtml:
@@ -100,10 +102,10 @@
       actionPreview: 'Notify',
       actionVisit: 'Preview',
       storeTitle: 'Agentry Skills on Agensi',
-      storeDesc: 'Four official, security-scanned agent skills by Agentry Studio — live and in review on Agensi.io.',
-      catAll: 'All (4)',
+      storeDesc: 'Our interactive catalog and four official, security-scanned agent skills by Agentry Studio — live and in review on Agensi.io.',
+      catAll: 'All (5)',
       catUi: 'UI & Design',
-      catAgents: 'Agents & MCP',
+      catAgents: 'Agents / MCP',
       ctaOpenLab: 'Open Free Lab',
       ctaAgensiAll: 'Browse on Agensi ↗',
       storeNote: 'Every skill passes source security scanning on Agensi.io',
@@ -148,10 +150,10 @@
     {
       index: '04',
       subdomain: 'lab.agentry.space',
-      status: 'soon',
-      version: 'v0.6',
-      ar: { title: 'مختبر التجارب', desc: 'مساحة النماذج الأولية وأدوات التفاعل الحديثة قبل اعتمادها.' },
-      en: { title: 'Agentry Lab', desc: 'Experimental studio for prototyping new interaction patterns before release.' },
+      status: 'live',
+      version: 'v1.0',
+      ar: { title: 'مختبر التجارب', desc: 'مساحة النماذج الأولية ومولّد DESIGN.md وفاحص RTL المباشر.' },
+      en: { title: 'Agentry Lab', desc: 'Interactive DESIGN.md studio and live RTL code inspector.' },
     },
     {
       index: '05',
@@ -162,69 +164,6 @@
       en: { title: 'API Gateway', desc: 'Fast, documented endpoints linking agents to cloud infrastructure.' },
     },
   ];
-
-  const STORE_ITEMS = {
-    agents: [
-      {
-        num: 'A-01',
-        tag: 'v1.0',
-        ar: { name: 'وكيل البحث والتحليل', meta: 'يجمع المصادر ويستخلص تقارير مركزة بدقة عالية.' },
-        en: { name: 'Research Analyst Agent', meta: 'Synthesizes sources into crisp executive briefs.' },
-      },
-      {
-        num: 'A-02',
-        tag: 'v0.9',
-        ar: { name: 'وكيل إطلاق المنتجات', meta: 'يصوغ نصوص صفحات الهبوط وقوائم التحقق قبل النشر.' },
-        en: { name: 'Launch Ops Agent', meta: 'Drafts landing copy and pre-flight QA checklists.' },
-      },
-      {
-        num: 'A-03',
-        tag: 'v1.1',
-        ar: { name: 'وكيل الدعم الثنائي اللغة', meta: 'ينظم الاستفسارات ويجهز ردوداً طبيعية بالعربية والإنجليزية.' },
-        en: { name: 'Bilingual Support Agent', meta: 'Triages inquiries with clear AR/EN responses.' },
-      },
-    ],
-    skills: [
-      {
-        num: 'S-01',
-        tag: 'GRADE A',
-        ar: { name: 'هوية AI Atelier التحريرية', meta: 'متغيرات ألوان وطباعة جاهزة للمتاجر الرقمية الفاخرة.' },
-        en: { name: 'AI Atelier Design System', meta: 'Editorial color tokens and typography scales.' },
-      },
-      {
-        num: 'S-02',
-        tag: 'GRADE A',
-        ar: { name: 'تدقيق إتاحة الوصول', meta: 'فحص التباين WCAG AA، التركيز، ودعم RTL الكامل.' },
-        en: { name: 'Accessibility Audit Kit', meta: 'WCAG AA contrast, focus rings, and RTL checks.' },
-      },
-      {
-        num: 'S-03',
-        tag: 'GRADE A',
-        ar: { name: 'مراجعة التصميم الذاتية', meta: 'قائمة فحص نقدية لاكتشاف وإصلاح عيوب الواجهات قبل النشر.' },
-        en: { name: 'Self-Critique QA Playbook', meta: 'Structured visual review before shipping.' },
-      },
-    ],
-    workflows: [
-      {
-        num: 'W-01',
-        tag: 'CF EDGE',
-        ar: { name: 'نشر مباشر إلى Cloudflare', meta: 'رفع ثابت سريع عبر API بدون اعتماديات ثقيلة.' },
-        en: { name: 'Cloudflare Direct Deploy', meta: 'Zero-bloat edge publishing via official API.' },
-      },
-      {
-        num: 'W-02',
-        tag: 'DNS/TLS',
-        ar: { name: 'مراقبة النطاقات الفرعية', meta: 'تأكيد سلامة السجلات وشهادات HTTPS لكل نطاق.' },
-        en: { name: 'Subdomain Health Monitor', meta: 'Periodic DNS and TLS certificate checks.' },
-      },
-      {
-        num: 'W-03',
-        tag: 'HOOK',
-        ar: { name: 'تنبيهات الإصدارات الجديدة', meta: 'إشعار فوري عند نشر أي أداة أو تحديث في المتجر.' },
-        en: { name: 'Release Alerts Pipeline', meta: 'Instant notifications when catalog items ship.' },
-      },
-    ],
-  };
 
   let lang = localStorage.getItem('agentry_lang') || 'ar';
   let activeFilter = 'all';
@@ -336,12 +275,17 @@
     }, 2800);
   }
 
-  function positionDockIndicator() {
+  function positionDockIndicator(instant = false) {
     if (!dockIndicator) return;
     const activeBtn = dockBtns.find((btn) => btn.getAttribute('data-nav') === activeView);
     if (!activeBtn) return;
+    if (instant) dockIndicator.classList.add('no-anim');
     dockIndicator.style.width = `${activeBtn.offsetWidth}px`;
     dockIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    if (instant) {
+      void dockIndicator.offsetWidth;
+      requestAnimationFrame(() => dockIndicator.classList.remove('no-anim'));
+    }
   }
 
   function setActiveViewDOM(viewName) {
@@ -367,7 +311,21 @@
       else btn.removeAttribute('aria-current');
     });
 
-    requestAnimationFrame(positionDockIndicator);
+    const pdfArBtn = document.getElementById('pdf-btn-ar');
+    const pdfEnBtn = document.getElementById('pdf-btn-en');
+    if (pdfArBtn && pdfEnBtn) {
+      pdfArBtn.classList.toggle('btn-burgundy', lang === 'ar');
+      pdfArBtn.classList.toggle('btn-outline', lang !== 'ar');
+      pdfEnBtn.classList.toggle('btn-burgundy', lang === 'en');
+      pdfEnBtn.classList.toggle('btn-outline', lang !== 'en');
+    }
+
+    const catAllBtn = document.getElementById('store-cat-all');
+    if (catAllBtn) {
+      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
+    }
+
+    requestAnimationFrame(() => positionDockIndicator(true));
   }
 
   function navigateTo(target, { updateHash = true, instant = false } = {}) {
@@ -419,7 +377,21 @@
       if (dict[key]) el.innerHTML = dict[key];
     });
 
-    requestAnimationFrame(positionDockIndicator);
+    const pdfArBtn = document.getElementById('pdf-btn-ar');
+    const pdfEnBtn = document.getElementById('pdf-btn-en');
+    if (pdfArBtn && pdfEnBtn) {
+      pdfArBtn.classList.toggle('btn-burgundy', lang === 'ar');
+      pdfArBtn.classList.toggle('btn-outline', lang !== 'ar');
+      pdfEnBtn.classList.toggle('btn-burgundy', lang === 'en');
+      pdfEnBtn.classList.toggle('btn-outline', lang !== 'en');
+    }
+
+    const catAllBtn = document.getElementById('store-cat-all');
+    if (catAllBtn) {
+      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
+    }
+
+    requestAnimationFrame(() => positionDockIndicator(true));
   }
 
   function renderSubdomains() {
@@ -475,6 +447,10 @@
 
   function renderStoreGrid() {
     if (!storeGridEl) return;
+    const catAllBtn = document.getElementById('store-cat-all');
+    if (catAllBtn) {
+      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
+    }
     const items = catalogProducts.filter((p) =>
       activeCategory === 'all' ? true : p.category === activeCategory
     );
@@ -489,8 +465,9 @@
         const ctaLabel = isLive
           ? (lang === 'ar' ? 'احصل على المهارة ↗' : 'Get Skill ↗')
           : (lang === 'ar' ? 'عرض على Agensi ↗' : 'View on Agensi ↗');
+        const isFeatured = item.featured && item.num === '00';
         return `
-          <article class="catalog-card">
+          <article class="catalog-card${isFeatured ? ' is-featured' : ''}">
             <div class="catalog-card-top">
               <span class="catalog-num mono">${escapeHtml(item.num || '')}</span>
               <span class="badge-amber mono" dir="ltr">${escapeHtml(priceLabel)}</span>
@@ -848,5 +825,13 @@
   const isStoreSubdomain = window.location.hostname === 'store.agentry.space';
   const defaultView = isStoreSubdomain ? 'store' : 'cover';
   setActiveViewDOM(VIEWS.includes(initialHash) ? initialHash : defaultView);
-  setTimeout(positionDockIndicator, 80);
+  positionDockIndicator(true);
+  setTimeout(() => positionDockIndicator(true), 80);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => positionDockIndicator(true));
+  }
+  const dockTrack = document.querySelector('.dock-track');
+  if (dockTrack && 'ResizeObserver' in window) {
+    new ResizeObserver(() => positionDockIndicator(true)).observe(dockTrack);
+  }
 })();
