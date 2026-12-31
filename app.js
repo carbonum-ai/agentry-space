@@ -19,20 +19,20 @@
       accent: '#a78bfa',
       span: 'span-wide',
       status: 'live',
-      statusText: 'LIVE · v3.2.1',
+      statusText: 'LIVE · v3.2.5',
       priceLabel: 'Cloud + Android',
       desc: 'بيئة عمل سحابية وتطبيق Android مستقل لكل وكلاء البرمجة الداعمين لبروتوكول ACP، مع متصفح سحابي حي (CDP + Human Takeover) وربط Phone Intelligence MCP.',
       specs: ['ACP Protocol', 'Live Cloud Browser', 'Android Native', 'MCP Hub'],
       metrics: [
-        { label: 'الإصدار', value: 'v3.2.1' },
+        { label: 'الإصدار', value: 'v3.2.5' },
         { label: 'البروتوكول', value: 'ACP + MCP' },
         { label: 'المنصات', value: 'Web + Kotlin' }
       ],
       command: 'npx carbonum-workspace --acp --browser=cloud --mcp=enabled',
-      primaryUrl: 'https://github.com/carbonum-ai/agentry-space',
-      primaryLabel: 'مستودع Carbonum ↗',
-      secondaryUrl: 'https://www.agensi.io/r/AGENTRYSPACE',
-      secondaryLabel: 'مهارات Carbonum على Agensi ↗',
+      primaryUrl: 'https://carbonum.space',
+      primaryLabel: 'موقع Carbonum الرسمي ↗',
+      secondaryUrl: 'https://github.com/carbonum-ai/carbonum-releases',
+      secondaryLabel: 'إصدارات Carbonum على GitHub ↗',
       keywords: 'carbonum كاربونوم سحابة وكلاء برمجة acp android متصفح سحابي mcp'
     },
     {
@@ -54,10 +54,10 @@
         { label: 'اعتماد LLM', value: '0% (حتمي)' },
         { label: 'التنسيق', value: 'SARIF 2.1' }
       ],
-      command: 'curl -s https://skilltrust.pages.dev/api/v1/transparency.json | jq .',
-      primaryUrl: 'https://skilltrust.pages.dev/?lang=ar',
+      command: 'curl -s https://skilltrust.carbonum.space/api/v1/transparency.json | jq .',
+      primaryUrl: 'https://skilltrust.carbonum.space',
       primaryLabel: 'افتح بوابة SkillTrust ↗',
-      secondaryUrl: 'https://skilltrust.pages.dev/.well-known/agent-card.json',
+      secondaryUrl: 'https://skilltrust.carbonum.space/.well-known/agent-card.json',
       secondaryLabel: 'بطاقة الوكيل JSON ↗',
       keywords: 'skilltrust سكل ترست أمان تدقيق فحص mcp skill.md rug-pull sha256 grade a'
     },
@@ -81,37 +81,13 @@
         { label: 'دقة القواعد', value: 'Deterministic' }
       ],
       command: 'scanzero scan ./skills --strict --fail-on=high --format=sarif',
-      primaryUrl: 'https://skilltrust.pages.dev/?lang=ar',
+      primaryUrl: 'https://skilltrust.carbonum.space',
       primaryLabel: 'عرض تقارير الفحص ↗',
       keywords: 'scanzero سكان زيرو فحص صامت حقن أوامر prompt injection أسرار أمان'
     },
     {
-      id: 'cashvan',
-      num: 'SYS-04',
-      title: 'CashVan',
-      subtitle: 'Smart Field Distribution & Van Sales Suite',
-      category: 'ecosystem',
-      tags: ['ecosystem', 'live'],
-      accent: '#f5b971',
-      span: '',
-      status: 'live',
-      statusText: 'PRODUCTION',
-      priceLabel: 'Field Ops',
-      desc: 'منظومة التوزيع الميداني والمبيعات المباشرة من المركبات (Cash Van): إدارة خطوط السير، جرد الحمولة اللحظي، الفوترة الفورية، ومزامنة المندوبين بدون تعقيد.',
-      specs: ['Offline-First', 'Inventory Sync', 'Instant Receipts', 'Arabic RTL'],
-      metrics: [
-        { label: 'الوضع الميداني', value: 'Offline Ready' },
-        { label: 'الواجهة', value: 'عربي RTL' },
-        { label: 'التغطية', value: 'مبيعات + جرد' }
-      ],
-      command: '# CashVan Field Distribution Suite — Agentry Ecosystem',
-      primaryUrl: '#portal',
-      primaryLabel: 'طلب عرض منظومة CashVan',
-      keywords: 'cashvan كاش فان توزيع مبيعات ميدانية فواتير جرد مركبات مناديب'
-    },
-    {
       id: 'agentry-lab',
-      num: 'SYS-05',
+      num: 'SYS-04',
       title: 'Agentry Lab',
       subtitle: 'Interactive DESIGN.md Studio & RTL Inspector',
       category: 'ui',
@@ -128,9 +104,11 @@
         { label: 'التصدير', value: 'MD / CSS / TW' },
         { label: 'التشغيل', value: 'فوري بالمتصفح' }
       ],
-      command: 'open https://agentry.space/lab/',
+      command: 'open https://lab.agentry.space',
       primaryUrl: './lab/',
       primaryLabel: 'افتح المختبر الآن ↗',
+      secondaryUrl: 'https://lab.agentry.space',
+      secondaryLabel: 'النطاق المباشر lab.agentry.space ↗',
       keywords: 'lab مختبر تصميم design.md rtl wcag تباين ألوان tailwind css واجهة'
     }
   ];
@@ -138,48 +116,48 @@
   const SUBDOMAINS = [
     {
       index: '01',
-      subdomain: 'ai.agentry.space',
+      subdomain: 'carbonum.space',
       status: 'live',
-      version: 'v1.2',
-      title: 'مركز الوكلاء',
-      desc: 'واجهة تشغيل وإدارة وكلاء Carbonum ومراقبة المهام الحية.',
+      version: 'v3.2.5',
+      title: 'بيئة وكلاء Carbonum',
+      desc: 'منصة تشغيل وإدارة وكلاء ACP والمتصفح السحابي الحي.',
       targetId: 'carbonum'
     },
     {
       index: '02',
-      subdomain: 'store.agentry.space',
-      status: 'soon',
-      version: 'v0.9',
-      title: 'متجر الأدوات والوكلاء',
-      desc: 'سوق بوتيكي للوكلاء الجاهزين، المهارات المفحوصة، وحزم الأتمتة.',
-      targetHref: 'https://www.agensi.io/r/AGENTRYSPACE'
-    },
-    {
-      index: '03',
-      subdomain: 'docs.agentry.space',
+      subdomain: 'skilltrust.carbonum.space',
       status: 'live',
-      version: 'v1.0',
-      title: 'التوثيق والأدلة',
-      desc: 'مراجع البناء، نظام التصميم المكاني، وأدلة الربط البرمجي.',
+      version: 'v3.2.0',
+      title: 'بوابة تدقيق SkillTrust',
+      desc: 'الفحص الأمني الحتمي لمهارات SKILL.md وخوادم MCP.',
       targetId: 'skilltrust'
     },
     {
-      index: '04',
+      index: '03',
       subdomain: 'lab.agentry.space',
       status: 'live',
-      version: 'v1.0',
-      title: 'مختبر التجارب',
+      version: 'v3.0',
+      title: 'مختبر التجارب المجاني',
       desc: 'مولّد DESIGN.md المباشر وفاحص أكواد RTL/LTR الفوري.',
       targetHref: './lab/'
     },
     {
+      index: '04',
+      subdomain: 'store.agentry.space',
+      status: 'live',
+      version: 'v1.0',
+      title: 'متجر الأدوات والوكلاء',
+      desc: 'سوق المهارات المفحوصة وحزم الأتمتة وكتالوك الـ 50 نمطاً.',
+      targetHref: 'https://www.agensi.io/r/AGENTRYSPACE'
+    },
+    {
       index: '05',
-      subdomain: 'api.agentry.space',
-      status: 'soon',
-      version: 'v0.8',
-      title: 'بوابة الواجهات البرمجية',
-      desc: 'نقاط اتصال سريعة وموثّقة لربط الوكلاء بخدمات السحابة.',
-      targetHref: '#portal'
+      subdomain: 'github.com/carbonum-ai',
+      status: 'live',
+      version: 'ORG',
+      title: 'منظمة Carbonum AI',
+      desc: 'المستودعات الرسمية المفتوحة وإصدارات Carbonum وAgentry.',
+      targetHref: 'https://github.com/carbonum-ai'
     }
   ];
 
@@ -246,11 +224,10 @@
 
   const ORBIT_SATELLITES = [
     { id: 'carbonum', label: 'Carbonum', tag: 'ACP', color: '#a78bfa', rx: 0.44, ry: 0.24, tilt: -0.22, phase: 0.15, speed: 0.28 },
-    { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.43, ry: 0.26, tilt: 0.18, phase: 1.25, speed: 0.28 },
-    { id: 'cashvan', label: 'CashVan', tag: 'OPS', color: '#f5b971', rx: 0.42, ry: 0.25, tilt: -0.14, phase: 2.30, speed: 0.28 },
-    { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.44, ry: 0.24, tilt: 0.22, phase: 3.35, speed: 0.28 },
-    { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.26, tilt: -0.18, phase: 4.40, speed: 0.28 },
-    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#ff9f43', rx: 0.43, ry: 0.25, tilt: 0.14, phase: 5.45, speed: 0.28 }
+    { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.43, ry: 0.26, tilt: 0.18, phase: 1.41, speed: 0.28 },
+    { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.44, ry: 0.24, tilt: 0.22, phase: 2.66, speed: 0.28 },
+    { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.26, tilt: -0.18, phase: 3.92, speed: 0.28 },
+    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#f5b971', rx: 0.43, ry: 0.25, tilt: 0.14, phase: 5.18, speed: 0.28 }
   ];
 
   let storeProducts = FALLBACK_PRODUCTS.slice();
@@ -346,7 +323,7 @@
       category: p.category || 'ui',
       tags: [p.category || 'ui', p.status === 'live' ? 'live' : 'pending'],
       accent: p.category === 'agents' ? '#a78bfa' : '#f5b971',
-      span: p.num === '00' ? 'span-wide' : (p.num === '04' ? 'span-full' : ''),
+      span: p.num === '00' ? 'span-wide' : '',
       status: p.status || 'live',
       statusText: p.status === 'live' ? 'LIVE · متاح الآن' : 'قيد المراجعة / قريباً',
       priceLabel: p.priceLabel_ar || p.priceLabel || 'مجاني',
@@ -503,35 +480,37 @@
   }
 
   /* ========================================================================
-     5. Custom Spatial Cursor (Lerp), Live Telemetry & Kinetic Specular Glow
+     5. Custom Spatial Cursor (Exact Dot + Smooth Lerp Ring) & Kinetic Glow
      ======================================================================== */
 
   const cursorEl = document.getElementById('spatialCursor');
+  const cursorRingEl = document.getElementById('cursorRing') || cursorEl?.querySelector('.cursor-ring');
+  const cursorDotEl = document.getElementById('cursorDot') || cursorEl?.querySelector('.cursor-dot');
   const cursorLabelEl = document.getElementById('cursorLabel');
-  const telemetryEl = document.getElementById('telemetryCoords');
   const kineticTitleEl = document.querySelector('.kinetic-title');
-
-  function pad3(n) {
-    return String(Math.max(0, Math.min(999, Math.round(n)))).padStart(3, '0');
-  }
-
-  function updateTelemetry() {
-    if (!telemetryEl) return;
-    const zVal = Math.round((window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)) * 99);
-    telemetryEl.textContent = `X:${pad3(pointer.tx)} Y:${pad3(pointer.ty)} Z:+${String(zVal).padStart(2, '0')}`;
-  }
-
-  window.addEventListener('scroll', updateTelemetry, { passive: true });
 
   if (finePointer) {
     let lastHoverTarget = null;
+    let cursorInitialized = false;
 
     document.addEventListener('mousemove', (e) => {
       pointer.tx = e.clientX;
       pointer.ty = e.clientY;
       pointer.active = true;
+
+      if (!cursorInitialized) {
+        pointer.x = pointer.tx;
+        pointer.y = pointer.ty;
+        cursorInitialized = true;
+      }
+
+      document.body.classList.add('custom-cursor-active');
       if (cursorEl) cursorEl.classList.add('is-visible');
-      updateTelemetry();
+
+      // Snap dot immediately to real pointer coordinates (zero latency, exact center)
+      if (cursorDotEl) {
+        cursorDotEl.style.transform = `translate3d(${pointer.tx}px, ${pointer.ty}px, 0) translate(-50%, -50%)`;
+      }
 
       // Kinetic subtle tilt on Hero Title
       if (kineticTitleEl && !reducedMotion && window.scrollY < window.innerHeight) {
@@ -560,15 +539,21 @@
 
     document.addEventListener('mouseleave', () => {
       pointer.active = false;
+      document.body.classList.remove('custom-cursor-active');
       if (cursorEl) cursorEl.classList.remove('is-visible');
     });
 
-    // Lerp animation loop for spatial cursor
+    // Smooth Lerp loop for outer ring & contextual label only
     (function cursorLoop() {
-      pointer.x += (pointer.tx - pointer.x) * 0.22;
-      pointer.y += (pointer.ty - pointer.y) * 0.22;
-      if (cursorEl) {
-        cursorEl.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+      if (cursorInitialized) {
+        pointer.x += (pointer.tx - pointer.x) * 0.22;
+        pointer.y += (pointer.ty - pointer.y) * 0.22;
+        if (cursorRingEl) {
+          cursorRingEl.style.transform = `translate3d(${pointer.x.toFixed(2)}px, ${pointer.y.toFixed(2)}px, 0) translate(-50%, -50%)`;
+        }
+        if (cursorLabelEl) {
+          cursorLabelEl.style.transform = `translate3d(${(pointer.x + 22).toFixed(2)}px, ${(pointer.y + 22).toFixed(2)}px, 0)`;
+        }
       }
       requestAnimationFrame(cursorLoop);
     })();
@@ -699,8 +684,6 @@
           best = nodes.find((n) => n.id === 'agentry-lab') || nodes[0];
         } else if (/أمان|فحص|ثغر|mcp|حقن/.test(q)) {
           best = nodes.find((n) => n.id === 'skilltrust') || nodes[0];
-        } else if (/توزيع|مبيعات|مندوب|فاتور/.test(q)) {
-          best = nodes.find((n) => n.id === 'cashvan') || nodes[0];
         }
       }
 
@@ -770,11 +753,12 @@
     bentoGridEl.innerHTML = filtered.map((item) => {
       const spanClass = activeLens === 'all' ? item.span : '';
       const isLive = item.status === 'live';
+      const isArabicPrice = /[\u0600-\u06FF]/.test(item.priceLabel || '');
       return `
         <article class="bento-card glass-panel ${spanClass}" style="--card-accent:${escapeHtml(item.accent)}" data-inspect="${escapeHtml(item.id)}" data-cursor="INSPECT" tabindex="0">
           <div class="bento-top">
             <span class="bento-badge mono"><i></i>${escapeHtml(item.num)}</span>
-            <span class="bento-price mono" dir="ltr">${escapeHtml(item.priceLabel)}</span>
+            <span class="bento-price${isArabicPrice ? '' : ' mono'}"${isArabicPrice ? '' : ' dir="ltr"'}>${escapeHtml(item.priceLabel)}</span>
           </div>
           <span class="bento-cat mono">${escapeHtml(item.subtitle)}</span>
           <h3 class="bento-title">${escapeHtml(item.title)}</h3>
@@ -1432,7 +1416,7 @@
 
   async function loadExternalData() {
     try {
-      const res = await fetch('./data/products.json?v=8', { cache: 'no-store' });
+      const res = await fetch('./data/products.json?v=9', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
@@ -1443,7 +1427,7 @@
     } catch (_) {}
 
     try {
-      const res = await fetch('./data/catalog.json?v=8', { cache: 'no-store' });
+      const res = await fetch('./data/catalog.json?v=9', { cache: 'no-store' });
       if (res.ok) {
         catalogData = await res.json();
         renderCatalogFamilies();
@@ -1473,7 +1457,6 @@
   renderSubdomains();
   initPipelineSimulation();
   initScrollSpy();
-  updateTelemetry();
   loadExternalData();
 
   positionLensIndicator(true);

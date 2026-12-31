@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#050608" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Agentry — Spatial AI Ecosystem" />
-  <meta property="og:description" content="Carbonum · SkillTrust · CashVan · ScanZero · Agentry Lab · 50 UI/UX Design Systems." />
+  <meta property="og:description" content="Carbonum · SkillTrust · ScanZero · Agentry Lab · 50 UI/UX Design Systems." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <a href="#orbit-stage" class="skip-link">تخطّ إلى المحتوى الرئيسي</a>
@@ -28,73 +28,10 @@
 
   <!-- Custom Spatial Cursor (Desktop Fine Pointer Only) -->
   <div id="spatialCursor" class="spatial-cursor" aria-hidden="true">
-    <span class="cursor-ring"></span>
-    <span class="cursor-dot"></span>
+    <span class="cursor-ring" id="cursorRing"></span>
+    <span class="cursor-dot" id="cursorDot"></span>
     <span class="cursor-label mono" id="cursorLabel"></span>
   </div>
-
-  <!-- Floating HUD Header -->
-  <header class="hud-header" id="hudHeader">
-    <div class="hud-inner">
-      <a href="#orbit-stage" class="hud-brand" data-cursor="CORE">
-        <span class="prism-logo" aria-hidden="true">
-          <span class="prism-face f1"></span>
-          <span class="prism-face f2"></span>
-          <span class="prism-core">A</span>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title mono">AGENTRY</span>
-          <span class="brand-sub mono">.space // v3.0</span>
-        </span>
-      </a>
-
-      <nav class="hud-nav" aria-label="التنقل الرئيسي">
-        <a href="#orbit-stage" class="hud-link is-active" data-section="orbit-stage" data-cursor="ORBIT">المدار</a>
-        <a href="#observatory" class="hud-link" data-section="observatory" data-cursor="BENTO">المرصد</a>
-        <a href="#catalog" class="hud-link" data-section="catalog" data-cursor="50 STYLES">الكتالوك</a>
-        <a href="#pipeline" class="hud-link" data-section="pipeline" data-cursor="FLOW">المسار</a>
-        <a href="#portal" class="hud-link" data-section="portal" data-cursor="PORTAL">البوابة</a>
-        <a href="./lab/" class="hud-link hud-link-lab" data-cursor="OPEN LAB">المختبر ↗</a>
-      </nav>
-
-      <div class="hud-controls">
-        <div class="telemetry-pill mono" title="إحداثيات الفضاء الحية">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="telemetryCoords">X:000 Y:000 Z:+00</span>
-        </div>
-
-        <button type="button" class="hud-btn" id="xrayToggle" aria-pressed="false" data-cursor="BLUEPRINT" title="وضع الأشعة المعمارية X-Ray">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3"/>
-            <path d="M3 12h18M12 3v18"/>
-          </svg>
-          <span class="hud-btn-text mono">X-RAY</span>
-        </button>
-
-        <button type="button" class="hud-btn icon-only" id="soundToggle" aria-pressed="false" data-cursor="AUDIO" title="الصوت المكاني" aria-label="تفعيل أو كتم الصوت المكاني">
-          <svg class="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-            <line x1="22" y1="9" x2="16" y2="15"/>
-            <line x1="16" y1="9" x2="22" y2="15"/>
-          </svg>
-          <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-          </svg>
-        </button>
-
-        <button type="button" class="hud-btn hud-cmd-btn" id="cmdOpenBtn" data-cursor="SEARCH">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-3.5-3.5"/>
-          </svg>
-          <span class="hud-btn-text">بحث</span>
-          <kbd class="mono">Ctrl K</kbd>
-        </button>
-      </div>
-    </div>
-  </header>
 
   <!-- Main Spatial World (Recedes in 3D depth when modals open) -->
   <div class="spatial-world" id="spatialWorld">
@@ -105,6 +42,10 @@
           <!-- Right Column (RTL Start): Kinetic Headline + Neural Router -->
           <div class="hero-copy">
             <div class="eyebrow-row">
+              <span class="brand-pill mono">
+                <span class="brand-pill-dot" aria-hidden="true"></span>
+                AGENTRY.space
+              </span>
               <span class="status-chip mono">
                 <span class="live-beacon" aria-hidden="true"></span>
                 SYSTEM ONLINE · CF EDGE
@@ -119,7 +60,7 @@
             </h1>
 
             <p class="hero-desc">
-              تجمع <strong>Agentry</strong> مشاريعنا الفعلية — من بيئة <strong>Carbonum</strong> السحابية وتدقيق <strong>SkillTrust</strong> الحتمي إلى <strong>CashVan</strong> و<strong>ScanZero</strong> ومختبر <strong>Agentry Lab</strong> وكتالوك الـ 50 نظاماً بصرياً — داخل فضاء تفاعلي واحد.
+              تجمع <strong>Agentry</strong> مشاريعنا الفعلية — من بيئة <strong>Carbonum</strong> السحابية وتدقيق <strong>SkillTrust</strong> الحتمي إلى محرك <strong>ScanZero</strong> ومختبر <strong>Agentry Lab</strong> وكتالوك الـ 50 نظاماً بصرياً — داخل فضاء تفاعلي واحد.
             </p>
 
             <!-- Smart NEURAL_ROUTER Prompt Box -->
@@ -151,7 +92,6 @@
                 <button type="button" class="quick-chip" data-route-query="فحص أمان مهارات MCP و SkillTrust">تدقيق SkillTrust</button>
                 <button type="button" class="quick-chip" data-route-query="توليد DESIGN.md وفحص RTL في المختبر">مختبر DESIGN.md</button>
                 <button type="button" class="quick-chip" data-route-query="تصفح 50 نظام تصميم وكتالوك UI/UX">كتالوك 50 نمطاً</button>
-                <button type="button" class="quick-chip" data-route-query="منظومة المبيعات والتوزيع CashVan">منظومة CashVan</button>
               </div>
 
               <div id="routerResult" class="router-result" hidden aria-live="polite"></div>
@@ -172,10 +112,10 @@
               <div class="gyro-ring ring-inner" aria-hidden="true"></div>
               <div class="core-glow" aria-hidden="true"></div>
 
-              <button type="button" class="core-singularity" id="coreSingularity" data-cursor="CORE // 6 NODES" aria-label="نواة Agentry المركزية — افتح البحث السريع">
+              <button type="button" class="core-singularity" id="coreSingularity" data-cursor="CORE // 5 NODES" aria-label="نواة Agentry المركزية — افتح البحث السريع">
                 <span class="core-ring-pulse" aria-hidden="true"></span>
                 <span class="core-word mono">Agentry</span>
-                <span class="core-sub mono">6 ACTIVE NODES</span>
+                <span class="core-sub mono">5 ACTIVE NODES</span>
               </button>
 
               <!-- 3D Orbiting Satellites (Positioned dynamically in 3D JS loop) -->
@@ -185,7 +125,7 @@
             <div class="orbit-telemetry-bar glass-panel" data-xray="Z-LAYER // TELEMETRY">
               <div class="otel-item">
                 <span class="otel-lbl">المشاريع والمهارات</span>
-                <strong class="otel-val mono" id="statTotalNodes">10+</strong>
+                <strong class="otel-val mono" id="statTotalNodes">9</strong>
               </div>
               <div class="otel-item">
                 <span class="otel-lbl">أنماط الكتالوك</span>
@@ -210,7 +150,6 @@
           <div class="ribbon-track mono">
             <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
             <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
-            <span>CASHVAN FIELD OPS</span><i>◆</i>
             <span>SCANZERO STATIC ENGINE</span><i>◆</i>
             <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
             <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
@@ -218,7 +157,6 @@
             <span>CLOUDFLARE GLOBAL EDGE</span><i>◆</i>
             <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
             <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
-            <span>CASHVAN FIELD OPS</span><i>◆</i>
             <span>SCANZERO STATIC ENGINE</span><i>◆</i>
             <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
             <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
@@ -446,7 +384,8 @@
 
               <div class="portal-links-row">
                 <a href="./lab/" class="btn-glass mono">lab.agentry.space ↗</a>
-                <a href="https://skilltrust.pages.dev/?lang=ar" target="_blank" rel="noopener" class="btn-glass mono">SkillTrust ↗</a>
+                <a href="https://carbonum.space" target="_blank" rel="noopener" class="btn-glass mono">Carbonum ↗</a>
+                <a href="https://skilltrust.carbonum.space" target="_blank" rel="noopener" class="btn-glass mono">SkillTrust ↗</a>
                 <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-glass mono">Agensi Store ↗</a>
                 <a href="https://github.com/carbonum-ai/agentry-space" target="_blank" rel="noopener noreferrer" class="btn-glass mono">GitHub ↗</a>
               </div>
@@ -577,6 +516,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="spatial-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=8" defer></script>
+  <script src="./app.js?v=9" defer></script>
 </body>
 </html>
