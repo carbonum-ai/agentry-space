@@ -223,11 +223,11 @@
   ];
 
   const ORBIT_SATELLITES = [
-    { id: 'carbonum', label: 'Carbonum', tag: 'ACP', color: '#a78bfa', rx: 0.44, ry: 0.24, tilt: -0.22, phase: 0.15, speed: 0.28 },
-    { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.43, ry: 0.26, tilt: 0.18, phase: 1.41, speed: 0.28 },
-    { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.44, ry: 0.24, tilt: 0.22, phase: 2.66, speed: 0.28 },
-    { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.26, tilt: -0.18, phase: 3.92, speed: 0.28 },
-    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#f5b971', rx: 0.43, ry: 0.25, tilt: 0.14, phase: 5.18, speed: 0.28 }
+    { id: 'carbonum', label: 'Carbonum', tag: 'ACP', color: '#a78bfa', rx: 0.43, ry: 0.34, tilt: -0.14, phase: 0.25, speed: 0.26 },
+    { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.44, ry: 0.36, tilt: 0.12, phase: 1.50, speed: 0.26 },
+    { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.43, ry: 0.34, tilt: 0.16, phase: 2.76, speed: 0.26 },
+    { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.36, tilt: -0.12, phase: 4.02, speed: 0.26 },
+    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#f5b971', rx: 0.43, ry: 0.35, tilt: 0.10, phase: 5.28, speed: 0.26 }
   ];
 
   let storeProducts = FALLBACK_PRODUCTS.slice();
@@ -487,7 +487,7 @@
   const cursorRingEl = document.getElementById('cursorRing') || cursorEl?.querySelector('.cursor-ring');
   const cursorDotEl = document.getElementById('cursorDot') || cursorEl?.querySelector('.cursor-dot');
   const cursorLabelEl = document.getElementById('cursorLabel');
-  const kineticTitleEl = document.querySelector('.kinetic-title');
+  const heroWordmarkEl = document.getElementById('heroWordmark');
 
   if (finePointer) {
     let lastHoverTarget = null;
@@ -512,11 +512,11 @@
         cursorDotEl.style.transform = `translate3d(${pointer.tx}px, ${pointer.ty}px, 0) translate(-50%, -50%)`;
       }
 
-      // Kinetic subtle tilt on Hero Title
-      if (kineticTitleEl && !reducedMotion && window.scrollY < window.innerHeight) {
-        const nx = (e.clientX / window.innerWidth - 0.5) * 6;
-        const ny = (e.clientY / window.innerHeight - 0.5) * -5;
-        kineticTitleEl.style.transform = `perspective(900px) rotateY(${nx.toFixed(2)}deg) rotateX(${ny.toFixed(2)}deg)`;
+      // Subtle spatial depth parallax on giant AGENTRY wordmark
+      if (heroWordmarkEl && !reducedMotion && window.scrollY < window.innerHeight) {
+        const px = ((e.clientX / window.innerWidth) - 0.5) * -22;
+        const py = ((e.clientY / window.innerHeight) - 0.5) * -14;
+        heroWordmarkEl.style.transform = `translate(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px))`;
       }
 
       // Contextual cursor label
@@ -590,16 +590,17 @@
   }
 
   /* ========================================================================
-     6. 3D Orbiting Satellites in Hero Stage
+     6. Expanded 3D Orbiting Satellites (Interwoven Behind & In Front of AGENTRY)
      ======================================================================== */
 
   function initOrbitSatellites() {
     const container = document.getElementById('orbitSatellites');
     const scene = document.getElementById('orbitScene');
+    const coreSubEl = document.getElementById('coreStatusSub');
     if (!container || !scene) return;
 
     container.innerHTML = ORBIT_SATELLITES.map((s) => `
-      <button type="button" class="orbit-sat" data-inspect="${escapeHtml(s.id)}" data-cursor="INSPECT ${escapeHtml(s.label.toUpperCase())}" style="--sat-color:${s.color}">
+      <button type="button" class="orbit-sat" data-inspect="${escapeHtml(s.id)}" data-sat-meta="${escapeHtml(s.label.toUpperCase())} // ${escapeHtml(s.tag)}" data-cursor="INSPECT ${escapeHtml(s.label.toUpperCase())}" style="--sat-color:${s.color}">
         <span class="sat-dot"></span>
         <span>${escapeHtml(s.label)}</span>
         <span class="sat-tag mono">${escapeHtml(s.tag)}</span>
@@ -608,33 +609,63 @@
 
     const satEls = Array.from(container.querySelectorAll('.orbit-sat'));
     let t = 0;
-    let paused = false;
+    let speedMul = 1;
+    let targetSpeed = 1;
 
-    scene.addEventListener('mouseenter', () => { paused = true; });
-    scene.addEventListener('mouseleave', () => { paused = false; });
+    scene.addEventListener('mouseenter', () => { targetSpeed = 0.22; });
+    scene.addEventListener('mouseleave', () => {
+      targetSpeed = 1;
+      if (coreSubEl) coreSubEl.textContent = '5 ACTIVE NODES';
+    });
+
+    satEls.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        targetSpeed = 0.08;
+        if (coreSubEl) coreSubEl.textContent = el.getAttribute('data-sat-meta') || '5 ACTIVE NODES';
+      });
+      el.addEventListener('mouseleave', () => {
+        targetSpeed = 0.22;
+        if (coreSubEl) coreSubEl.textContent = '5 ACTIVE NODES';
+      });
+    });
 
     function tick() {
       const rect = scene.getBoundingClientRect();
-      const size = Math.max(260, rect.width || 420);
-      if (!paused && !reducedMotion) t += 0.014;
+      const isCompact = window.innerWidth <= 720;
+      const w = Math.max(280, rect.width || 960);
+      const h = Math.max(260, rect.height || 520);
+      const radX = Math.min(w * (isCompact ? 0.37 : 0.43), isCompact ? 136 : 440);
+      const radY = Math.min(h * (isCompact ? 0.34 : 0.37), isCompact ? 118 : 196);
+
+      if (!reducedMotion) {
+        speedMul += (targetSpeed - speedMul) * 0.08;
+        t += 0.013 * speedMul;
+      }
 
       ORBIT_SATELLITES.forEach((s, idx) => {
         const el = satEls[idx];
         if (!el) return;
         const angle = s.phase + t * s.speed;
-        const x0 = Math.cos(angle) * (size * s.rx);
-        const y0 = Math.sin(angle) * (size * s.ry);
-        // Apply orbital plane tilt
+        const x0 = Math.cos(angle) * radX;
+        const y0 = Math.sin(angle) * radY;
         const cosT = Math.cos(s.tilt);
         const sinT = Math.sin(s.tilt);
         const x = x0 * cosT - y0 * sinT;
         const y = x0 * sinT + y0 * cosT;
-        const depth = (Math.sin(angle) + 1) * 0.5; // 0 (back) .. 1 (front)
-        const scale = 0.8 + depth * 0.28;
-        const opacity = 0.55 + depth * 0.45;
+
+        // sin(angle) < 0 => back half (behind AGENTRY z:6); sin(angle) >= 0 => front half (in front of AGENTRY & core z:8)
+        const sinA = Math.sin(angle);
+        const depth = (sinA + 1) * 0.5; // 0 (deepest back) .. 1 (closest front)
+        const scale = (isCompact ? 0.78 : 0.80) + depth * (isCompact ? 0.24 : 0.34);
+        const opacity = 0.46 + depth * 0.54;
+        const zIdx = sinA < 0
+          ? Math.round(2 + (depth * 2) * 3)       // 2..5 (strictly behind AGENTRY z:6)
+          : Math.round(10 + ((depth - 0.5) * 2) * 6); // 10..16 (strictly in front of AGENTRY z:6 & Core z:8)
+
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
-        el.style.zIndex = String(Math.round(2 + depth * 12));
+        el.style.zIndex = String(zIdx);
+        el.style.filter = sinA < -0.25 ? `blur(${((-sinA - 0.25) * 0.85).toFixed(2)}px)` : 'none';
       });
 
       if (!reducedMotion) requestAnimationFrame(tick);
@@ -1318,6 +1349,7 @@
 
   document.getElementById('cmdOpenBtn')?.addEventListener('click', openCmdPalette);
   document.getElementById('dockSearchBtn')?.addEventListener('click', openCmdPalette);
+  document.getElementById('heroCmdCapsule')?.addEventListener('click', openCmdPalette);
   document.getElementById('coreSingularity')?.addEventListener('click', openCmdPalette);
 
   document.addEventListener('keydown', (e) => {
@@ -1416,7 +1448,7 @@
 
   async function loadExternalData() {
     try {
-      const res = await fetch('./data/products.json?v=9', { cache: 'no-store' });
+      const res = await fetch('./data/products.json?v=10', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
@@ -1427,7 +1459,7 @@
     } catch (_) {}
 
     try {
-      const res = await fetch('./data/catalog.json?v=9', { cache: 'no-store' });
+      const res = await fetch('./data/catalog.json?v=10', { cache: 'no-store' });
       if (res.ok) {
         catalogData = await res.json();
         renderCatalogFamilies();

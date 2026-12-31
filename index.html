@@ -10,11 +10,11 @@
   <meta property="og:title" content="Agentry — Spatial AI Ecosystem" />
   <meta property="og:description" content="Carbonum · SkillTrust · ScanZero · Agentry Lab · 50 UI/UX Design Systems." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=9" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=10" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <a href="#orbit-stage" class="skip-link">تخطّ إلى المحتوى الرئيسي</a>
@@ -36,111 +36,68 @@
   <!-- Main Spatial World (Recedes in 3D depth when modals open) -->
   <div class="spatial-world" id="spatialWorld">
     <main>
-      <!-- SECTION 1: HERO & 3D ORBIT STAGE -->
+      <!-- SECTION 1: CENTERED CINEMATIC HERO & EXPANDED 3D ORBIT STAGE -->
       <section class="orbit-stage" id="orbit-stage" aria-labelledby="heroTitle">
-        <div class="container orbit-grid">
-          <!-- Right Column (RTL Start): Kinetic Headline + Neural Router -->
-          <div class="hero-copy">
-            <div class="eyebrow-row">
-              <span class="brand-pill mono">
-                <span class="brand-pill-dot" aria-hidden="true"></span>
-                AGENTRY.space
-              </span>
-              <span class="status-chip mono">
-                <span class="live-beacon" aria-hidden="true"></span>
-                SYSTEM ONLINE · CF EDGE
-              </span>
-              <span class="eyebrow-tag mono">LIQUID GLASS 2.0 // SPATIAL AI</span>
-            </div>
+        <div class="hero-centerpiece">
+          <h1 id="heroTitle" class="sr-only">Agentry — منظومة وكلاء الذكاء الاصطناعي المكانية</h1>
 
-            <h1 id="heroTitle" class="hero-title kinetic-title">
-              منظومة مكانية موحّدة
-              <span class="title-gradient">لوكلاء الذكاء الاصطناعي</span>
-              والأدوات المفحوصة
-            </h1>
-
-            <p class="hero-desc">
-              تجمع <strong>Agentry</strong> مشاريعنا الفعلية — من بيئة <strong>Carbonum</strong> السحابية وتدقيق <strong>SkillTrust</strong> الحتمي إلى محرك <strong>ScanZero</strong> ومختبر <strong>Agentry Lab</strong> وكتالوك الـ 50 نظاماً بصرياً — داخل فضاء تفاعلي واحد.
-            </p>
-
-            <!-- Smart NEURAL_ROUTER Prompt Box -->
-            <div class="glass-panel router-panel" data-xray="Z-LAYER // NEURAL_ROUTER">
-              <div class="router-head">
-                <span class="router-badge mono">
-                  <span class="dot-cyan" aria-hidden="true"></span>
-                  NEURAL_ROUTER // DIRECT_INTENT
-                </span>
-                <span class="router-hint mono">LIVE MATCH</span>
-              </div>
-
-              <form id="neuralRouterForm" class="router-form" autocomplete="off">
-                <label for="neuralRouterInput" class="sr-only">اكتب هدفك ليوجهك الموجّه الذكي</label>
-                <input
-                  type="text"
-                  id="neuralRouterInput"
-                  class="router-input"
-                  placeholder="اكتب هدفك... مثلاً: تدقيق أمان MCP، تصميم واجهة RTL، تشغيل وكيل سحابي..."
-                />
-                <button type="submit" class="btn-amber" data-cursor="ROUTE">
-                  توجيه فوري
-                  <span class="mono" aria-hidden="true">↵</span>
-                </button>
-              </form>
-
-              <div class="router-chips" aria-label="أمثلة سريعة">
-                <button type="button" class="quick-chip" data-route-query="تشغيل وكلاء البرمجة السحابية Carbonum">وكلاء Carbonum</button>
-                <button type="button" class="quick-chip" data-route-query="فحص أمان مهارات MCP و SkillTrust">تدقيق SkillTrust</button>
-                <button type="button" class="quick-chip" data-route-query="توليد DESIGN.md وفحص RTL في المختبر">مختبر DESIGN.md</button>
-                <button type="button" class="quick-chip" data-route-query="تصفح 50 نظام تصميم وكتالوك UI/UX">كتالوك 50 نمطاً</button>
-              </div>
-
-              <div id="routerResult" class="router-result" hidden aria-live="polite"></div>
-            </div>
-
-            <div class="hero-actions">
-              <a href="#observatory" class="btn-primary" data-cursor="EXPLORE">استكشف المرصد</a>
-              <a href="./lab/" class="btn-glass" data-cursor="LAB">افتح المختبر المجاني ↗</a>
-              <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-glass" data-cursor="AGENSI">متجر Agensi ↗</a>
-            </div>
+          <div class="hero-micro-status mono" aria-hidden="true">
+            <span class="live-beacon"></span>
+            <span>AGENTRY.SPACE · SPATIAL AI ECOSYSTEM · CF EDGE</span>
           </div>
 
-          <!-- Left Column (RTL End): 3D Gyroscopic Core + Orbiting Satellites -->
-          <div class="orbit-viewport" aria-label="المدار ثلاثي الأبعاد لمشاريع Agentry">
-            <div class="orbit-scene" id="orbitScene">
-              <div class="gyro-ring ring-outer" aria-hidden="true"></div>
-              <div class="gyro-ring ring-mid" aria-hidden="true"></div>
-              <div class="gyro-ring ring-inner" aria-hidden="true"></div>
-              <div class="core-glow" aria-hidden="true"></div>
+          <!-- Centerpiece Expanded 3D Orbital Core + Interwoven AGENTRY Wordmark -->
+          <div class="orbital-scene" id="orbitScene" aria-label="المدار ثلاثي الأبعاد لمشاريع Agentry">
+            <div class="core-glow" aria-hidden="true"></div>
 
-              <button type="button" class="core-singularity" id="coreSingularity" data-cursor="CORE // 5 NODES" aria-label="نواة Agentry المركزية — افتح البحث السريع">
-                <span class="core-ring-pulse" aria-hidden="true"></span>
-                <span class="core-word mono">Agentry</span>
-                <span class="core-sub mono">5 ACTIVE NODES</span>
-              </button>
+            <!-- Giant Interwoven 3D Wordmark (z-index: 6 — behind front satellites, ahead of back satellites) -->
+            <div class="hero-wordmark" id="heroWordmark" aria-hidden="true">AGENTRY</div>
 
-              <!-- 3D Orbiting Satellites (Positioned dynamically in 3D JS loop) -->
-              <div class="orbit-satellites" id="orbitSatellites"></div>
-            </div>
+            <div class="gyro-ring ring-outer" aria-hidden="true"></div>
+            <div class="gyro-ring ring-mid" aria-hidden="true"></div>
+            <div class="gyro-ring ring-inner" aria-hidden="true"></div>
 
-            <div class="orbit-telemetry-bar glass-panel" data-xray="Z-LAYER // TELEMETRY">
-              <div class="otel-item">
-                <span class="otel-lbl">المشاريع والمهارات</span>
-                <strong class="otel-val mono" id="statTotalNodes">9</strong>
-              </div>
-              <div class="otel-item">
-                <span class="otel-lbl">أنماط الكتالوك</span>
-                <strong class="otel-val mono">50</strong>
-              </div>
-              <div class="otel-item">
-                <span class="otel-lbl">مستوى الفحص</span>
-                <strong class="otel-val mono text-cyan">GRADE A</strong>
-              </div>
-              <div class="otel-item">
-                <span class="otel-lbl">الاستضافة</span>
-                <strong class="otel-val mono text-amber">CF EDGE</strong>
-              </div>
-            </div>
+            <button type="button" class="core-singularity" id="coreSingularity" data-cursor="CORE // 5 NODES" aria-label="نواة Agentry المركزية — افتح البحث السريع">
+              <span class="core-ring-pulse" aria-hidden="true"></span>
+              <span class="core-word mono">Agentry</span>
+              <span class="core-sub mono" id="coreStatusSub">5 ACTIVE NODES</span>
+            </button>
+
+            <!-- 3D Orbiting Satellites (Interleaved behind & in front of AGENTRY in JS loop) -->
+            <div class="orbit-satellites" id="orbitSatellites"></div>
           </div>
+
+          <!-- Minimal Single-Line Liquid Glass Capsule Strip -->
+          <nav class="hero-capsule-strip" aria-label="اختصارات منظومة Agentry">
+            <button type="button" class="hero-capsule" data-inspect="carbonum" data-cursor="CARBONUM">
+              <i class="cap-dot" style="background:var(--violet);" aria-hidden="true"></i>
+              <span>وكلاء Carbonum</span>
+            </button>
+            <button type="button" class="hero-capsule" data-inspect="skilltrust" data-cursor="SKILLTRUST">
+              <i class="cap-dot" style="background:var(--cyan);" aria-hidden="true"></i>
+              <span>تدقيق SkillTrust</span>
+            </button>
+            <button type="button" class="hero-capsule" data-inspect="scanzero" data-cursor="SCANZERO">
+              <i class="cap-dot" style="background:var(--coral);" aria-hidden="true"></i>
+              <span>فحص ScanZero</span>
+            </button>
+            <a href="./lab/" class="hero-capsule" data-cursor="OPEN LAB">
+              <i class="cap-dot" style="background:var(--emerald);" aria-hidden="true"></i>
+              <span>مختبر DESIGN.md</span>
+            </a>
+            <a href="#catalog" class="hero-capsule" data-cursor="50 STYLES">
+              <i class="cap-dot" style="background:var(--amber);" aria-hidden="true"></i>
+              <span>كتالوك 50 نمطاً</span>
+            </a>
+            <button type="button" class="hero-capsule hero-capsule-cmd" id="heroCmdCapsule" data-cursor="SEARCH">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <span>بحث سريع</span>
+              <kbd class="mono">Ctrl+K</kbd>
+            </button>
+          </nav>
         </div>
       </section>
 
@@ -516,6 +473,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="spatial-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=9" defer></script>
+  <script src="./app.js?v=10" defer></script>
 </body>
 </html>
