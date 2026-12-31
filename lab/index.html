@@ -442,7 +442,45 @@
     .swatch-circle { width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(28, 25, 23, 0.18); }
     .swatch-label { font-size: 0.65rem; font-weight: 700; color: var(--muted); line-height: 1; }
     .swatch-hex { font-size: 0.61rem; color: var(--ink); font-weight: 700; direction: ltr; unicode-bidi: isolate; }
-    .swatch-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+    .swatch-btn.is-selected { border-color: var(--burgundy); background: rgba(74, 18, 22, 0.06); box-shadow: 0 0 0 2px rgba(74, 18, 22, 0.14); }
+
+    /* Custom Inline Color Studio (No native modal!) */
+    .color-studio { display: grid; gap: 9px; padding: 2px 0; }
+    .cs-head { display: flex; align-items: center; gap: 6px; }
+    .cs-role { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .cs-dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(28, 25, 23, 0.22); flex-shrink: 0; }
+    .cs-hex {
+      flex: 1; min-width: 0; height: 28px; padding-inline: 8px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: var(--surface-soft); color: var(--ink);
+      font-size: 0.72rem; font-weight: 700; direction: ltr; text-align: left; outline: 0;
+    }
+    .cs-hex:focus { border-color: var(--burgundy); }
+    .cs-done {
+      height: 28px; padding-inline: 10px; border-radius: 8px; border: 0;
+      background: var(--burgundy); color: #F5F1EB; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .hsl-stack { display: grid; gap: 7px; }
+    .hsl-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) 34px; align-items: center; gap: 7px; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+    .hsl-val { text-align: end; color: var(--ink); direction: ltr; font-size: 0.66rem; }
+    .hsl-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px;
+      outline: 0; cursor: pointer; border: 1px solid rgba(28, 25, 23, 0.14);
+    }
+    .hsl-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 999px;
+      background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+    .hsl-slider::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 999px;
+      background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+    .curated-rail { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .curated-rail::-webkit-scrollbar { display: none; }
+    .curated-dot {
+      width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(28, 25, 23, 0.2);
+      flex: 0 0 24px; cursor: pointer; padding: 0; transition: transform 120ms ease;
+    }
+    .curated-dot:active { transform: scale(0.9); }
 
     .font-list { display: grid; gap: 6px; }
     .font-opt {
@@ -596,12 +634,28 @@
 
         <div class="insp-body">
           <div id="ip-colors">
-            <div class="colors-actions">
-              <button type="button" class="mini-act" id="btn-shuffle"></button>
-              <button type="button" class="mini-act" id="btn-invert"></button>
+            <div id="colors-grid-view">
+              <div class="colors-actions">
+                <button type="button" class="mini-act" id="btn-shuffle"></button>
+                <button type="button" class="mini-act" id="btn-invert"></button>
+              </div>
+              <div class="swatches-scroll">
+                <div class="swatches-row" id="swatches-row"></div>
+              </div>
             </div>
-            <div class="swatches-scroll">
-              <div class="swatches-row" id="swatches-row"></div>
+
+            <div id="color-studio" class="color-studio" hidden>
+              <div class="cs-head">
+                <span class="cs-role"><span class="cs-dot" id="cs-dot"></span><span id="cs-role-name">BG</span></span>
+                <input type="text" id="cs-hex" class="cs-hex mono" dir="ltr" maxlength="7" aria-label="Hex color code" />
+                <button type="button" id="cs-done" class="cs-done">تم ✓</button>
+              </div>
+              <div class="hsl-stack">
+                <label class="hsl-row"><span class="mono">H</span><input type="range" id="sl-h" class="hsl-slider" min="0" max="360" /><span class="hsl-val mono" id="val-h">0°</span></label>
+                <label class="hsl-row"><span class="mono">S</span><input type="range" id="sl-s" class="hsl-slider" min="0" max="100" /><span class="hsl-val mono" id="val-s">0%</span></label>
+                <label class="hsl-row"><span class="mono">L</span><input type="range" id="sl-l" class="hsl-slider" min="0" max="100" /><span class="hsl-val mono" id="val-l">0%</span></label>
+              </div>
+              <div class="curated-rail" id="curated-rail" aria-label="Curated Atelier swatches"></div>
             </div>
           </div>
 
@@ -792,8 +846,92 @@
       let kitToggle = true;
       let shuffleIdx = 0;
       let state = { ...PRESETS[0] };
+      let activeColorKey = null;
       let fixedCode = '';
       let toastTimer = null;
+
+      const CURATED_SWATCHES = {
+        surface: ['#F5F1EB', '#FFFFFF', '#FAF7F2', '#EFE7DA', '#F0F7F6', '#E8ECEF', '#1C1917', '#151B26', '#0B0E14', '#0A0D0C'],
+        ink:     ['#1C1917', '#111111', '#24303C', '#2A2118', '#6B655D', '#555555', '#9AA6B8', '#DDD5CA', '#F4F6F9', '#F5F1EB'],
+        accent:  ['#4A1216', '#6E1D24', '#D49A3A', '#9A4A2E', '#0F766E', '#2E6F95', '#5E6AD2', '#34D399', '#E85D2A', '#3B352E']
+      };
+
+      function hexToHsl(hex) {
+        const [r0, g0, b0] = hexToRgb(hex);
+        const r = r0 / 255, g = g0 / 255, b = b0 / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0; const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+          else if (max === g) h = ((b - r) / d + 2) / 6;
+          else h = ((r - g) / d + 4) / 6;
+        }
+        return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+      }
+      function hslToHex(h, s, l) {
+        s /= 100; l /= 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toHex = (v) => Math.round(255 * v).toString(16).padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`.toUpperCase();
+      }
+      function roleLabel(key) {
+        const d = I18N[lang];
+        return { bg: d.swBg, surface: d.swSurface, accent: d.swAccent, ink: d.swInk, muted: d.swMuted, border: d.swBorder }[key] || key;
+      }
+      function paintHslTracks(h, s, l) {
+        $('sl-h').style.background = 'linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
+        $('sl-s').style.background = `linear-gradient(to right,${hslToHex(h, 0, l)},${hslToHex(h, 100, l)})`;
+        $('sl-l').style.background = `linear-gradient(to right,#000,${hslToHex(h, s, 50)},#fff)`;
+        $('val-h').textContent = `${h}°`;
+        $('val-s').textContent = `${s}%`;
+        $('val-l').textContent = `${l}%`;
+      }
+      function openColorStudio(key) {
+        activeColorKey = key;
+        const hex = state[key].toUpperCase();
+        const [h, s, l] = hexToHsl(hex);
+        $('colors-grid-view').hidden = true;
+        $('color-studio').hidden = false;
+        $('cs-role-name').textContent = roleLabel(key);
+        $('cs-dot').style.background = hex;
+        $('cs-hex').value = hex;
+        $('cs-done').textContent = lang === 'ar' ? 'تم ✓' : 'Done ✓';
+        $('sl-h').value = h; $('sl-s').value = s; $('sl-l').value = l;
+        paintHslTracks(h, s, l);
+
+        const group = (key === 'bg' || key === 'surface') ? 'surface' : (key === 'ink' || key === 'muted' || key === 'border') ? 'ink' : 'accent';
+        const rail = $('curated-rail');
+        rail.innerHTML = '';
+        CURATED_SWATCHES[group].forEach((sw) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'curated-dot'; b.style.background = sw; b.title = sw; b.setAttribute('aria-label', sw);
+          b.onclick = () => {
+            applyStudioHex(sw);
+            const [nh, ns, nl] = hexToHsl(sw);
+            $('sl-h').value = nh; $('sl-s').value = ns; $('sl-l').value = nl;
+            paintHslTracks(nh, ns, nl);
+          };
+          rail.appendChild(b);
+        });
+      }
+      function closeColorStudio() {
+        activeColorKey = null;
+        $('color-studio').hidden = true;
+        $('colors-grid-view').hidden = false;
+        renderSwatches();
+      }
+      function applyStudioHex(hex) {
+        if (!activeColorKey) return;
+        const up = hex.toUpperCase();
+        state.id = 'custom'; state.num = 'CUSTOM'; state[activeColorKey] = up;
+        $('cs-dot').style.background = up;
+        $('cs-hex').value = up;
+        renderPreview();
+      }
 
       const $ = (id) => document.getElementById(id);
 
@@ -866,21 +1004,16 @@
         const row = $('swatches-row');
         row.innerHTML = '';
         defs.forEach(({ key, label }) => {
-          const wrap = document.createElement('label');
-          wrap.className = 'swatch-btn';
-          wrap.innerHTML = `
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-btn' + (activeColorKey === key ? ' is-selected' : '');
+          btn.innerHTML = `
             <span class="swatch-circle" style="background:${state[key]};"></span>
             <span class="swatch-label">${label}</span>
             <span class="swatch-hex mono" dir="ltr">${state[key].toUpperCase()}</span>
-            <input class="swatch-input" type="color" value="${state[key]}" aria-label="${label}" />
           `;
-          wrap.querySelector('input').addEventListener('input', (e) => {
-            state.id = 'custom'; state.num = 'CUSTOM'; state[key] = e.target.value;
-            wrap.querySelector('.swatch-circle').style.background = e.target.value;
-            wrap.querySelector('.swatch-hex').textContent = e.target.value.toUpperCase();
-            renderPreview();
-          });
-          row.appendChild(wrap);
+          btn.onclick = () => openColorStudio(key);
+          row.appendChild(btn);
         });
       }
 
@@ -1165,6 +1298,29 @@
       $('rtl-input').addEventListener('input', runRtlScan);
       $('btn-sample').onclick = () => { $('rtl-input').value = SAMPLE_SNIPPET; runRtlScan(); };
       $('btn-copy-fix').onclick = async () => { try { await navigator.clipboard.writeText(fixedCode); } catch (_) {} toast(I18N[lang].copied); };
+
+      // Custom Inline Color Studio wiring
+      $('cs-done').onclick = closeColorStudio;
+      ['sl-h', 'sl-s', 'sl-l'].forEach((id) => {
+        $(id).addEventListener('input', () => {
+          const h = Number($('sl-h').value), s = Number($('sl-s').value), l = Number($('sl-l').value);
+          paintHslTracks(h, s, l);
+          applyStudioHex(hslToHex(h, s, l));
+        });
+      });
+      $('cs-hex').addEventListener('input', (e) => {
+        let v = e.target.value.trim();
+        if (v && !v.startsWith('#')) v = '#' + v;
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+          const [h, s, l] = hexToHsl(v);
+          $('sl-h').value = h; $('sl-s').value = s; $('sl-l').value = l;
+          paintHslTracks(h, s, l);
+          state.id = 'custom'; state.num = 'CUSTOM';
+          if (activeColorKey) state[activeColorKey] = v.toUpperCase();
+          $('cs-dot').style.background = v;
+          renderPreview();
+        }
+      });
 
       renderAll();
       runRtlScan();
