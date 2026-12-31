@@ -1,126 +1,139 @@
 (() => {
   'use strict';
 
-  const VIEWS = ['cover', 'index', 'catalog', 'store', 'access'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const I18N = {
-    ar: {
-      pageTitle: 'Agentry — مرسم وكلاء الذكاء الاصطناعي والأدوات الرقمية',
-      skip: 'تخطّ إلى المحتوى الرئيسي',
-      statusShort: 'ONLINE',
-      dockCover: 'المرسم',
-      dockIndex: 'النطاقات',
-      dockCatalog: 'الكتالوك',
-      dockStore: 'المتجر',
-      dockAccess: 'الإطلاق',
-      catalogTitle: 'الكتالوك التفاعلي (50 نمطاً)',
-      catalogDesc: '5 أنماط مجانية مفتوحة بالكامل للنسخ والتجربة الفورية في المختبر، و45 نمطاً لمعاينة الهوية والألوان.',
-      heroBadge: 'AI ATELIER · v2.1',
-      heroMeta: 'متجر أدوات ووكلاء منتقى',
-      heroTitleHtml:
-        'مرسم موحّد لوكلاء <span class="marker-highlight">الذكاء الاصطناعي</span> والأدوات الرقمية',
-      heroSubtitle:
-        'تجمع Agentry مشاريعنا في خمس شاشات تحريرية مستقلة عبر خمسة نطاقات فرعية، وتفتح قريباً متجراً متخصصاً لأدوات الوكلاء المفحوصة.',
-      ctaExplore: 'استعرض النطاقات 01–05',
-      ctaExploreHtml: 'النطاقات <span class="mono" dir="ltr">01–05</span>',
-      ctaStore: 'معاينة المتجر',
-      ctaEarlyAccess: 'انضم لقائمة الإطلاق',
-      inkHeroNoteHtml:
-        'إصدار Q1 المنتظر: <span class="mono ink-domain">store.agentry.space</span>',
-      featureCardTitle: 'متجر أدوات الوكلاء المنتقى',
-      featureCardDesc:
-        'حزم وكلاء، مهارات موثّقة (Grade A)، وقوالب أتمتة خفيفة تعمل مباشرة على بيئتك دون تعقيد.',
-      specDomains: 'النطاقات',
-      specEdge: 'الاستضافة',
-      specQuality: 'الفحص',
-      featureCardCta: 'احجز إشعار الوصول المبكر',
-      ecoTitle: 'بوابة النطاقات الفرعية',
-      ecoDesc: 'فهرس مرقّم يجمع كل مشروع مستقل ضمن معمارية Agentry الموحدة.',
-      filterAll: 'الكل',
-      filterLive: 'مباشر',
-      filterSoon: 'قريباً',
-      badgeLive: 'LIVE',
-      badgeSoon: 'SOON',
-      actionPreview: 'تنبيه',
-      actionVisit: 'معاينة',
-      storeTitle: 'متجر مهارات Agentry على Agensi',
-      storeDesc: 'الكتالوك التفاعلي وأربع مهارات رسمية مفحوصة أمنياً من Agentry Studio — متاحة ومجدولة للنشر على Agensi.io.',
-      catAll: 'الكل (5)',
-      catUi: 'واجهات وتصميم',
-      catAgents: 'وكلاء / MCP',
-      ctaOpenLab: 'افتح المختبر المجاني',
-      ctaAgensiAll: 'تصفّح على Agensi ↗',
-      storeNote: 'جميع المهارات مفحوصة أمنياً مصدرياً على Agensi.io',
-      waitlistTitle: 'كن أول من يدخل المرسم عند الإطلاق',
-      waitlistDesc: 'سجّل بريدك الإلكتروني لنرسل لك تنبيهاً واحداً فور فتح متجر أدوات Agentry ودعوات الوصول المبكر.',
-      emailLabel: 'البريد الإلكتروني',
-      waitlistBtn: 'إشعارني عند الإطلاق',
-      waitlistNote: 'بدون رسائل مزعجة — تحديث واحد فقط عند الإطلاق.',
-      waitlistInvalid: 'يرجى إدخال بريد إلكتروني صحيح.',
-      waitlistSuccess: 'تم حفظ بريدك محلياً في قائمة الإطلاق:',
-      toastPrefix: 'النطاق',
-      toastSoon: 'قيد التجهيز وسيُطلق قريباً.',
-      toastLang: 'تم التحويل إلى العربية (RTL)',
+  /* ========================================================================
+     1. Authentic Agentry Ecosystem Data (Projects + Subdomains + Store)
+     ======================================================================== */
+
+  const ECOSYSTEM_ITEMS = [
+    {
+      id: 'carbonum',
+      num: 'SYS-01',
+      title: 'Carbonum',
+      subtitle: 'Autonomous Cloud AI Workspace (ACP)',
+      category: 'ecosystem',
+      tags: ['ecosystem', 'agents', 'live'],
+      accent: '#a78bfa',
+      span: 'span-wide',
+      status: 'live',
+      statusText: 'LIVE · v3.2.1',
+      priceLabel: 'Cloud + Android',
+      desc: 'بيئة عمل سحابية وتطبيق Android مستقل لكل وكلاء البرمجة الداعمين لبروتوكول ACP، مع متصفح سحابي حي (CDP + Human Takeover) وربط Phone Intelligence MCP.',
+      specs: ['ACP Protocol', 'Live Cloud Browser', 'Android Native', 'MCP Hub'],
+      metrics: [
+        { label: 'الإصدار', value: 'v3.2.1' },
+        { label: 'البروتوكول', value: 'ACP + MCP' },
+        { label: 'المنصات', value: 'Web + Kotlin' }
+      ],
+      command: 'npx carbonum-workspace --acp --browser=cloud --mcp=enabled',
+      primaryUrl: 'https://github.com/carbonum-ai/agentry-space',
+      primaryLabel: 'مستودع Carbonum ↗',
+      secondaryUrl: 'https://www.agensi.io/r/AGENTRYSPACE',
+      secondaryLabel: 'مهارات Carbonum على Agensi ↗',
+      keywords: 'carbonum كاربونوم سحابة وكلاء برمجة acp android متصفح سحابي mcp'
     },
-    en: {
-      pageTitle: 'Agentry — AI Atelier & Curated Agent Tools',
-      skip: 'Skip to main content',
-      statusShort: 'ONLINE',
-      dockCover: 'Atelier',
-      dockIndex: 'Index',
-      dockCatalog: 'Catalog',
-      dockStore: 'Store',
-      dockAccess: 'Access',
-      catalogTitle: 'Interactive Catalog (50 Styles)',
-      catalogDesc: '5 free unlocked styles ready to copy & launch in the Lab, plus 45 visual identity previews.',
-      heroBadge: 'AI ATELIER · v2.1',
-      heroMeta: 'Curated tools & agents storefront',
-      heroTitleHtml:
-        'A Quiet Atelier for <span class="marker-highlight">AI Agents</span> &amp; Digital Craft',
-      heroSubtitle:
-        'Agentry brings our projects into five independent editorial views across five subdomains and prepares a curated tools marketplace.',
-      ctaExplore: 'Browse Index 01–05',
-      ctaExploreHtml: 'Index <span class="mono" dir="ltr">01–05</span>',
-      ctaStore: 'Preview Store',
-      ctaEarlyAccess: 'Join Launch List',
-      inkHeroNoteHtml:
-        'Upcoming Q1 launch: <span class="mono ink-domain">store.agentry.space</span>',
-      featureCardTitle: 'Curated AI Tools Store',
-      featureCardDesc:
-        'Handpicked agent packs, source-scanned skills (Grade A), and lightweight automation templates ready for immediate use.',
-      specDomains: 'Subdomains',
-      specEdge: 'Hosting',
-      specQuality: 'Audit',
-      featureCardCta: 'Reserve Early Access',
-      ecoTitle: 'Subdomains Directory',
-      ecoDesc: 'A numbered editorial index connecting every independent project under Agentry.',
-      filterAll: 'All',
-      filterLive: 'Live',
-      filterSoon: 'Coming Soon',
-      badgeLive: 'LIVE',
-      badgeSoon: 'SOON',
-      actionPreview: 'Notify',
-      actionVisit: 'Preview',
-      storeTitle: 'Agentry Skills on Agensi',
-      storeDesc: 'Our interactive catalog and four official, security-scanned agent skills by Agentry Studio — live and in review on Agensi.io.',
-      catAll: 'All (5)',
-      catUi: 'UI & Design',
-      catAgents: 'Agents / MCP',
-      ctaOpenLab: 'Open Free Lab',
-      ctaAgensiAll: 'Browse on Agensi ↗',
-      storeNote: 'Every skill passes source security scanning on Agensi.io',
-      waitlistTitle: 'Be First Inside the Atelier',
-      waitlistDesc: 'Leave your email for a single launch alert when the Agentry tools store opens.',
-      emailLabel: 'Email address',
-      waitlistBtn: 'Notify Me at Launch',
-      waitlistNote: 'No spam — one launch update only.',
-      waitlistInvalid: 'Please enter a valid email address.',
-      waitlistSuccess: 'Saved locally to the launch list:',
-      toastPrefix: 'Subdomain',
-      toastSoon: 'is in preparation and launches soon.',
-      toastLang: 'Switched to English (LTR)',
+    {
+      id: 'skilltrust',
+      num: 'SYS-02',
+      title: 'SkillTrust',
+      subtitle: 'Zero-LLM Deterministic Skill Security Registry',
+      category: 'ecosystem',
+      tags: ['ecosystem', 'agents', 'live'],
+      accent: '#38f2d6',
+      span: 'span-tall',
+      status: 'live',
+      statusText: 'LIVE · v3.2.0',
+      priceLabel: 'Grade A Audit',
+      desc: 'المرجع العالمي لتدقيق مهارات SKILL.md وخوادم MCP بتحليل أمني حتمي بدون مكالمات LLM، مع بصمة SHA-256، رادار Rug-Pull، وتقارير OSV 1.6.0 وSARIF.',
+      specs: ['Zero-LLM Audit', 'SHA-256 Pinning', 'Rug-Pull Radar', 'OSV 1.6.0'],
+      metrics: [
+        { label: 'التقييم الأمني', value: 'Grade A–F / U' },
+        { label: 'اعتماد LLM', value: '0% (حتمي)' },
+        { label: 'التنسيق', value: 'SARIF 2.1' }
+      ],
+      command: 'curl -s https://skilltrust.pages.dev/api/v1/transparency.json | jq .',
+      primaryUrl: 'https://skilltrust.pages.dev/?lang=ar',
+      primaryLabel: 'افتح بوابة SkillTrust ↗',
+      secondaryUrl: 'https://skilltrust.pages.dev/.well-known/agent-card.json',
+      secondaryLabel: 'بطاقة الوكيل JSON ↗',
+      keywords: 'skilltrust سكل ترست أمان تدقيق فحص mcp skill.md rug-pull sha256 grade a'
     },
-  };
+    {
+      id: 'scanzero',
+      num: 'SYS-03',
+      title: 'ScanZero',
+      subtitle: 'Silent Static Code & Prompt-Injection Engine',
+      category: 'ecosystem',
+      tags: ['ecosystem', 'agents', 'live'],
+      accent: '#ff7b54',
+      span: '',
+      status: 'live',
+      statusText: 'ACTIVE ENGINE',
+      priceLabel: 'Zero-Leak',
+      desc: 'محرك الفحص الساكن الصامت لاكتشاف حقن الأوامر (Prompt Injection)، وتهريب Unicode المخفي، وتسريب المفاتيح والأسرار قبل تشغيل أي مهارة محلياً.',
+      specs: ['Unicode Smuggling', 'Secret Leak Guard', 'MCP Tool Poisoning'],
+      metrics: [
+        { label: 'زمن الفحص', value: '< 18ms' },
+        { label: 'الخصوصية', value: 'محلي 100%' },
+        { label: 'دقة القواعد', value: 'Deterministic' }
+      ],
+      command: 'scanzero scan ./skills --strict --fail-on=high --format=sarif',
+      primaryUrl: 'https://skilltrust.pages.dev/?lang=ar',
+      primaryLabel: 'عرض تقارير الفحص ↗',
+      keywords: 'scanzero سكان زيرو فحص صامت حقن أوامر prompt injection أسرار أمان'
+    },
+    {
+      id: 'cashvan',
+      num: 'SYS-04',
+      title: 'CashVan',
+      subtitle: 'Smart Field Distribution & Van Sales Suite',
+      category: 'ecosystem',
+      tags: ['ecosystem', 'live'],
+      accent: '#f5b971',
+      span: '',
+      status: 'live',
+      statusText: 'PRODUCTION',
+      priceLabel: 'Field Ops',
+      desc: 'منظومة التوزيع الميداني والمبيعات المباشرة من المركبات (Cash Van): إدارة خطوط السير، جرد الحمولة اللحظي، الفوترة الفورية، ومزامنة المندوبين بدون تعقيد.',
+      specs: ['Offline-First', 'Inventory Sync', 'Instant Receipts', 'Arabic RTL'],
+      metrics: [
+        { label: 'الوضع الميداني', value: 'Offline Ready' },
+        { label: 'الواجهة', value: 'عربي RTL' },
+        { label: 'التغطية', value: 'مبيعات + جرد' }
+      ],
+      command: '# CashVan Field Distribution Suite — Agentry Ecosystem',
+      primaryUrl: '#portal',
+      primaryLabel: 'طلب عرض منظومة CashVan',
+      keywords: 'cashvan كاش فان توزيع مبيعات ميدانية فواتير جرد مركبات مناديب'
+    },
+    {
+      id: 'agentry-lab',
+      num: 'SYS-05',
+      title: 'Agentry Lab',
+      subtitle: 'Interactive DESIGN.md Studio & RTL Inspector',
+      category: 'ui',
+      tags: ['ecosystem', 'ui', 'live'],
+      accent: '#38f2d6',
+      span: '',
+      status: 'live',
+      statusText: 'LIVE · FREE',
+      priceLabel: 'مجاني 100%',
+      desc: 'مختبر تصميم حي لتوليد ملفات DESIGN.md وCSS وTailwind @theme، فحص التباين اللحظي WCAG AAA، وتصحيح أكواد العربية RTL/LTR تلقائياً داخل المتصفح.',
+      specs: ['DESIGN.md Studio', 'WCAG Live Badge', 'RTL Auto-Fix', 'HSL Picker'],
+      metrics: [
+        { label: 'التكلفة', value: 'مجاني' },
+        { label: 'التصدير', value: 'MD / CSS / TW' },
+        { label: 'التشغيل', value: 'فوري بالمتصفح' }
+      ],
+      command: 'open https://agentry.space/lab/',
+      primaryUrl: './lab/',
+      primaryLabel: 'افتح المختبر الآن ↗',
+      keywords: 'lab مختبر تصميم design.md rtl wcag تباين ألوان tailwind css واجهة'
+    }
+  ];
 
   const SUBDOMAINS = [
     {
@@ -128,146 +141,195 @@
       subdomain: 'ai.agentry.space',
       status: 'live',
       version: 'v1.2',
-      ar: { title: 'مركز الوكلاء', desc: 'واجهة تشغيل وإدارة وكلاء الذكاء الاصطناعي ومراقبة المهام الحية.' },
-      en: { title: 'Agent Hub', desc: 'Control surface for running, inspecting, and coordinating active AI agents.' },
+      title: 'مركز الوكلاء',
+      desc: 'واجهة تشغيل وإدارة وكلاء Carbonum ومراقبة المهام الحية.',
+      targetId: 'carbonum'
     },
     {
       index: '02',
       subdomain: 'store.agentry.space',
       status: 'soon',
       version: 'v0.9',
-      ar: { title: 'متجر الأدوات والوكلاء', desc: 'سوق بوتيكي للوكلاء الجاهزين، السكلات المفحوصة، وحزم الأتمتة.' },
-      en: { title: 'AI Tools Store', desc: 'Boutique marketplace for ready agents, verified skills, and automation packs.' },
+      title: 'متجر الأدوات والوكلاء',
+      desc: 'سوق بوتيكي للوكلاء الجاهزين، المهارات المفحوصة، وحزم الأتمتة.',
+      targetHref: 'https://www.agensi.io/r/AGENTRYSPACE'
     },
     {
       index: '03',
       subdomain: 'docs.agentry.space',
       status: 'live',
       version: 'v1.0',
-      ar: { title: 'التوثيق والأدلة', desc: 'مراجع البناء، نظام التصميم التحريري، وأدلة الربط البرمجي.' },
-      en: { title: 'Docs & Guides', desc: 'Architecture notes, editorial design tokens, and integration guides.' },
+      title: 'التوثيق والأدلة',
+      desc: 'مراجع البناء، نظام التصميم المكاني، وأدلة الربط البرمجي.',
+      targetId: 'skilltrust'
     },
     {
       index: '04',
       subdomain: 'lab.agentry.space',
       status: 'live',
       version: 'v1.0',
-      ar: { title: 'مختبر التجارب', desc: 'مساحة النماذج الأولية ومولّد DESIGN.md وفاحص RTL المباشر.' },
-      en: { title: 'Agentry Lab', desc: 'Interactive DESIGN.md studio and live RTL code inspector.' },
+      title: 'مختبر التجارب',
+      desc: 'مولّد DESIGN.md المباشر وفاحص أكواد RTL/LTR الفوري.',
+      targetHref: './lab/'
     },
     {
       index: '05',
       subdomain: 'api.agentry.space',
       status: 'soon',
       version: 'v0.8',
-      ar: { title: 'بوابة الواجهات البرمجية', desc: 'نقاط اتصال سريعة وموثّقة لربط الوكلاء بخدمات السحابة.' },
-      en: { title: 'API Gateway', desc: 'Fast, documented endpoints linking agents to cloud infrastructure.' },
-    },
+      title: 'بوابة الواجهات البرمجية',
+      desc: 'نقاط اتصال سريعة وموثّقة لربط الوكلاء بخدمات السحابة.',
+      targetHref: '#portal'
+    }
   ];
 
-  let lang = localStorage.getItem('agentry_lang') || 'ar';
-  let activeFilter = 'all';
-  let activeCategory = 'all';
-  let activeView = 'cover';
-  let isTransitioning = false;
-  let toastTimer = null;
-  let catalogData = null;
-  let catFamily = 'all';
-  let catQuery = '';
-  let catalogProducts = [
+  const FALLBACK_PRODUCTS = [
+    {
+      id: 'ui-ux-catalog-vol1',
+      num: '00',
+      title_ar: 'كتالوك الهويات البصرية وأنماط UI/UX — الجزء الأول (50 نمطاً)',
+      priceLabel_ar: 'عربي $9 · إنجليزي $15 · برو $19',
+      status: 'live',
+      featured: true,
+      category: 'ui',
+      categoryLabel: 'Flagship · Catalog & Code Pack',
+      agensiUrl: 'https://www.agensi.io/r/AGENTRYSPACE',
+      samplePdfAr: './assets/catalog/UI-UX-Catalog-Sample-AR.pdf',
+      samplePdfEn: './assets/catalog/UI-UX-Catalog-Sample-EN.pdf',
+      description_ar: '50 هوية بصرية كاملة في 52 صفحة + حزمة المطورين (tokens.json، styles.css، Tailwind @theme، و50 مهارة للوكلاء).'
+    },
     {
       id: 'tactile-metaphor-spatial-ui-designer',
       num: '01',
       title_ar: 'Tactile Metaphor Spatial UI Designer',
-      title_en: 'Tactile Metaphor Spatial UI Designer',
-      price: 0,
-      priceLabel: 'Free',
       priceLabel_ar: 'مجاني',
       status: 'live',
       category: 'ui',
       categoryLabel: 'UI / Design System',
       agensiUrl: 'https://agensi.io/skills/tactile-metaphor-spatial-ui-designer',
-      getlyUrl: '',
-      waylUrl: '',
-      description_ar: 'نظام تصميم مكاني ولمسي جاهز لوكلاء البرمجة لتوليد واجهات غير نمطية.',
-      description_en: 'Frameless spatial and tactile UI system for AI coding agents to generate bespoke interfaces.',
+      description_ar: 'نظام تصميم مكاني ولمسي جاهز لوكلاء البرمجة لتوليد واجهات غير نمطية.'
     },
     {
       id: 'carbonum-quickstart-ai-coding-agents-mcp',
       num: '02',
       title_ar: 'Carbonum Quickstart for AI Coding Agents & MCP',
-      title_en: 'Carbonum Quickstart for AI Coding Agents & MCP',
-      price: 0,
-      priceLabel: 'Free',
       priceLabel_ar: 'مجاني',
       status: 'pending',
       category: 'agents',
       categoryLabel: 'Agents / MCP',
       agensiUrl: 'https://agensi.io/skills/carbonum-quickstart-for-ai-coding-agents-mcp',
-      getlyUrl: '',
-      waylUrl: '',
-      description_ar: 'دليل التهيئة السريعة لـ OpenCode وGemini CLI وClaude Code وCursor وربط خوادم MCP بأمان.',
-      description_en: 'Fast, safe setup guide for OpenCode, Gemini CLI, Claude Code, Cursor, and MCP servers.',
+      description_ar: 'دليل التهيئة السريعة لـ OpenCode وGemini CLI وClaude Code وCursor وربط خوادم MCP بأمان.'
     },
     {
       id: 'ai-design-atelier-pack',
       num: '03',
       title_ar: 'AI Design Atelier Pack — 10 Anti-Slop UI Systems',
-      title_en: 'AI Design Atelier Pack — 10 Anti-Slop UI Systems',
-      price: 14,
-      priceLabel: '$14',
       priceLabel_ar: '$14 · دفعة واحدة',
       status: 'pending',
       category: 'ui',
       categoryLabel: 'UI / Design Systems (LTR & RTL)',
       agensiUrl: 'https://agensi.io/skills/ai-design-atelier-pack-10-anti-slop-ui-systems',
-      getlyUrl: '',
-      waylUrl: '',
-      description_ar: '10 أنظمة تصميم Anti-Slop جاهزة بصيغة DESIGN.md + SKILL.md مع دعم كامل للعربية والإنجليزية.',
-      description_en: '10 cohesive Anti-Slop design systems (DESIGN.md + SKILL.md) with full LTR & RTL support.',
+      description_ar: '10 أنظمة تصميم Anti-Slop جاهزة بصيغة DESIGN.md + SKILL.md مع دعم كامل للعربية والإنجليزية.'
     },
     {
       id: 'carbonum-safe-loop',
       num: '04',
       title_ar: 'Carbonum Safe Loop — Autonomous Coding Guardrails',
-      title_en: 'Carbonum Safe Loop — Autonomous Coding Guardrails',
-      price: 12,
-      priceLabel: '$12',
       priceLabel_ar: '$12 · دفعة واحدة',
       status: 'pending',
       category: 'agents',
       categoryLabel: 'Agents / Guardrails',
       agensiUrl: 'https://agensi.io/skills/carbonum-safe-loop-autonomous-coding-guardrails',
-      getlyUrl: '',
-      waylUrl: '',
-      description_ar: 'قواعد أمان وسقف ميزانية وعزل git worktree لحماية الوكلاء من الحلقات المفرغة واستنزاف التوكنز.',
-      description_en: 'Budget caps, atomic state, anti-cheat tests, and git worktree safety for AI coding loops.',
-    },
+      description_ar: 'قواعد أمان وسقف ميزانية وعزل git worktree لحماية الوكلاء من الحلقات المفرغة واستنزاف التوكنز.'
+    }
   ];
 
-  const listEl = document.getElementById('subdomains-list');
-  const storeGridEl = document.getElementById('store-grid');
-  const catGridEl = document.getElementById('cat-50-grid');
-  const catFiltersEl = document.getElementById('cat-filters');
-  const catSearchEl = document.getElementById('cat-search');
-  const styleModalEl = document.getElementById('style-modal');
-  const smTitleEl = document.getElementById('sm-title');
-  const smFamEl = document.getElementById('sm-fam');
-  const smBodyEl = document.getElementById('sm-body');
-  const smCloseEl = document.getElementById('sm-close');
-  const langBtn = document.getElementById('lang-toggle');
-  const toastEl = document.getElementById('toast');
-  const curtainEl = document.getElementById('curtain');
-  const dockIndicator = document.getElementById('dock-indicator');
-  const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
-  const waitlistForm = document.getElementById('waitlist-form');
-  const waitlistEmail = document.getElementById('waitlist-email');
-  const waitlistFeedback = document.getElementById('waitlist-feedback');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ORBIT_SATELLITES = [
+    { id: 'carbonum', label: 'Carbonum', tag: 'ACP', color: '#a78bfa', rx: 0.44, ry: 0.24, tilt: -0.22, phase: 0.15, speed: 0.28 },
+    { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.43, ry: 0.26, tilt: 0.18, phase: 1.25, speed: 0.28 },
+    { id: 'cashvan', label: 'CashVan', tag: 'OPS', color: '#f5b971', rx: 0.42, ry: 0.25, tilt: -0.14, phase: 2.30, speed: 0.28 },
+    { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.44, ry: 0.24, tilt: 0.22, phase: 3.35, speed: 0.28 },
+    { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.26, tilt: -0.18, phase: 4.40, speed: 0.28 },
+    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#ff9f43', rx: 0.43, ry: 0.25, tilt: 0.14, phase: 5.45, speed: 0.28 }
+  ];
 
-  function showToast(message) {
+  let storeProducts = FALLBACK_PRODUCTS.slice();
+  let catalogData = null;
+  let activeLens = 'all';
+  let activeCatFamily = 'all';
+  let catQuery = '';
+  let catExpanded = false;
+  let soundEnabled = false;
+  let audioCtx = null;
+  let toastTimer = null;
+  let simRunning = false;
+  let cmdSelectedIdx = 0;
+  let cmdFiltered = [];
+
+  /* ========================================================================
+     2. Web Audio Micro-Synth (Zero External Audio Files)
+     ======================================================================== */
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq = 520, duration = 0.055, type = 'sine', volume = 0.045) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 1.18), now + duration);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    } catch (_) {}
+  }
+
+  const sfx = {
+    hover: () => playTone(680, 0.03, 'sine', 0.018),
+    click: () => playTone(440, 0.06, 'triangle', 0.045),
+    xray: () => {
+      playTone(320, 0.09, 'sawtooth', 0.025);
+      setTimeout(() => playTone(640, 0.11, 'sine', 0.03), 55);
+    },
+    pulse: (step) => playTone(380 + step * 110, 0.12, 'triangle', 0.04)
+  };
+
+  /* ========================================================================
+     3. Helpers & Toast
+     ======================================================================== */
+
+  const toastEl = document.getElementById('toast');
+
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
     if (!toastEl) return;
-    toastEl.textContent = message;
+    toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -275,341 +337,759 @@
     }, 2800);
   }
 
-  function positionDockIndicator(instant = false) {
-    if (!dockIndicator) return;
-    const activeBtn = dockBtns.find((btn) => btn.getAttribute('data-nav') === activeView);
-    if (!activeBtn) return;
-    if (instant) dockIndicator.classList.add('no-anim');
-    dockIndicator.style.width = `${activeBtn.offsetWidth}px`;
-    dockIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-    if (instant) {
-      void dockIndicator.offsetWidth;
-      requestAnimationFrame(() => dockIndicator.classList.remove('no-anim'));
-    }
+  function getAllNodes() {
+    const prodNodes = storeProducts.map((p) => ({
+      id: p.id,
+      num: `SKILL-${p.num}`,
+      title: p.title_ar || p.name,
+      subtitle: p.categoryLabel || 'Agentry Store Skill',
+      category: p.category || 'ui',
+      tags: [p.category || 'ui', p.status === 'live' ? 'live' : 'pending'],
+      accent: p.category === 'agents' ? '#a78bfa' : '#f5b971',
+      span: p.num === '00' ? 'span-wide' : (p.num === '04' ? 'span-full' : ''),
+      status: p.status || 'live',
+      statusText: p.status === 'live' ? 'LIVE · متاح الآن' : 'قيد المراجعة / قريباً',
+      priceLabel: p.priceLabel_ar || p.priceLabel || 'مجاني',
+      desc: p.description_ar || p.description_en || '',
+      specs: [p.categoryLabel || 'Agensi Skill', p.status === 'live' ? 'Grade A Ready' : 'In Review'],
+      metrics: [
+        { label: 'التسعير', value: p.priceLabel_ar || p.priceLabel || 'مجاني' },
+        { label: 'التصنيف', value: p.category === 'agents' ? 'وكلاء / MCP' : 'واجهات UI' },
+        { label: 'الحالة', value: p.status === 'live' ? 'متاح الآن' : 'قريباً' }
+      ],
+      command: p.num === '00'
+        ? '# UI/UX Design Systems Catalog Vol.1 (50 Styles)\n# Samples: ./assets/catalog/UI-UX-Catalog-Sample-AR.pdf'
+        : `agensi install ${p.id}`,
+      primaryUrl: p.agensiUrl || 'https://www.agensi.io/r/AGENTRYSPACE',
+      primaryLabel: p.status === 'live' ? 'احصل على المهارة على Agensi ↗' : 'معاينة على Agensi ↗',
+      secondaryUrl: p.samplePdfAr || (p.num === '00' ? '#catalog' : './lab/'),
+      secondaryLabel: p.samplePdfAr ? 'تحميل عينة PDF العربية ↓' : 'افتح المختبر ↗',
+      keywords: `${p.id} ${p.title_ar || ''} ${p.description_ar || ''} ${p.categoryLabel || ''}`.toLowerCase()
+    }));
+    return [...ECOSYSTEM_ITEMS, ...prodNodes];
   }
 
-  function setActiveViewDOM(viewName) {
-    activeView = viewName;
-    document.body.setAttribute('data-active-view', viewName);
+  /* ========================================================================
+     4. 3D Neural Starfield Canvas + Cursor Raycast
+     ======================================================================== */
 
-    VIEWS.forEach((name) => {
-      const el = document.getElementById(`view-${name}`);
-      if (!el) return;
-      const isTarget = name === viewName;
-      el.hidden = !isTarget;
-      el.classList.toggle('is-active', isTarget);
-      if (isTarget) {
-        const scroller = el.querySelector('.view-scroll');
-        if (scroller) scroller.scrollTop = 0;
+  const pointer = {
+    x: window.innerWidth * 0.5,
+    y: window.innerHeight * 0.5,
+    tx: window.innerWidth * 0.5,
+    ty: window.innerHeight * 0.5,
+    active: false
+  };
+
+  function initNeuralCanvas() {
+    const canvas = document.getElementById('neuralCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let nodes = [];
+
+    function createNodes() {
+      const count = window.innerWidth < 768 ? 40 : 78;
+      nodes = Array.from({ length: count }, () => ({
+        x: (Math.random() - 0.5) * 1400,
+        y: (Math.random() - 0.5) * 900,
+        z: 180 + Math.random() * 820,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.24,
+        vz: -0.35 - Math.random() * 0.35,
+        hue: Math.random() > 0.65 ? '#f5b971' : '#38f2d6'
+      }));
+    }
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createNodes();
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const isXray = document.documentElement.dataset.mode === 'xray';
+      const parX = ((pointer.x / Math.max(1, w)) - 0.5) * -42;
+      const parY = ((pointer.y / Math.max(1, h)) - 0.5) * -32;
+      const proj = [];
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!reducedMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          n.z += n.vz;
+          if (n.z < 120) {
+            n.z = 980;
+            n.x = (Math.random() - 0.5) * 1400;
+            n.y = (Math.random() - 0.5) * 900;
+          }
+        }
+        const scale = 520 / n.z;
+        const sx = w * 0.5 + (n.x + parX) * scale;
+        const sy = h * 0.5 + (n.y + parY) * scale;
+        if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) continue;
+        const r = Math.max(0.8, Math.min(2.8, scale * 1.45));
+        const alpha = Math.max(0.14, Math.min(0.85, (1000 - n.z) / 880));
+        proj.push({ sx, sy, r, alpha, hue: isXray ? '#38f2d6' : n.hue });
       }
-    });
 
-    dockBtns.forEach((btn) => {
-      const isTarget = btn.getAttribute('data-nav') === viewName;
-      btn.classList.toggle('is-active', isTarget);
-      if (isTarget) btn.setAttribute('aria-current', 'page');
-      else btn.removeAttribute('aria-current');
-    });
+      // Inter-node links (dist < 135px)
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < proj.length; i++) {
+        const a = proj[i];
+        for (let j = i + 1; j < proj.length; j++) {
+          const b = proj[j];
+          const dx = a.sx - b.sx;
+          const dy = a.sy - b.sy;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            const op = (1 - dist / 135) * (isXray ? 0.34 : 0.16);
+            ctx.strokeStyle = isXray
+              ? `rgba(56, 242, 214, ${op.toFixed(3)})`
+              : `rgba(182, 192, 212, ${op.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+            ctx.stroke();
+          }
+        }
+      }
 
-    const pdfArBtn = document.getElementById('pdf-btn-ar');
-    const pdfEnBtn = document.getElementById('pdf-btn-en');
-    if (pdfArBtn && pdfEnBtn) {
-      pdfArBtn.classList.toggle('btn-burgundy', lang === 'ar');
-      pdfArBtn.classList.toggle('btn-outline', lang !== 'ar');
-      pdfEnBtn.classList.toggle('btn-burgundy', lang === 'en');
-      pdfEnBtn.classList.toggle('btn-outline', lang !== 'en');
+      // Cyan Cursor Raycast (cdist < 170px)
+      if (pointer.active && finePointer) {
+        ctx.lineWidth = 1;
+        for (let i = 0; i < proj.length; i++) {
+          const p = proj[i];
+          const cdist = Math.hypot(p.sx - pointer.x, p.sy - pointer.y);
+          if (cdist < 170) {
+            const op = (1 - cdist / 170) * 0.55;
+            ctx.strokeStyle = `rgba(56, 242, 214, ${op.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(p.sx, p.sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Render star nodes
+      for (let i = 0; i < proj.length; i++) {
+        const p = proj[i];
+        ctx.fillStyle = p.hue;
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (!reducedMotion) requestAnimationFrame(frame);
     }
 
-    const catAllBtn = document.getElementById('store-cat-all');
-    if (catAllBtn) {
-      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
-    }
-
-    requestAnimationFrame(() => positionDockIndicator(true));
+    frame();
   }
 
-  function navigateTo(target, { updateHash = true, instant = false } = {}) {
-    if (!VIEWS.includes(target)) target = 'cover';
-    if (target === activeView && !instant) return;
-    if (isTransitioning) return;
+  /* ========================================================================
+     5. Custom Spatial Cursor (Lerp), Live Telemetry & Kinetic Specular Glow
+     ======================================================================== */
 
-    if (updateHash && window.location.hash !== `#${target}`) {
-      history.pushState(null, '', `#${target}`);
-    }
+  const cursorEl = document.getElementById('spatialCursor');
+  const cursorLabelEl = document.getElementById('cursorLabel');
+  const telemetryEl = document.getElementById('telemetryCoords');
+  const kineticTitleEl = document.querySelector('.kinetic-title');
 
-    if (instant || reducedMotion.matches || !curtainEl) {
-      setActiveViewDOM(target);
-      return;
-    }
-
-    isTransitioning = true;
-    curtainEl.classList.remove('is-exiting');
-    void curtainEl.offsetWidth;
-    curtainEl.classList.add('is-entering');
-
-    setTimeout(() => {
-      setActiveViewDOM(target);
-      curtainEl.classList.remove('is-entering');
-      void curtainEl.offsetWidth;
-      curtainEl.classList.add('is-exiting');
-
-      setTimeout(() => {
-        curtainEl.classList.remove('is-exiting');
-        isTransitioning = false;
-      }, 420);
-    }, 340);
+  function pad3(n) {
+    return String(Math.max(0, Math.min(999, Math.round(n)))).padStart(3, '0');
   }
 
-  function applyStaticTranslations() {
-    const dict = I18N[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = dict.pageTitle;
-    if (langBtn) langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
+  function updateTelemetry() {
+    if (!telemetryEl) return;
+    const zVal = Math.round((window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)) * 99);
+    telemetryEl.textContent = `X:${pad3(pointer.tx)} Y:${pad3(pointer.ty)} Z:+${String(zVal).padStart(2, '0')}`;
+  }
 
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+  window.addEventListener('scroll', updateTelemetry, { passive: true });
+
+  if (finePointer) {
+    let lastHoverTarget = null;
+
+    document.addEventListener('mousemove', (e) => {
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.active = true;
+      if (cursorEl) cursorEl.classList.add('is-visible');
+      updateTelemetry();
+
+      // Kinetic subtle tilt on Hero Title
+      if (kineticTitleEl && !reducedMotion && window.scrollY < window.innerHeight) {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 6;
+        const ny = (e.clientY / window.innerHeight - 0.5) * -5;
+        kineticTitleEl.style.transform = `perspective(900px) rotateY(${nx.toFixed(2)}deg) rotateX(${ny.toFixed(2)}deg)`;
+      }
+
+      // Contextual cursor label
+      const tagged = e.target.closest('[data-cursor]');
+      if (cursorEl && cursorLabelEl) {
+        if (tagged) {
+          const txt = tagged.getAttribute('data-cursor');
+          cursorLabelEl.textContent = txt;
+          cursorEl.classList.add('has-label');
+          if (tagged !== lastHoverTarget) {
+            lastHoverTarget = tagged;
+            sfx.hover();
+          }
+        } else {
+          cursorEl.classList.remove('has-label');
+          lastHoverTarget = null;
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      pointer.active = false;
+      if (cursorEl) cursorEl.classList.remove('is-visible');
     });
 
-    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-html');
-      if (dict[key]) el.innerHTML = dict[key];
+    // Lerp animation loop for spatial cursor
+    (function cursorLoop() {
+      pointer.x += (pointer.tx - pointer.x) * 0.22;
+      pointer.y += (pointer.ty - pointer.y) * 0.22;
+      if (cursorEl) {
+        cursorEl.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+      }
+      requestAnimationFrame(cursorLoop);
+    })();
+  }
+
+  // Liquid Glass Specular Tracking + 3D Bento Tilt via delegated pointer events
+  function bindSpecularAndTilt() {
+    if (!finePointer) return;
+    document.addEventListener('pointermove', (e) => {
+      const panel = e.target.closest('.glass-panel, .bento-card');
+      if (!panel) return;
+      const rect = panel.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      panel.style.setProperty('--mx', `${x}px`);
+      panel.style.setProperty('--my', `${y}px`);
+      panel.style.setProperty('--glow-opacity', '1');
+
+      if (panel.classList.contains('bento-card') && !reducedMotion) {
+        const rx = ((y / rect.height) - 0.5) * -8;
+        const ry = ((x / rect.width) - 0.5) * 9;
+        panel.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (e) => {
+      const panel = e.target.closest('.glass-panel, .bento-card');
+      if (!panel || panel.contains(e.relatedTarget)) return;
+      panel.style.setProperty('--glow-opacity', '0');
+      if (panel.classList.contains('bento-card')) {
+        panel.style.transform = '';
+      }
+    }, { passive: true });
+  }
+
+  /* ========================================================================
+     6. 3D Orbiting Satellites in Hero Stage
+     ======================================================================== */
+
+  function initOrbitSatellites() {
+    const container = document.getElementById('orbitSatellites');
+    const scene = document.getElementById('orbitScene');
+    if (!container || !scene) return;
+
+    container.innerHTML = ORBIT_SATELLITES.map((s) => `
+      <button type="button" class="orbit-sat" data-inspect="${escapeHtml(s.id)}" data-cursor="INSPECT ${escapeHtml(s.label.toUpperCase())}" style="--sat-color:${s.color}">
+        <span class="sat-dot"></span>
+        <span>${escapeHtml(s.label)}</span>
+        <span class="sat-tag mono">${escapeHtml(s.tag)}</span>
+      </button>
+    `).join('');
+
+    const satEls = Array.from(container.querySelectorAll('.orbit-sat'));
+    let t = 0;
+    let paused = false;
+
+    scene.addEventListener('mouseenter', () => { paused = true; });
+    scene.addEventListener('mouseleave', () => { paused = false; });
+
+    function tick() {
+      const rect = scene.getBoundingClientRect();
+      const size = Math.max(260, rect.width || 420);
+      if (!paused && !reducedMotion) t += 0.014;
+
+      ORBIT_SATELLITES.forEach((s, idx) => {
+        const el = satEls[idx];
+        if (!el) return;
+        const angle = s.phase + t * s.speed;
+        const x0 = Math.cos(angle) * (size * s.rx);
+        const y0 = Math.sin(angle) * (size * s.ry);
+        // Apply orbital plane tilt
+        const cosT = Math.cos(s.tilt);
+        const sinT = Math.sin(s.tilt);
+        const x = x0 * cosT - y0 * sinT;
+        const y = x0 * sinT + y0 * cosT;
+        const depth = (Math.sin(angle) + 1) * 0.5; // 0 (back) .. 1 (front)
+        const scale = 0.8 + depth * 0.28;
+        const opacity = 0.55 + depth * 0.45;
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(2 + depth * 12));
+      });
+
+      if (!reducedMotion) requestAnimationFrame(tick);
+    }
+
+    tick();
+  }
+
+  /* ========================================================================
+     7. NEURAL_ROUTER Smart Intent Matcher
+     ======================================================================== */
+
+  function initNeuralRouter() {
+    const form = document.getElementById('neuralRouterForm');
+    const input = document.getElementById('neuralRouterInput');
+    const resultEl = document.getElementById('routerResult');
+    if (!form || !input || !resultEl) return;
+
+    function routeQuery(raw) {
+      const q = raw.trim().toLowerCase();
+      if (!q) {
+        resultEl.hidden = true;
+        return;
+      }
+
+      const nodes = getAllNodes();
+      let best = nodes[0];
+      let bestScore = -1;
+
+      nodes.forEach((n) => {
+        let score = 0;
+        const hay = `${n.id} ${n.title} ${n.subtitle} ${n.desc} ${n.keywords || ''}`.toLowerCase();
+        q.split(/\s+/).forEach((tok) => {
+          if (tok.length < 2) return;
+          if (hay.includes(tok)) score += 3;
+          if (n.title.toLowerCase().includes(tok)) score += 4;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          best = n;
+        }
+      });
+
+      // Fallback intent hints
+      if (bestScore <= 0) {
+        if (/تصميم|واجهة|ألوان|rtl|كتالوك|نمط/.test(q)) {
+          best = nodes.find((n) => n.id === 'agentry-lab') || nodes[0];
+        } else if (/أمان|فحص|ثغر|mcp|حقن/.test(q)) {
+          best = nodes.find((n) => n.id === 'skilltrust') || nodes[0];
+        } else if (/توزيع|مبيعات|مندوب|فاتور/.test(q)) {
+          best = nodes.find((n) => n.id === 'cashvan') || nodes[0];
+        }
+      }
+
+      sfx.click();
+      resultEl.innerHTML = `
+        <div class="router-res-copy">
+          <span class="router-res-tag mono">MATCH FOUND // ${escapeHtml(best.num)}</span>
+          <strong class="router-res-title">${escapeHtml(best.title)}</strong>
+          <span class="router-res-sub">${escapeHtml(best.desc)}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-cyan" style="min-height:36px;padding:6px 14px;font-size:0.78rem;" data-inspect="${escapeHtml(best.id)}">فحص البطاقة</button>
+          <a href="${escapeHtml(best.primaryUrl)}" ${best.primaryUrl.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn-glass" style="min-height:36px;padding:6px 14px;font-size:0.78rem;">فتح مباشر ↗</a>
+        </div>
+      `;
+      resultEl.hidden = false;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      routeQuery(input.value);
     });
 
-    const pdfArBtn = document.getElementById('pdf-btn-ar');
-    const pdfEnBtn = document.getElementById('pdf-btn-en');
-    if (pdfArBtn && pdfEnBtn) {
-      pdfArBtn.classList.toggle('btn-burgundy', lang === 'ar');
-      pdfArBtn.classList.toggle('btn-outline', lang !== 'ar');
-      pdfEnBtn.classList.toggle('btn-burgundy', lang === 'en');
-      pdfEnBtn.classList.toggle('btn-outline', lang !== 'en');
-    }
+    document.querySelectorAll('[data-route-query]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-route-query') || '';
+        input.value = q;
+        routeQuery(q);
+      });
+    });
+  }
 
-    const catAllBtn = document.getElementById('store-cat-all');
-    if (catAllBtn) {
-      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
-    }
+  /* ========================================================================
+     8. Observatory Bento Grid + Sliding Lens Bar + Subdomains Matrix
+     ======================================================================== */
 
-    requestAnimationFrame(() => positionDockIndicator(true));
+  const bentoGridEl = document.getElementById('bentoGrid');
+  const lensBarEl = document.getElementById('lensBar');
+  const lensIndicatorEl = document.getElementById('lensIndicator');
+  const subdomainsGridEl = document.getElementById('subdomainsGrid');
+
+  function positionLensIndicator(instant = false) {
+    if (!lensBarEl || !lensIndicatorEl) return;
+    const activeBtn = lensBarEl.querySelector('.lens-btn.is-active');
+    if (!activeBtn) return;
+    if (instant) lensIndicatorEl.classList.add('no-anim');
+    lensIndicatorEl.style.width = `${activeBtn.offsetWidth}px`;
+    lensIndicatorEl.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    if (instant) {
+      void lensIndicatorEl.offsetWidth;
+      requestAnimationFrame(() => lensIndicatorEl.classList.remove('no-anim'));
+    }
+  }
+
+  function renderObservatory() {
+    if (!bentoGridEl) return;
+    const all = getAllNodes();
+    const statEl = document.getElementById('statTotalNodes');
+    if (statEl) statEl.textContent = String(all.length);
+
+    const filtered = all.filter((item) => {
+      if (activeLens === 'all') return true;
+      if (activeLens === 'live') return item.status === 'live';
+      return item.tags.includes(activeLens);
+    });
+
+    bentoGridEl.innerHTML = filtered.map((item) => {
+      const spanClass = activeLens === 'all' ? item.span : '';
+      const isLive = item.status === 'live';
+      return `
+        <article class="bento-card glass-panel ${spanClass}" style="--card-accent:${escapeHtml(item.accent)}" data-inspect="${escapeHtml(item.id)}" data-cursor="INSPECT" tabindex="0">
+          <div class="bento-top">
+            <span class="bento-badge mono"><i></i>${escapeHtml(item.num)}</span>
+            <span class="bento-price mono" dir="ltr">${escapeHtml(item.priceLabel)}</span>
+          </div>
+          <span class="bento-cat mono">${escapeHtml(item.subtitle)}</span>
+          <h3 class="bento-title">${escapeHtml(item.title)}</h3>
+          <p class="bento-desc">${escapeHtml(item.desc)}</p>
+          <div class="bento-specs">
+            ${item.specs.slice(0, 4).map((sp) => `<span class="spec-pill mono">${escapeHtml(sp)}</span>`).join('')}
+          </div>
+          <div class="bento-foot">
+            <span class="bento-status mono ${isLive ? '' : 'pending'}">${escapeHtml(item.statusText)}</span>
+            <span class="bento-cta">فحص التفاصيل ↗</span>
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
   function renderSubdomains() {
-    if (!listEl) return;
-    const dict = I18N[lang];
-    const items = SUBDOMAINS.filter((item) =>
-      activeFilter === 'all' ? true : item.status === activeFilter
-    );
+    if (!subdomainsGridEl) return;
+    subdomainsGridEl.innerHTML = SUBDOMAINS.map((s) => `
+      <button type="button" class="sub-item" data-sub-index="${s.index}" data-cursor="${s.status === 'live' ? 'OPEN' : 'SOON'}">
+        <div class="sub-item-top">
+          <span class="sub-domain mono">${escapeHtml(s.subdomain)}</span>
+          <span class="sub-state mono ${s.status}">${s.status === 'live' ? 'LIVE' : 'SOON'}</span>
+        </div>
+        <strong class="sub-name">${escapeHtml(s.title)}</strong>
+        <span class="sub-desc">${escapeHtml(s.desc)}</span>
+      </button>
+    `).join('');
 
-    listEl.innerHTML = items
-      .map((item) => {
-        const copy = item[lang];
-        const isLive = item.status === 'live';
-        return `
-          <li class="index-row">
-            <span class="index-num" aria-hidden="true">${item.index}</span>
-            <div class="index-main">
-              <div class="index-domain-line">
-                <span class="index-domain mono">${item.subdomain}</span>
-                <span class="status-tag mono ${isLive ? 'live' : 'soon'}">${isLive ? dict.badgeLive : dict.badgeSoon}</span>
-              </div>
-              <h3 class="index-title">${copy.title}</h3>
-              <p class="index-desc">${copy.desc}</p>
-            </div>
-            <div class="index-right">
-              <span class="index-ver mono">${item.version}</span>
-              <button type="button" class="index-action" data-subdomain="${item.subdomain}" data-status="${item.status}">
-                ${isLive ? dict.actionVisit : dict.actionPreview}
-              </button>
-            </div>
-          </li>
-        `;
-      })
-      .join('');
-  }
-
-  function escapeHtml(value) {
-    return String(value ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function formatStatusLabel(status) {
-    if (lang === 'ar') {
-      if (status === 'live') return 'متاح الآن · LIVE';
-      return 'قيد المراجعة / قريباً';
-    }
-    if (status === 'live') return 'LIVE';
-    return 'In Review / Coming Soon';
-  }
-
-  function renderStoreGrid() {
-    if (!storeGridEl) return;
-    const catAllBtn = document.getElementById('store-cat-all');
-    if (catAllBtn) {
-      catAllBtn.textContent = lang === 'ar' ? `الكل (${catalogProducts.length})` : `All (${catalogProducts.length})`;
-    }
-    const items = catalogProducts.filter((p) =>
-      activeCategory === 'all' ? true : p.category === activeCategory
-    );
-    storeGridEl.innerHTML = items
-      .map((item) => {
-        const title = lang === 'ar' ? (item.title_ar || item.name) : (item.title_en || item.name);
-        const desc = lang === 'ar' ? (item.description_ar || item.tagline_ar || '') : (item.description_en || item.tagline_en || '');
-        const priceLabel = lang === 'ar' ? (item.priceLabel_ar || item.priceLabel || 'Free') : (item.priceLabel || 'Free');
-        const isLive = item.status === 'live';
-        const statusLabel = formatStatusLabel(item.status);
-        const url = item.agensiUrl || item.getlyUrl || item.waylUrl || 'https://www.agensi.io/r/AGENTRYSPACE';
-        const ctaLabel = isLive
-          ? (lang === 'ar' ? 'احصل على المهارة ↗' : 'Get Skill ↗')
-          : (lang === 'ar' ? 'عرض على Agensi ↗' : 'View on Agensi ↗');
-        const isFeatured = item.featured && item.num === '00';
-        return `
-          <article class="catalog-card${isFeatured ? ' is-featured' : ''}">
-            <div class="catalog-card-top">
-              <span class="catalog-num mono">${escapeHtml(item.num || '')}</span>
-              <span class="badge-amber mono" dir="ltr">${escapeHtml(priceLabel)}</span>
-            </div>
-            <span class="catalog-cat mono">${escapeHtml(item.categoryLabel || '')}</span>
-            <h3 class="catalog-name">${escapeHtml(title)}</h3>
-            <p class="catalog-meta">${escapeHtml(desc)}</p>
-            <div class="catalog-card-foot">
-              <span class="catalog-status mono ${isLive ? 'live' : 'pending'}">${escapeHtml(statusLabel)}</span>
-              <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="catalog-link">${escapeHtml(ctaLabel)}</a>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-  }
-
-  async function loadCatalogProducts() {
-    try {
-      const res = await fetch('./data/products.json?v=4', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data.products) && data.products.length > 0) {
-        catalogProducts = data.products;
-        renderStoreGrid();
-      }
-    } catch (_) {
-      // Keep inline fallback matching data/products.json
-    }
-  }
-
-  // Global delegated navigation (zero scrollIntoView)
-  document.addEventListener('click', (e) => {
-    const navTrigger = e.target.closest('[data-nav]');
-    if (!navTrigger) return;
-    const target = navTrigger.getAttribute('data-nav');
-    if (target) navigateTo(target);
-  });
-
-  // Sync with browser Back / Forward via URL Hash
-  window.addEventListener('hashchange', () => {
-    const hashView = window.location.hash.replace('#', '');
-    navigateTo(VIEWS.includes(hashView) ? hashView : 'cover', { updateHash: false });
-  });
-
-  window.addEventListener('resize', positionDockIndicator, { passive: true });
-
-  // Language switch
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      localStorage.setItem('agentry_lang', lang);
-      applyStaticTranslations();
-      renderSubdomains();
-      renderStoreGrid();
-      renderCatalogFilters();
-      renderCatalogGrid();
-      showToast(I18N[lang].toastLang);
-    });
-  }
-
-  // Subdomain filters
-  document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      activeFilter = btn.getAttribute('data-filter') || 'all';
-      renderSubdomains();
-    });
-  });
-
-  // Subdomain actions -> jump to #access via curtain wipe if soon
-  if (listEl) {
-    listEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.index-action');
+    subdomainsGridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sub-index]');
       if (!btn) return;
-      const domain = btn.getAttribute('data-subdomain');
-      const status = btn.getAttribute('data-status');
-      const dict = I18N[lang];
-      if (domain === 'lab.agentry.space') {
-        window.location.href = './lab/';
-        return;
-      }
-      if (domain === 'store.agentry.space') {
-        navigateTo('store');
-        return;
-      }
-      if (status === 'soon') {
-        showToast(`${dict.toastPrefix} ${domain} ${dict.toastSoon}`);
-        navigateTo('access');
-      } else {
-        showToast(`${dict.toastPrefix} ${domain} — ${dict.badgeLive}`);
+      const item = SUBDOMAINS.find((x) => x.index === btn.getAttribute('data-sub-index'));
+      if (!item) return;
+      sfx.click();
+      if (item.targetId) {
+        openNodeInspector(item.targetId);
+      } else if (item.targetHref) {
+        if (item.targetHref.startsWith('http')) {
+          window.open(item.targetHref, '_blank', 'noopener');
+        } else if (item.targetHref.startsWith('#')) {
+          document.querySelector(item.targetHref)?.scrollIntoView({ behavior: 'smooth' });
+          showToast(`النطاق ${item.subdomain} قيد التجهيز — سجّل في بوابة الوصول المبكر.`);
+        } else {
+          window.location.href = item.targetHref;
+        }
       }
     });
   }
 
-  // Store category tabs
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        b.classList.remove('active');
+  if (lensBarEl) {
+    lensBarEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lens-btn');
+      if (!btn) return;
+      sfx.click();
+      lensBarEl.querySelectorAll('.lens-btn').forEach((b) => {
+        b.classList.remove('is-active');
         b.setAttribute('aria-selected', 'false');
       });
-      btn.classList.add('active');
+      btn.classList.add('is-active');
       btn.setAttribute('aria-selected', 'true');
-      activeCategory = btn.getAttribute('data-category') || 'agents';
-      renderStoreGrid();
+      activeLens = btn.getAttribute('data-lens') || 'all';
+      positionLensIndicator(false);
+      renderObservatory();
     });
-  });
 
-  // Waitlist form
-  if (waitlistForm && waitlistEmail && waitlistFeedback) {
-    const saved = localStorage.getItem('agentry_waitlist_email');
-    if (saved) waitlistEmail.value = saved;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => positionLensIndicator(true)).observe(lensBarEl);
+    }
+  }
 
-    waitlistForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = waitlistEmail.value.trim();
-      const dict = I18N[lang];
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  /* ========================================================================
+     9. Interactive 50-Style Catalog (Preserved with Liquid Glass Cards)
+     ======================================================================== */
 
-      if (!valid) {
-        waitlistFeedback.textContent = dict.waitlistInvalid;
-        waitlistFeedback.className = 'waitlist-feedback error';
-        waitlistEmail.focus();
-        return;
-      }
+  const catGridEl = document.getElementById('catGrid');
+  const catFamilyBarEl = document.getElementById('catFamilyBar');
+  const catSearchEl = document.getElementById('catSearch');
+  const catCountBadgeEl = document.getElementById('catCountBadge');
+  const catExpandWrapEl = document.getElementById('catExpandWrap');
+  const catExpandBtnEl = document.getElementById('catExpandBtn');
 
-      localStorage.setItem('agentry_waitlist_email', email);
-      waitlistFeedback.textContent = `${dict.waitlistSuccess} ${email}`;
-      waitlistFeedback.className = 'waitlist-feedback success';
-      showToast(`${dict.waitlistSuccess} ${email}`);
+  function renderCatalogFamilies() {
+    if (!catFamilyBarEl || !catalogData) return;
+    const pills = [
+      { id: 'all', label: `الكل (${catalogData.totalStyles || 50})` },
+      { id: 'free', label: `المجانية (${catalogData.freeCount || 5})` },
+      ...catalogData.families.map((f) => ({ id: f.id, label: `${f.num} ${f.titleAr}` }))
+    ];
+    catFamilyBarEl.innerHTML = pills.map((p) => `
+      <button type="button" class="cat-chip${activeCatFamily === p.id ? ' is-active' : ''}" data-fam="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>
+    `).join('');
+  }
+
+  function renderCatalogGrid() {
+    if (!catGridEl || !catalogData) return;
+    const q = catQuery.trim().toLowerCase();
+    const list = catalogData.styles.filter((st) => {
+      if (activeCatFamily === 'free' && st.locked) return false;
+      if (activeCatFamily !== 'all' && activeCatFamily !== 'free' && st.familyId !== activeCatFamily) return false;
+      if (!q) return true;
+      const hay = `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${(st.swatches || []).map((s) => s.hex).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (catCountBadgeEl) {
+      catCountBadgeEl.textContent = `${list.length} / ${catalogData.styles.length}`;
+    }
+
+    const limit = (!catExpanded && activeCatFamily === 'all' && !q) ? 12 : list.length;
+    const visible = list.slice(0, limit);
+
+    catGridEl.innerHTML = visible.map((st) => {
+      const dots = (st.swatches || []).slice(0, 5).map((s) => `<i style="background:${escapeHtml(s.hex)};"></i>`).join('');
+      return `
+        <button type="button" class="cat-card" data-style-num="${escapeHtml(st.num)}" data-cursor="SPECIMEN #${escapeHtml(st.num)}" style="--st-accent:${escapeHtml(st.colors.accent || '#38f2d6')}">
+          <div class="cat-card-top">
+            <span class="cat-num mono" dir="ltr">#${escapeHtml(st.num)}</span>
+            <span class="cat-badge mono ${st.locked ? 'pro' : 'free'}">${st.locked ? '🔒 PRO' : 'FREE ✓'}</span>
+          </div>
+          <h3 class="cat-name">${escapeHtml(st.nameAr)}</h3>
+          <span class="cat-en mono" dir="ltr">${escapeHtml(st.nameEn)}</span>
+          <div class="cat-swatches">${dots}</div>
+        </button>
+      `;
+    }).join('');
+
+    if (catExpandWrapEl && catExpandBtnEl) {
+      const hasMore = list.length > limit;
+      catExpandWrapEl.hidden = !hasMore;
+      catExpandBtnEl.textContent = `عرض جميع الـ ${list.length} نمطاً`;
+    }
+  }
+
+  if (catFamilyBarEl) {
+    catFamilyBarEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fam]');
+      if (!btn) return;
+      sfx.click();
+      activeCatFamily = btn.getAttribute('data-fam') || 'all';
+      renderCatalogFamilies();
+      renderCatalogGrid();
     });
   }
 
-  // Init
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  if (catSearchEl) {
+    catSearchEl.addEventListener('input', () => {
+      catQuery = catSearchEl.value || '';
+      renderCatalogGrid();
+    });
+  }
+
+  if (catExpandBtnEl) {
+    catExpandBtnEl.addEventListener('click', () => {
+      sfx.click();
+      catExpanded = true;
+      renderCatalogGrid();
+    });
+  }
+
+  if (catGridEl) {
+    catGridEl.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-style-num]');
+      if (!card) return;
+      openStyleInspector(card.getAttribute('data-style-num'));
+    });
+  }
+
+  /* ========================================================================
+     10. Connected Workflows Pipeline Live Simulation
+     ======================================================================== */
+
+  function initPipelineSimulation() {
+    const btn = document.getElementById('runSimBtn');
+    const termBody = document.getElementById('termBody');
+    const termState = document.getElementById('termState');
+    const nodes = Array.from(document.querySelectorAll('.pipe-node'));
+    const pulses = [
+      document.getElementById('pulse-0-1'),
+      document.getElementById('pulse-1-2'),
+      document.getElementById('pulse-2-3')
+    ];
+
+    if (!btn || !termBody || !termState) return;
+
+    const STEPS = [
+      { idx: 0, tag: 'SCANZERO', cls: 't-amber', msg: 'فحص مصدري ساكن لـ 14 ملفاً — 0 حقن أوامر، 0 أسرار مسرّبة (14ms).' },
+      { idx: 1, tag: 'SKILLTRUST', cls: 't-cyan', msg: 'توثيق بصمة SHA-256: 9f4e…c82a — تم منح شارة Grade A (95/100).' },
+      { idx: 2, tag: 'CARBONUM', cls: 't-cyan', msg: 'إقلاع وكيل ACP في حاوية معزولة + ربط خادم MCP + متصفح حي جاهز.' },
+      { idx: 3, tag: 'AGENTRY LAB', cls: 't-ok', msg: 'توليد DESIGN.md + تحقق WCAG AAA + نشر الحزمة إلى Cloudflare Edge ✓' }
+    ];
+
+    function appendLog(tag, cls, msg) {
+      const line = document.createElement('div');
+      line.className = 'term-line';
+      const ts = new Date().toTimeString().slice(0, 8);
+      line.innerHTML = `<span class="t-dim">[${ts}]</span> <span class="${cls}">[${tag}]</span> ${escapeHtml(msg)}`;
+      termBody.appendChild(line);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    function runSimulation() {
+      if (simRunning) return;
+      simRunning = true;
+      btn.disabled = true;
+      termState.textContent = 'RUNNING';
+      termBody.innerHTML = '';
+
+      nodes.forEach((n) => n.classList.remove('is-active', 'is-done'));
+      pulses.forEach((p) => p && p.classList.remove('is-firing'));
+
+      STEPS.forEach((step, i) => {
+        setTimeout(() => {
+          if (i > 0) {
+            nodes[i - 1]?.classList.remove('is-active');
+            nodes[i - 1]?.classList.add('is-done');
+          }
+          nodes[i]?.classList.add('is-active');
+          sfx.pulse(i);
+          appendLog(step.tag, step.cls, step.msg);
+
+          if (pulses[i]) {
+            pulses[i].classList.remove('is-firing');
+            void pulses[i].offsetWidth;
+            pulses[i].classList.add('is-firing');
+          }
+
+          if (i === STEPS.length - 1) {
+            setTimeout(() => {
+              nodes[i]?.classList.remove('is-active');
+              nodes[i]?.classList.add('is-done');
+              termState.textContent = 'VERIFIED ✓';
+              simRunning = false;
+              btn.disabled = false;
+              showToast('اكتملت محاكاة خط إنتاج Agentry بنجاح (Grade A ✓)');
+            }, 900);
+          }
+        }, i * 950);
+      });
+    }
+
+    btn.addEventListener('click', runSimulation);
+    window.__runAgentryPipelineSim = runSimulation;
+  }
+
+  /* ========================================================================
+     11. Spatial Inspector Modal (Projects, Skills & 50 Design Styles)
+     ======================================================================== */
+
+  const inspectorModalEl = document.getElementById('inspectorModal');
+  const inspKickerEl = document.getElementById('inspKicker');
+  const inspTitleEl = document.getElementById('inspTitle');
+  const inspBodyEl = document.getElementById('inspBody');
+  const inspCloseEl = document.getElementById('inspClose');
+
+  function syncModalBodyState() {
+    const anyOpen = (!inspectorModalEl.hidden) || (!cmdModalEl.hidden);
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+
+  function closeInspector() {
+    if (!inspectorModalEl) return;
+    inspectorModalEl.hidden = true;
+    syncModalBodyState();
+  }
+
+  function openNodeInspector(nodeId) {
+    const node = getAllNodes().find((n) => n.id === nodeId);
+    if (!node || !inspectorModalEl) return;
+    sfx.click();
+    inspKickerEl.textContent = `${node.num} // ${node.subtitle}`;
+    inspTitleEl.textContent = node.title;
+
+    const metricsHtml = (node.metrics || []).map((m) => `
+      <div class="insp-metric-box">
+        <span class="insp-metric-lbl">${escapeHtml(m.label)}</span>
+        <strong class="insp-metric-val mono">${escapeHtml(m.value)}</strong>
+      </div>
+    `).join('');
+
+    inspBodyEl.innerHTML = `
+      <p class="insp-desc">${escapeHtml(node.desc)}</p>
+      <div class="insp-metrics">${metricsHtml}</div>
+      <div class="insp-code-box">
+        <div class="insp-code-head mono">
+          <span>READY COMMAND / ENDPOINT</span>
+          <button type="button" class="quick-chip mono" id="inspCopyCmd">نسخ الأمر</button>
+        </div>
+        <pre class="insp-pre mono">${escapeHtml(node.command)}</pre>
+      </div>
+      <div class="insp-actions">
+        <a href="${escapeHtml(node.primaryUrl)}" ${node.primaryUrl.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn-amber" id="inspPrimaryLink">${escapeHtml(node.primaryLabel)}</a>
+        ${node.secondaryUrl ? `<a href="${escapeHtml(node.secondaryUrl)}" ${node.secondaryUrl.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn-glass" id="inspSecLink">${escapeHtml(node.secondaryLabel)}</a>` : ''}
+      </div>
+    `;
+
+    const copyBtn = document.getElementById('inspCopyCmd');
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        try { await navigator.clipboard.writeText(node.command); } catch (_) {}
+        sfx.click();
+        showToast('تم نسخ الأمر إلى الحافظة');
+      };
+    }
+
+    ['inspPrimaryLink', 'inspSecLink'].forEach((id) => {
+      const a = document.getElementById(id);
+      if (a && a.getAttribute('href')?.startsWith('#')) {
+        a.onclick = () => closeInspector();
+      }
+    });
+
+    inspectorModalEl.hidden = false;
+    syncModalBodyState();
+  }
 
   function hexLuminance(hex) {
     const c = String(hex || '#FFFFFF').replace('#', '');
@@ -620,218 +1100,392 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   }
 
-  function renderCatalogFilters() {
-    if (!catFiltersEl || !catalogData) return;
-    const pills = [
-      { id: 'all', label: lang === 'ar' ? 'الكل (50)' : 'All (50)' },
-      { id: 'free', label: lang === 'ar' ? 'المجانية (5)' : 'Free (5)' },
-      ...catalogData.families.map((f) => ({
-        id: f.id,
-        label: lang === 'ar' ? `${f.num} ${f.titleAr}` : `${f.num} ${f.titleEn}`,
-      })),
-    ];
-    catFiltersEl.innerHTML = pills
-      .map(
-        (p) =>
-          `<button type="button" class="cat-chip${catFamily === p.id ? ' is-active' : ''}" data-fam="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
-      )
-      .join('');
-    if (catSearchEl) {
-      catSearchEl.placeholder = lang === 'ar' ? 'ابحث عن نمط أو لون HEX...' : 'Search style or HEX color...';
-    }
-  }
-
-  function renderCatalogGrid() {
-    if (!catGridEl || !catalogData) return;
-    const q = catQuery.trim().toLowerCase();
-    const list = catalogData.styles.filter((st) => {
-      if (catFamily === 'free' && st.locked) return false;
-      if (catFamily !== 'all' && catFamily !== 'free' && st.familyId !== catFamily) return false;
-      if (!q) return true;
-      const hay = `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${st.familyEn} ${(st.swatches || []).map((s) => s.hex).join(' ')}`.toLowerCase();
-      return hay.includes(q);
-    });
-    catGridEl.innerHTML = list
-      .map((st) => {
-        const bg = st.colors.bg || '#FFFFFF';
-        const dark = hexLuminance(bg) < 0.45;
-        const txtColor = dark ? '#F5F1EB' : '#1C1917';
-        const rad = st.radius || '12px';
-        const badge = st.locked
-          ? `<span class="st-badge lock mono">🔒 PRO</span>`
-          : `<span class="st-badge free mono">${lang === 'ar' ? 'مجاني ✓' : 'FREE ✓'}</span>`;
-        const dots = (st.swatches || [])
-          .slice(0, 5)
-          .map((s) => `<i style="background:${escapeHtml(s.hex)};"></i>`)
-          .join('');
-        return `
-          <button type="button" class="st-card" data-style-num="${escapeHtml(st.num)}"
-            style="background:${escapeHtml(bg)};color:${txtColor};border-radius:${escapeHtml(rad)};border-color:${escapeHtml(st.colors.border || 'rgba(0,0,0,0.14)')};">
-            <div class="st-card-top">
-              <span class="st-num mono" dir="ltr">#${escapeHtml(st.num)}</span>
-              ${badge}
-            </div>
-            <h3 class="st-name">${escapeHtml(lang === 'ar' ? st.nameAr : st.nameEn)}</h3>
-            <span class="st-en mono" dir="ltr">${escapeHtml(lang === 'ar' ? st.nameEn : st.nameAr)}</span>
-            <div class="st-swatches">${dots}</div>
-          </button>
-        `;
-      })
-      .join('');
-  }
-
-  function closeStyleModal() {
-    if (styleModalEl) styleModalEl.hidden = true;
-  }
-
-  function openStyleModal(num) {
-    if (!styleModalEl || !catalogData) return;
+  function openStyleInspector(num) {
+    if (!catalogData || !inspectorModalEl) return;
     const st = catalogData.styles.find((x) => x.num === num);
     if (!st) return;
-    const title = lang === 'ar' ? `${st.nameAr} (${st.nameEn})` : `${st.nameEn} (${st.nameAr})`;
-    smFamEl.textContent = `#${st.num} · ${lang === 'ar' ? st.familyAr : st.familyEn} · P.${st.page}`;
-    smTitleEl.textContent = title;
+    sfx.click();
 
-    const darkBg = hexLuminance(st.colors.bg) < 0.45;
+    inspKickerEl.textContent = `SPECIMEN #${st.num} // ${st.familyAr} · P.${st.page}`;
+    inspTitleEl.textContent = `${st.nameAr} (${st.nameEn})`;
+
     const darkSurf = hexLuminance(st.colors.surface) < 0.45;
     const surfText = darkSurf ? '#F5F1EB' : '#1C1917';
-    const labUrl = `https://lab.agentry.space/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(st.colors.bg)}&surface=${encodeURIComponent(st.colors.surface)}&accent=${encodeURIComponent(st.colors.accent)}&ink=${encodeURIComponent(st.colors.ink)}&border=${encodeURIComponent(st.colors.border)}&radius=${encodeURIComponent(parseInt(st.radius, 10) || 12)}`;
+    const labUrl = `./lab/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(st.colors.bg)}&surface=${encodeURIComponent(st.colors.surface)}&accent=${encodeURIComponent(st.colors.accent)}&ink=${encodeURIComponent(st.colors.ink)}&border=${encodeURIComponent(st.colors.border)}&radius=${encodeURIComponent(parseInt(st.radius, 10) || 12)}`;
 
-    const swatchesHtml = (st.swatches || [])
-      .slice(0, 5)
-      .map(
-        (s) => `
-      <button type="button" class="sm-sw" data-copy-hex="${escapeHtml(s.hex)}" title="Copy ${escapeHtml(s.hex)}">
+    const swatchesHtml = (st.swatches || []).slice(0, 5).map((s) => `
+      <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}">
         <i style="background:${escapeHtml(s.hex)};"></i>
         <span class="mono" dir="ltr">${escapeHtml(s.hex)}</span>
-      </button>`
-      )
-      .join('');
+      </button>
+    `).join('');
 
-    const promptSection = !st.locked && st.skillPrompt
+    const promptHtml = (!st.locked && st.skillPrompt)
       ? `
-      <div class="sm-prompt-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:#D49A3A;" class="mono">
-          <span>AGENT SKILL / PROMPT</span>
-          <span style="color:#34D399;">FREE UNLOCKED</span>
+        <div class="insp-code-box">
+          <div class="insp-code-head mono">
+            <span>AGENT SKILL PROMPT · FREE UNLOCKED</span>
+            <button type="button" class="quick-chip mono" id="inspCopyStylePrompt">نسخ المهارة</button>
+          </div>
+          <pre class="insp-pre mono">${escapeHtml(st.skillPrompt)}</pre>
         </div>
-        <pre class="sm-prompt-code mono">${escapeHtml(st.skillPrompt)}</pre>
-      </div>
-      <div class="sm-actions">
-        <button type="button" class="btn btn-burgundy" id="sm-copy-prompt">${lang === 'ar' ? 'نسخ المهارة' : 'Copy Skill Prompt'}</button>
-        <a href="${escapeHtml(labUrl)}" target="_blank" rel="noopener" class="btn btn-outline">${lang === 'ar' ? 'جرّبه في المختبر ↗' : 'Try in Lab ↗'}</a>
-      </div>`
+        <div class="insp-actions">
+          <a href="${escapeHtml(labUrl)}" class="btn-amber">جرّبه في Agentry Lab ↗</a>
+          <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass">تحميل عينة PDF ↓</a>
+        </div>
+      `
       : `
-      <div class="sm-prompt-box">
-        <div style="font-size:0.7rem;color:#D49A3A;" class="mono">AGENT SKILL / PROMPT · PRO</div>
-        <pre class="sm-prompt-code mono sm-locked-blur">Use Style #${escapeHtml(st.num)} (${escapeHtml(st.nameEn)}): tokenized palette, typography scale, motion physics, concentric radii, and RTL/LTR guardrails...</pre>
-        <div class="sm-lock-overlay">
-          <strong style="font-size:0.9rem;">${lang === 'ar' ? '🔒 متاح ضمن الكتالوك الكامل (50 نمطاً)' : '🔒 Included in the Full 50-Style Catalog'}</strong>
-          <button type="button" class="btn btn-burgundy" id="sm-unlock-cta" style="min-height:36px;padding:6px 16px;">${lang === 'ar' ? 'افتح الـ 50 مهارة والكتالوك الكامل' : 'Unlock All 50 Skills & Catalog'}</button>
+        <div class="insp-code-box">
+          <div class="insp-code-head mono">
+            <span>PRO SPECIMEN · VOL.01 CATALOG</span>
+            <span style="color:var(--cyan);">50 STYLES PACK</span>
+          </div>
+          <p class="insp-desc" style="margin:6px 0 0;font-size:0.82rem;">هذا النمط متاح ضمن الكتالوك الكامل (52 صفحة + حزمة tokens.json وCSS و50 مهارة جاهزة للوكلاء).</p>
         </div>
-      </div>`;
+        <div class="insp-actions">
+          <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber">افتح الـ 50 نمطاً على Agensi ↗</a>
+          <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass">عينة PDF مجانية ↓</a>
+        </div>
+      `;
 
-    smBodyEl.innerHTML = `
-      <div class="sm-preview" style="background:${escapeHtml(st.colors.bg)};border-color:${escapeHtml(st.colors.border)};color:${darkBg ? '#F5F1EB' : '#1C1917'};">
+    inspBodyEl.innerHTML = `
+      <div style="border-radius:14px;padding:14px;background:${escapeHtml(st.colors.bg)};border:1px solid ${escapeHtml(st.colors.border)};">
         <div style="background:${escapeHtml(st.colors.surface)};color:${surfText};border:1px solid ${escapeHtml(st.colors.border)};border-radius:${escapeHtml(st.radius || '12px')};padding:14px;">
-          <div style="display:flex;justify-content:space-between;font-size:0.68rem;margin-bottom:6px;" class="mono">
+          <div class="mono" style="display:flex;justify-content:space-between;font-size:0.68rem;margin-bottom:6px;">
             <span style="color:${escapeHtml(st.colors.accent)};font-weight:700;">#${escapeHtml(st.num)}</span>
             <span style="opacity:0.65;">RADIUS ${escapeHtml(st.radius || '12px')}</span>
           </div>
-          <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">${escapeHtml(lang === 'ar' ? st.nameAr : st.nameEn)}</div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <span style="background:${escapeHtml(st.colors.accent)};color:${hexLuminance(st.colors.accent) < 0.5 ? '#F5F1EB' : '#111827'};padding:5px 12px;border-radius:999px;font-size:0.74rem;font-weight:700;">${lang === 'ar' ? 'زر رئيسي' : 'Primary'}</span>
-            <span style="border:1px solid ${escapeHtml(st.colors.border)};padding:5px 12px;border-radius:999px;font-size:0.74rem;">${lang === 'ar' ? 'ثانوي' : 'Secondary'}</span>
+          <div style="font-weight:800;font-size:1.04rem;margin-bottom:6px;">${escapeHtml(st.nameAr)}</div>
+          <div style="display:flex;gap:8px;">
+            <span style="background:${escapeHtml(st.colors.accent)};color:${hexLuminance(st.colors.accent) < 0.5 ? '#F5F1EB' : '#111827'};padding:5px 12px;border-radius:999px;font-size:0.74rem;font-weight:700;">زر رئيسي</span>
+            <span style="border:1px solid ${escapeHtml(st.colors.border)};padding:5px 12px;border-radius:999px;font-size:0.74rem;">ثانوي</span>
           </div>
         </div>
       </div>
-      <div class="sm-swatches">${swatchesHtml}</div>
-      <div class="sm-guide">
-        ${st.fonts ? `<div><strong>${lang === 'ar' ? 'الخطوط' : 'Typography'}</strong>${escapeHtml(st.fonts)}</div>` : ''}
-        ${st.guide && st.guide.whenToUse ? `<div><strong>${lang === 'ar' ? 'متى أستخدمه؟' : 'When to use'}</strong>${escapeHtml(st.guide.whenToUse)}</div>` : ''}
-        ${st.guide && st.guide.strengths ? `<div><strong>${lang === 'ar' ? 'نقاط القوة' : 'Strengths'}</strong>${escapeHtml(st.guide.strengths)}</div>` : ''}
-      </div>
-      ${promptSection}
+      ${st.essence ? `<p class="insp-desc">${escapeHtml(st.essence)}</p>` : ''}
+      <div class="insp-swatches">${swatchesHtml}</div>
+      ${promptHtml}
     `;
 
-    smBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
+    inspBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
       b.onclick = async () => {
         const hx = b.getAttribute('data-copy-hex');
         try { await navigator.clipboard.writeText(hx); } catch (_) {}
-        showToast(`${lang === 'ar' ? 'تم نسخ اللون' : 'Copied'} ${hx}`);
+        sfx.click();
+        showToast(`تم نسخ اللون ${hx}`);
       };
     });
-    const cpBtn = document.getElementById('sm-copy-prompt');
-    if (cpBtn) {
-      cpBtn.onclick = async () => {
+
+    const cpPrompt = document.getElementById('inspCopyStylePrompt');
+    if (cpPrompt) {
+      cpPrompt.onclick = async () => {
         try { await navigator.clipboard.writeText(st.skillPrompt); } catch (_) {}
-        showToast(lang === 'ar' ? 'تم نسخ المهارة بالكامل' : 'Skill prompt copied');
+        sfx.click();
+        showToast('تم نسخ مهارة النمط بالكامل ✓');
       };
     }
-    const ulBtn = document.getElementById('sm-unlock-cta');
-    if (ulBtn) {
-      ulBtn.onclick = () => { closeStyleModal(); navigateTo('store'); };
-    }
 
-    styleModalEl.hidden = false;
+    inspectorModalEl.hidden = false;
+    syncModalBodyState();
   }
 
-  async function loadCatalogData() {
+  if (inspCloseEl) inspCloseEl.addEventListener('click', closeInspector);
+  if (inspectorModalEl) {
+    inspectorModalEl.addEventListener('click', (e) => {
+      if (e.target === inspectorModalEl) closeInspector();
+    });
+  }
+
+  // Global delegated click/enter on any [data-inspect]
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-inspect]');
+    if (!target) return;
+    openNodeInspector(target.getAttribute('data-inspect'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.activeElement?.hasAttribute('data-inspect')) {
+      openNodeInspector(document.activeElement.getAttribute('data-inspect'));
+    }
+  });
+
+  /* ========================================================================
+     12. Command Palette (Ctrl+K / Cmd+K)
+     ======================================================================== */
+
+  const cmdModalEl = document.getElementById('cmdModal');
+  const cmdInputEl = document.getElementById('cmdInput');
+  const cmdResultsEl = document.getElementById('cmdResults');
+
+  function getCommandEntries() {
+    const actions = [
+      { title: 'تبديل وضع الأشعة المعمارية (X-Ray Blueprint)', sub: 'إظهار الشبكة ثلاثية الأبعاد والإطارات السيانية', kind: 'ACTION', run: () => toggleXray() },
+      { title: 'تشغيل محاكاة خط الإنتاج الحي', sub: 'ScanZero → SkillTrust → Carbonum → Agentry Lab', kind: 'SIM', run: () => { document.getElementById('pipeline')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => window.__runAgentryPipelineSim?.(), 350); } },
+      { title: 'فتح مختبر Agentry Lab المجاني', sub: 'مولّد DESIGN.md وفاحص تباين WCAG وكود RTL', kind: 'LINK', run: () => { window.location.href = './lab/'; } },
+      { title: 'تحميل عينة الكتالوك العربية (PDF)', sub: 'UI-UX-Catalog-Sample-AR.pdf', kind: 'PDF', run: () => window.open('./assets/catalog/UI-UX-Catalog-Sample-AR.pdf', '_blank', 'noopener') },
+      { title: 'تصفح متجر مهارات Agentry على Agensi', sub: 'agensi.io/r/AGENTRYSPACE', kind: 'STORE', run: () => window.open('https://www.agensi.io/r/AGENTRYSPACE', '_blank', 'noopener') }
+    ];
+
+    const nodes = getAllNodes().map((n) => ({
+      title: n.title,
+      sub: n.subtitle,
+      kind: n.num,
+      search: `${n.title} ${n.subtitle} ${n.desc} ${n.keywords || ''}`,
+      run: () => openNodeInspector(n.id)
+    }));
+
+    const styles = (catalogData?.styles || []).map((st) => ({
+      title: `#${st.num} ${st.nameAr} (${st.nameEn})`,
+      sub: `${st.familyAr} · ${st.locked ? 'PRO' : 'FREE UNLOCKED'}`,
+      kind: 'STYLE',
+      search: `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr}`,
+      run: () => openStyleInspector(st.num)
+    }));
+
+    return [...actions, ...nodes, ...styles];
+  }
+
+  function renderCmdResults(q = '') {
+    if (!cmdResultsEl) return;
+    const term = q.trim().toLowerCase();
+    const all = getCommandEntries();
+    cmdFiltered = all.filter((e) => {
+      if (!term) return e.kind !== 'STYLE';
+      const hay = `${e.title} ${e.sub} ${e.kind} ${e.search || ''}`.toLowerCase();
+      return hay.includes(term);
+    }).slice(0, 14);
+
+    cmdSelectedIdx = 0;
+    if (!cmdFiltered.length) {
+      cmdResultsEl.innerHTML = `<div class="cmd-row-sub" style="padding:18px;text-align:center;">لا توجد نتائج مطابقة لـ «${escapeHtml(q)}»</div>`;
+      return;
+    }
+
+    cmdResultsEl.innerHTML = cmdFiltered.map((e, i) => `
+      <button type="button" class="cmd-row${i === 0 ? ' is-selected' : ''}" data-cmd-idx="${i}" role="option">
+        <span class="cmd-row-main">
+          <strong class="cmd-row-title">${escapeHtml(e.title)}</strong>
+          <span class="cmd-row-sub">${escapeHtml(e.sub)}</span>
+        </span>
+        <span class="cmd-row-kind mono">${escapeHtml(e.kind)}</span>
+      </button>
+    `).join('');
+  }
+
+  function openCmdPalette() {
+    if (!cmdModalEl || !cmdInputEl) return;
+    sfx.click();
+    cmdModalEl.hidden = false;
+    syncModalBodyState();
+    cmdInputEl.value = '';
+    renderCmdResults('');
+    setTimeout(() => cmdInputEl.focus(), 20);
+  }
+
+  function closeCmdPalette() {
+    if (!cmdModalEl) return;
+    cmdModalEl.hidden = true;
+    syncModalBodyState();
+  }
+
+  function runSelectedCmd(idx) {
+    const entry = cmdFiltered[idx];
+    if (!entry) return;
+    closeCmdPalette();
+    entry.run();
+  }
+
+  if (cmdInputEl) {
+    cmdInputEl.addEventListener('input', () => renderCmdResults(cmdInputEl.value));
+    cmdInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdSelectedIdx = Math.min(cmdFiltered.length - 1, cmdSelectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdSelectedIdx = Math.max(0, cmdSelectedIdx - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runSelectedCmd(cmdSelectedIdx);
+        return;
+      } else {
+        return;
+      }
+      cmdResultsEl.querySelectorAll('.cmd-row').forEach((r, i) => {
+        r.classList.toggle('is-selected', i === cmdSelectedIdx);
+        if (i === cmdSelectedIdx) r.scrollIntoView({ block: 'nearest' });
+      });
+    });
+  }
+
+  if (cmdResultsEl) {
+    cmdResultsEl.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-cmd-idx]');
+      if (!row) return;
+      runSelectedCmd(Number(row.getAttribute('data-cmd-idx')));
+    });
+  }
+
+  if (cmdModalEl) {
+    cmdModalEl.addEventListener('click', (e) => {
+      if (e.target === cmdModalEl) closeCmdPalette();
+    });
+  }
+
+  document.getElementById('cmdOpenBtn')?.addEventListener('click', openCmdPalette);
+  document.getElementById('dockSearchBtn')?.addEventListener('click', openCmdPalette);
+  document.getElementById('coreSingularity')?.addEventListener('click', openCmdPalette);
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModalEl.hidden) openCmdPalette();
+      else closeCmdPalette();
+    } else if (e.key === 'Escape') {
+      if (!cmdModalEl.hidden) closeCmdPalette();
+      if (!inspectorModalEl.hidden) closeInspector();
+    }
+  });
+
+  /* ========================================================================
+     13. X-Ray Blueprint Mode, Sound Toggle, Portal Form & Scroll Spy
+     ======================================================================== */
+
+  const xrayBtn = document.getElementById('xrayToggle');
+  const dockXrayBtn = document.getElementById('dockXrayBtn');
+  const soundBtn = document.getElementById('soundToggle');
+
+  function toggleXray() {
+    const isXray = document.documentElement.dataset.mode === 'xray';
+    const next = isXray ? 'spatial' : 'xray';
+    document.documentElement.dataset.mode = next;
+    const pressed = next === 'xray';
+    xrayBtn?.setAttribute('aria-pressed', String(pressed));
+    dockXrayBtn?.setAttribute('aria-pressed', String(pressed));
+    sfx.xray();
+    showToast(pressed ? 'تم تفعيل وضع الأشعة المعمارية (X-Ray Blueprint)' : 'العودة إلى الوضع المكاني (Liquid Glass 2.0)');
+  }
+
+  xrayBtn?.addEventListener('click', toggleXray);
+  dockXrayBtn?.addEventListener('click', toggleXray);
+
+  soundBtn?.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+    if (soundEnabled) {
+      sfx.click();
+      showToast('تم تفعيل الصوت المكاني الخفيف 🔊');
+    } else {
+      showToast('تم كتم الصوت المكاني');
+    }
+  });
+
+  // Portal Waitlist Form
+  const portalForm = document.getElementById('portalWaitlistForm');
+  const portalEmail = document.getElementById('portalEmail');
+  const portalFeedback = document.getElementById('portalFeedback');
+
+  if (portalForm && portalEmail && portalFeedback) {
+    const saved = localStorage.getItem('agentry_waitlist_email');
+    if (saved) portalEmail.value = saved;
+
+    portalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = portalEmail.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        portalFeedback.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+        portalFeedback.className = 'portal-feedback err';
+        portalEmail.focus();
+        return;
+      }
+      localStorage.setItem('agentry_waitlist_email', email);
+      sfx.click();
+      portalFeedback.textContent = `تم تسجيل بريدك في قائمة الإطلاق المبكر: ${email}`;
+      portalFeedback.className = 'portal-feedback ok';
+      showToast(`تم الحجز بنجاح: ${email}`);
+    });
+  }
+
+  // Active Section Scroll Spy for HUD & Bottom Dock
+  function initScrollSpy() {
+    const sectionIds = ['orbit-stage', 'observatory', 'catalog', 'pipeline', 'portal'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const navItems = Array.from(document.querySelectorAll('[data-section]'));
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navItems.forEach((el) => {
+          el.classList.toggle('is-active', el.getAttribute('data-section') === id);
+        });
+      });
+    }, { rootMargin: '-38% 0px -48% 0px', threshold: 0.01 });
+
+    sections.forEach((s) => io.observe(s));
+  }
+
+  /* ========================================================================
+     14. Load JSON Data (products.json + catalog.json) & Boot
+     ======================================================================== */
+
+  async function loadExternalData() {
     try {
-      const res = await fetch('./data/catalog.json?v=5', { cache: 'no-store' });
-      if (!res.ok) return;
-      catalogData = await res.json();
-      renderCatalogFilters();
-      renderCatalogGrid();
+      const res = await fetch('./data/products.json?v=8', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.products) && data.products.length) {
+          storeProducts = data.products;
+          renderObservatory();
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const res = await fetch('./data/catalog.json?v=8', { cache: 'no-store' });
+      if (res.ok) {
+        catalogData = await res.json();
+        renderCatalogFamilies();
+        renderCatalogGrid();
+      }
     } catch (_) {}
   }
 
-  if (catFiltersEl) {
-    catFiltersEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-fam]');
-      if (!btn) return;
-      catFamily = btn.getAttribute('data-fam') || 'all';
-      renderCatalogFilters();
-      renderCatalogGrid();
-    });
-  }
-  if (catSearchEl) {
-    catSearchEl.addEventListener('input', () => {
-      catQuery = catSearchEl.value || '';
-      renderCatalogGrid();
-    });
-  }
-  if (catGridEl) {
-    catGridEl.addEventListener('click', (e) => {
-      const card = e.target.closest('[data-style-num]');
-      if (!card) return;
-      openStyleModal(card.getAttribute('data-style-num'));
-    });
-  }
-  if (smCloseEl) smCloseEl.addEventListener('click', closeStyleModal);
-  if (styleModalEl) {
-    styleModalEl.addEventListener('click', (e) => {
-      if (e.target === styleModalEl) closeStyleModal();
-    });
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Support legacy hash routes (#store -> #observatory, #access -> #portal, #index -> #observatory)
+  function handleLegacyHash() {
+    const h = window.location.hash.replace('#', '');
+    if (h === 'store' || h === 'index') {
+      document.getElementById('observatory')?.scrollIntoView({ behavior: 'auto' });
+    } else if (h === 'access') {
+      document.getElementById('portal')?.scrollIntoView({ behavior: 'auto' });
+    }
   }
 
-  applyStaticTranslations();
+  initNeuralCanvas();
+  bindSpecularAndTilt();
+  initOrbitSatellites();
+  initNeuralRouter();
+  renderObservatory();
   renderSubdomains();
-  renderStoreGrid();
-  loadCatalogProducts();
-  loadCatalogData();
+  initPipelineSimulation();
+  initScrollSpy();
+  updateTelemetry();
+  loadExternalData();
 
-  const initialHash = window.location.hash.replace('#', '');
-  const isStoreSubdomain = window.location.hostname === 'store.agentry.space';
-  const defaultView = isStoreSubdomain ? 'store' : 'cover';
-  setActiveViewDOM(VIEWS.includes(initialHash) ? initialHash : defaultView);
-  positionDockIndicator(true);
-  setTimeout(() => positionDockIndicator(true), 80);
+  positionLensIndicator(true);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => positionDockIndicator(true));
+    document.fonts.ready.then(() => positionLensIndicator(true));
   }
-  const dockTrack = document.querySelector('.dock-track');
-  if (dockTrack && 'ResizeObserver' in window) {
-    new ResizeObserver(() => positionDockIndicator(true)).observe(dockTrack);
+  // Support ?mode=xray for quick blueprint preview and legacy hash routes
+  const urlMode = new URLSearchParams(window.location.search).get('mode');
+  if (urlMode === 'xray') {
+    document.documentElement.dataset.mode = 'xray';
+    xrayBtn?.setAttribute('aria-pressed', 'true');
+    dockXrayBtn?.setAttribute('aria-pressed', 'true');
   }
+  handleLegacyHash();
 })();
