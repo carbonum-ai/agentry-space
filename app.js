@@ -904,12 +904,14 @@
 
     catGridEl.innerHTML = visible.map((st) => {
       const dots = (st.swatches || []).slice(0, 5).map((s) => `<i style="background:${escapeHtml(s.hex)};"></i>`).join('');
+      const miniStage = window.AgentrySpecimens ? window.AgentrySpecimens.renderGridMiniPreview(st) : '';
       return `
         <button type="button" class="cat-card" data-style-num="${escapeHtml(st.num)}" data-cursor="SPECIMEN #${escapeHtml(st.num)}" style="--st-accent:${escapeHtml(st.colors.accent || '#38f2d6')}">
           <div class="cat-card-top">
             <span class="cat-num mono" dir="ltr">#${escapeHtml(st.num)}</span>
             <span class="cat-badge mono ${st.locked ? 'pro' : 'free'}">${st.locked ? '🔒 PRO' : 'FREE ✓'}</span>
           </div>
+          ${miniStage}
           <h3 class="cat-name">${escapeHtml(st.nameAr)}</h3>
           <span class="cat-en mono" dir="ltr">${escapeHtml(st.nameEn)}</span>
           <div class="cat-swatches">${dots}</div>
@@ -1121,12 +1123,20 @@
     if (!st) return;
     sfx.click();
 
-    inspKickerEl.textContent = `SPECIMEN #${st.num} // ${st.familyAr} · P.${st.page}`;
+    const spec = window.AgentrySpecimens
+      ? window.AgentrySpecimens.renderSpecimenPreview(st)
+      : null;
+    const prof = spec?.profile;
+
+    inspKickerEl.textContent = `SPECIMEN #${st.num} // ${st.familyAr} · ${prof ? prof.tag : 'SPECIMEN'} · P.${st.page}`;
     inspTitleEl.textContent = `${st.nameAr} (${st.nameEn})`;
 
-    const darkSurf = hexLuminance(st.colors.surface) < 0.45;
-    const surfText = darkSurf ? '#F5F1EB' : '#1C1917';
-    const labUrl = `./lab/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(st.colors.bg)}&surface=${encodeURIComponent(st.colors.surface)}&accent=${encodeURIComponent(st.colors.accent)}&ink=${encodeURIComponent(st.colors.ink)}&border=${encodeURIComponent(st.colors.border)}&radius=${encodeURIComponent(parseInt(st.radius, 10) || 12)}`;
+    const labBg = prof?.stageBg?.startsWith('#') ? prof.stageBg : st.colors.bg;
+    const labSurf = prof?.cardBg?.startsWith('#') ? prof.cardBg : st.colors.surface;
+    const labAcc = prof?.accent?.startsWith('#') ? prof.accent : st.colors.accent;
+    const labInk = prof?.text?.startsWith('#') ? prof.text : st.colors.ink;
+    const labBorder = prof?.border?.startsWith('#') ? prof.border : st.colors.border;
+    const labUrl = `./lab/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(labBg)}&surface=${encodeURIComponent(labSurf)}&accent=${encodeURIComponent(labAcc)}&ink=${encodeURIComponent(labInk)}&border=${encodeURIComponent(labBorder)}&radius=${encodeURIComponent(parseInt(prof?.radius || st.radius, 10) || 12)}`;
 
     const swatchesHtml = (st.swatches || []).slice(0, 5).map((s) => `
       <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}">
@@ -1135,27 +1145,43 @@
       </button>
     `).join('');
 
-    const promptHtml = (!st.locked && st.skillPrompt)
+    const cssTokens = spec?.cssTokens || '';
+
+    const codeSectionHtml = !st.locked
       ? `
+        <div class="insp-code-box">
+          <div class="insp-code-head mono">
+            <span>CSS TOKENS / VARIABLES · FREE UNLOCKED</span>
+            <button type="button" class="quick-chip mono" id="inspCopyCssTokens">نسخ الكود</button>
+          </div>
+          <pre class="insp-pre mono">${escapeHtml(cssTokens)}</pre>
+        </div>
+        ${st.skillPrompt ? `
         <div class="insp-code-box">
           <div class="insp-code-head mono">
             <span>AGENT SKILL PROMPT · FREE UNLOCKED</span>
             <button type="button" class="quick-chip mono" id="inspCopyStylePrompt">نسخ المهارة</button>
           </div>
           <pre class="insp-pre mono">${escapeHtml(st.skillPrompt)}</pre>
-        </div>
+        </div>` : ''}
         <div class="insp-actions">
           <a href="${escapeHtml(labUrl)}" class="btn-amber">جرّبه في Agentry Lab ↗</a>
           <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass">تحميل عينة PDF ↓</a>
         </div>
       `
       : `
-        <div class="insp-code-box">
+        <div class="insp-locked-box">
           <div class="insp-code-head mono">
-            <span>PRO SPECIMEN · VOL.01 CATALOG</span>
-            <span style="color:var(--cyan);">50 STYLES PACK</span>
+            <span>🔒 CSS TOKENS &amp; SKILL.MD · PRO PACK</span>
+            <span style="color:var(--amber);">VOL.01 (50 STYLES)</span>
           </div>
-          <p class="insp-desc" style="margin:6px 0 0;font-size:0.82rem;">هذا النمط متاح ضمن الكتالوك الكامل (52 صفحة + حزمة tokens.json وCSS و50 مهارة جاهزة للوكلاء).</p>
+          <div class="insp-locked-preview" aria-hidden="true">
+            <pre class="insp-pre mono">${escapeHtml(cssTokens)}</pre>
+            <div class="insp-locked-veil">
+              <span class="locked-pill mono">🔒 CODE LOCKED — PRO SPECIMEN</span>
+              <p class="locked-msg">المعاينة الحية مفتوحة لتجربة الملمس الفعلي — احصل على كود CSS Tokens الكامل وملف SKILL.md ومفاتيح Tailwind ضمن حزمة الكتالوك الكامل (50 نمطاً).</p>
+            </div>
+          </div>
         </div>
         <div class="insp-actions">
           <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber">افتح الـ 50 نمطاً على Agensi ↗</a>
@@ -1164,23 +1190,18 @@
       `;
 
     inspBodyEl.innerHTML = `
-      <div style="border-radius:14px;padding:14px;background:${escapeHtml(st.colors.bg)};border:1px solid ${escapeHtml(st.colors.border)};">
-        <div style="background:${escapeHtml(st.colors.surface)};color:${surfText};border:1px solid ${escapeHtml(st.colors.border)};border-radius:${escapeHtml(st.radius || '12px')};padding:14px;">
-          <div class="mono" style="display:flex;justify-content:space-between;font-size:0.68rem;margin-bottom:6px;">
-            <span style="color:${escapeHtml(st.colors.accent)};font-weight:700;">#${escapeHtml(st.num)}</span>
-            <span style="opacity:0.65;">RADIUS ${escapeHtml(st.radius || '12px')}</span>
-          </div>
-          <div style="font-weight:800;font-size:1.04rem;margin-bottom:6px;">${escapeHtml(st.nameAr)}</div>
-          <div style="display:flex;gap:8px;">
-            <span style="background:${escapeHtml(st.colors.accent)};color:${hexLuminance(st.colors.accent) < 0.5 ? '#F5F1EB' : '#111827'};padding:5px 12px;border-radius:999px;font-size:0.74rem;font-weight:700;">زر رئيسي</span>
-            <span style="border:1px solid ${escapeHtml(st.colors.border)};padding:5px 12px;border-radius:999px;font-size:0.74rem;">ثانوي</span>
-          </div>
-        </div>
-      </div>
+      ${spec ? spec.html : ''}
       ${st.essence ? `<p class="insp-desc">${escapeHtml(st.essence)}</p>` : ''}
       <div class="insp-swatches">${swatchesHtml}</div>
-      ${promptHtml}
+      ${codeSectionHtml}
     `;
+
+    if (window.AgentrySpecimens) {
+      window.AgentrySpecimens.bindSpecimenInteractions(inspBodyEl, (msg) => {
+        sfx.click();
+        showToast(msg);
+      });
+    }
 
     inspBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
       b.onclick = async () => {
@@ -1190,6 +1211,15 @@
         showToast(`تم نسخ اللون ${hx}`);
       };
     });
+
+    const cpCss = document.getElementById('inspCopyCssTokens');
+    if (cpCss) {
+      cpCss.onclick = async () => {
+        try { await navigator.clipboard.writeText(cssTokens); } catch (_) {}
+        sfx.click();
+        showToast('تم نسخ كود CSS Tokens بنجاح ✓');
+      };
+    }
 
     const cpPrompt = document.getElementById('inspCopyStylePrompt');
     if (cpPrompt) {
@@ -1448,7 +1478,7 @@
 
   async function loadExternalData() {
     try {
-      const res = await fetch('./data/products.json?v=10', { cache: 'no-store' });
+      const res = await fetch('./data/products.json?v=11', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
@@ -1459,7 +1489,7 @@
     } catch (_) {}
 
     try {
-      const res = await fetch('./data/catalog.json?v=10', { cache: 'no-store' });
+      const res = await fetch('./data/catalog.json?v=11', { cache: 'no-store' });
       if (res.ok) {
         catalogData = await res.json();
         renderCatalogFamilies();
