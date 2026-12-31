@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Agentry Lab — مولّد DESIGN.md وفاحص RTL الفوري</title>
+  <meta name="description" content="مختبر مجاني 100% داخل المتصفح لتوليد ومعاينة DESIGN.md وفحص وإصلاح أخطاء RTL والعربية في CSS وTailwind." />
+  <meta name="theme-color" content="#F5F1EB" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F1EB;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF7F2;
+      --ink: #1C1917;
+      --muted: #6B655D;
+      --burgundy: #4A1216;
+      --burgundy-mid: #6E1D24;
+      --amber: #D49A3A;
+      --hairline: rgba(28, 25, 23, 0.12);
+      --hairline-strong: rgba(28, 25, 23, 0.22);
+      --ok: #0F766E;
+      --warn: #B45309;
+      --err: #B91C1C;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Tajawal', sans-serif;
+    }
+    .mono { font-family: 'Space Mono', monospace; }
+    .serif { font-family: 'Instrument Serif', serif; }
+
+    /* Single-Viewport Shell */
+    .shell {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(245, 241, 235, 0.94);
+      border-block-end: 1px solid var(--hairline);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.35rem;
+    }
+    .brand .mono { font-size: 0.78rem; color: var(--burgundy); font-weight: 700; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .pill:hover { border-color: var(--burgundy); }
+    .pill.active, .pill-burgundy {
+      background: var(--burgundy);
+      color: #F5F1EB;
+      border-color: var(--burgundy);
+    }
+    .pill-burgundy:hover { background: var(--burgundy-mid); border-color: var(--burgundy-mid); }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      border-block-end: 1px solid var(--hairline);
+      background: var(--surface-soft);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage-scroll {
+      overflow-y: auto;
+      padding: 16px 18px 22px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .container { max-width: 1120px; margin-inline: auto; display: grid; gap: 14px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .grid-designer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .grid-rtl {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .grid-designer { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+      .grid-rtl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-block-end: 12px; }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .field input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      padding: 2px;
+      cursor: pointer;
+    }
+    .field select, .field input[type="range"] { width: 100%; }
+    .field select {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding-inline: 8px;
+      font-family: inherit;
+    }
+
+    .preview-stage {
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--hairline);
+      transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .preview-card { width: 100%; max-width: 460px; }
+    .preview-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-block-end: 10px;
+    }
+    .preview-card h3 { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.25; }
+    .preview-card p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.65; }
+    .preview-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    textarea, pre {
+      width: 100%;
+      margin: 0;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      direction: ltr;
+      text-align: left;
+    }
+    textarea { min-height: 185px; resize: vertical; }
+    pre { max-height: 215px; overflow: auto; white-space: pre-wrap; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+
+    .issues { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+    .issue {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      line-height: 1.45;
+    }
+    .issue.ok { color: var(--ok); border-color: rgba(15, 118, 110, 0.3); background: rgba(15, 118, 110, 0.06); }
+    .issue.warn { color: var(--warn); border-color: rgba(180, 83, 9, 0.32); background: rgba(212, 154, 58, 0.1); }
+    .issue.err { color: var(--err); border-color: rgba(185, 28, 28, 0.3); background: rgba(185, 28, 28, 0.06); }
+
+    /* Conversion Bridge Footer */
+    .bridge {
+      background: var(--burgundy);
+      color: #F5F1EB;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bridge-copy { font-size: 0.84rem; line-height: 1.4; }
+    .bridge-copy strong { color: #F2D296; }
+    .bridge-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bridge-light {
+      background: #F5F1EB;
+      color: var(--burgundy);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .bridge-ghost {
+      border: 1px solid rgba(245, 241, 235, 0.4);
+      color: #F5F1EB;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .toast {
+      position: fixed;
+      inset-block-start: 64px;
+      inset-inline: 0;
+      margin-inline: auto;
+      max-width: 320px;
+      text-align: center;
+      background: var(--ink);
+      color: #F5F1EB;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 99;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a href="../" class="brand">
+        <span class="serif">Agentry</span>
+        <span class="mono">lab.agentry.space</span>
+      </a>
+      <div class="top-actions">
+        <a href="../#store" class="pill mono" id="nav-store">Store</a>
+        <button type="button" class="pill mono" id="dir-toggle">RTL</button>
+        <button type="button" class="pill mono" id="lang-toggle">EN</button>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="pill active" role="tab" aria-selected="true" data-tab="designer" id="tab-designer"></button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-tab="checker" id="tab-checker"></button>
+      </div>
+      <span class="mono" style="font-size:0.72rem;color:var(--muted);" id="client-badge">100% CLIENT-SIDE · FREE</span>
+    </div>
+
+    <main class="stage-scroll">
+      <div class="container">
+        <!-- TOOL 1: DESIGN.md Previewer & Generator -->
+        <section id="view-designer" class="grid-designer">
+          <div class="panel">
+            <h1 id="d-head" style="margin:0 0 4px;font-size:1.2rem;"></h1>
+            <p id="d-sub" style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);"></p>
+            <div class="presets" id="preset-buttons"></div>
+
+            <div class="controls-grid">
+              <label class="field"><span id="lbl-bg"></span><input type="color" id="inp-bg" /></label>
+              <label class="field"><span id="lbl-surface"></span><input type="color" id="inp-surface" /></label>
+              <label class="field"><span id="lbl-primary"></span><input type="color" id="inp-primary" /></label>
+              <label class="field"><span id="lbl-ink"></span><input type="color" id="inp-ink" /></label>
+              <label class="field">
+                <span id="lbl-font"></span>
+                <select id="inp-font">
+                  <option value="Tajawal">Tajawal + Instrument Serif</option>
+                  <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic + Inter</option>
+                  <option value="Cairo">Cairo + Space Mono</option>
+                </select>
+              </label>
+              <label class="field">
+                <span id="lbl-shadow"></span>
+                <select id="inp-shadow">
+                  <option value="none">Flat Hairline (0px)</option>
+                  <option value="soft">Soft Diffused</option>
+                  <option value="neu">Soft Neumorphic</option>
+                </select>
+              </label>
+              <label class="field">
+                <span id="lbl-radius"></span>
+                <input type="range" id="inp-radius" min="0" max="28" value="16" />
+              </label>
+              <label class="field">
+                <span id="lbl-space"></span>
+                <input type="range" id="inp-space" min="12" max="32" value="20" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+            <div id="preview-stage" class="preview-stage">
+              <article id="preview-card" class="preview-card">
+                <span id="preview-badge" class="preview-badge mono"></span>
+                <h3 id="preview-title"></h3>
+                <p id="preview-body"></p>
+                <span id="preview-cta" class="preview-cta"></span>
+              </article>
+            </div>
+            <pre id="md-output"></pre>
+            <div class="btn-row">
+              <button type="button" class="pill pill-burgundy" id="btn-copy-md"></button>
+              <button type="button" class="pill" id="btn-dl-md"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 2: Instant RTL & Arabic UI Checker -->
+        <section id="view-checker" class="grid-rtl" hidden>
+          <div class="panel">
+            <h1 id="c-head" style="margin:0 0 4px;font-size:1.2rem;"></h1>
+            <p id="c-sub" style="margin:0 0 10px;font-size:0.86rem;color:var(--muted);"></p>
+            <textarea id="rtl-input" spellcheck="false"><section class="card ml-4 pl-3 text-left">
+  <style>
+    .card {
+      margin-left: 16px;
+      padding-right: 12px;
+      border-left: 2px solid #4A1216;
+      text-align: left;
+      left: 0;
+      letter-spacing: 0.08em;
+    }
+  </style>
+  <h2 class="arabic-heading">مرحباً بكم في Agentry</h2>
+</section></textarea>
+            <div class="btn-row">
+              <button type="button" class="pill pill-burgundy" id="btn-scan"></button>
+              <button type="button" class="pill" id="btn-sample"></button>
+            </div>
+            <ul id="issue-list" class="issues"></ul>
+          </div>
+
+          <div class="panel" style="display:flex;flex-direction:column;gap:10px;">
+            <strong id="fix-head" style="font-size:0.95rem;"></strong>
+            <pre id="fixed-output" style="flex:1;max-height:330px;"></pre>
+            <div class="btn-row">
+              <button type="button" class="pill pill-burgundy" id="btn-copy-fix"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Conversion Bridge -->
+    <footer class="bridge">
+      <div class="bridge-copy" id="bridge-text"></div>
+      <div class="bridge-actions">
+        <a href="https://agensi.io/skills/ai-design-atelier-pack-10-anti-slop-ui-systems" target="_blank" rel="noopener" class="bridge-light" id="bridge-paid">AI Design Atelier Pack — $14 ↗</a>
+        <a href="https://agensi.io/skills/tactile-metaphor-spatial-ui-designer" target="_blank" rel="noopener" class="bridge-ghost" id="bridge-free">Tactile Metaphor (Free) ↗</a>
+        <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="bridge-ghost mono">Agensi ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    (() => {
+      const PRESETS = [
+        {
+          id: 'editorial-45',
+          label_ar: '#45 الفخامة التحريرية',
+          label_en: '#45 Editorial Luxury',
+          bg: '#F5F1EB', surface: '#FFFFFF', primary: '#4A1216', ink: '#1C1917',
+          font: 'Tajawal', shadow: 'none', radius: 16, space: 20
+        },
+        {
+          id: 'hand-drawn-32',
+          label_ar: '#32 الحبر المرسوم',
+          label_en: '#32 Hand-Drawn Ink',
+          bg: '#FFFBEB', surface: '#FFFFFF', primary: '#4A1216', ink: '#1E1B18',
+          font: 'Tajawal', shadow: 'soft', radius: 14, space: 18
+        },
+        {
+          id: 'soft-neu-04',
+          label_ar: '#04 النيومورفيزم الناعم',
+          label_en: '#04 Soft Neumorphism',
+          bg: '#E8ECEF', surface: '#E8ECEF', primary: '#2E6F95', ink: '#24303C',
+          font: 'IBM Plex Sans Arabic', shadow: 'neu', radius: 22, space: 22
+        },
+        {
+          id: 'dark-glass-02',
+          label_ar: '#02 الزجاج الداكن',
+          label_en: '#02 Dark Glass',
+          bg: '#0B0E14', surface: '#151B26', primary: '#5EEAD4', ink: '#F4F6F9',
+          font: 'IBM Plex Sans Arabic', shadow: 'soft', radius: 18, space: 20
+        }
+      ];
+
+      const I18N = {
+        ar: {
+          tabDesigner: 'مولّد DESIGN.md',
+          tabChecker: 'فاحص RTL الفوري',
+          dHead: 'معاينة وتخصيص DESIGN.md',
+          dSub: 'اختر قالباً من AI Atelier أو عدّل الألوان والخطوط والظلال لحظياً.',
+          lblBg: 'الخلفية (BG)',
+          lblSurface: 'السطح (Surface)',
+          lblPrimary: 'اللون الرئيسي (Accent)',
+          lblInk: 'لون النص (Ink)',
+          lblFont: 'الخطوط',
+          lblShadow: 'نمط الظل',
+          lblRadius: 'نصف قطر الحواف',
+          lblSpace: 'المسافة الداخلية',
+          copyMd: 'نسخ DESIGN.md',
+          dlMd: 'تحميل DESIGN.md',
+          copied: 'تم النسخ إلى الحافظة',
+          pBadge: 'نظام تصميم · LTR / RTL',
+          pTitle: 'واجهات واضحة بدون قوالب مكررة',
+          pBody: 'رموز ألوان متوازنة، خصائص منطقية لدعم العربية والإنجليزية، وتباين مريح للقراءة.',
+          pCta: 'ابدأ التصميم',
+          cHead: 'فاحص RTL واللغة العربية الفوري',
+          cSub: 'الصق كود CSS أو HTML/Tailwind لاكتشاف الأخطاء وإصلاحها تلقائياً.',
+          btnScan: 'فحص وإصلاح الكود',
+          btnSample: 'إعادة المثال',
+          fixHead: 'الكود المقترح بعد الإصلاح التلقائي',
+          copyFix: 'نسخ الكود المصلح',
+          bridgeHtml: 'تحتاج <strong>10 أنظمة Anti-Slop كاملة</strong>؟ ترقّ إلى <strong>AI Design Atelier Pack ($14)</strong> أو جرّب Tactile Metaphor المجانية.'
+        },
+        en: {
+          tabDesigner: 'DESIGN.md Generator',
+          tabChecker: 'Instant RTL Checker',
+          dHead: 'DESIGN.md Previewer & Generator',
+          dSub: 'Pick an AI Atelier preset or tweak colors, fonts, spacing, and shadows live.',
+          lblBg: 'Background',
+          lblSurface: 'Surface',
+          lblPrimary: 'Primary / Accent',
+          lblInk: 'Ink Color',
+          lblFont: 'Typography',
+          lblShadow: 'Shadow Style',
+          lblRadius: 'Border Radius',
+          lblSpace: 'Inner Padding',
+          copyMd: 'Copy DESIGN.md',
+          dlMd: 'Download DESIGN.md',
+          copied: 'Copied to clipboard',
+          pBadge: 'DESIGN SYSTEM · LTR / RTL',
+          pTitle: 'Cohesive UI Without Generic Slop',
+          pBody: 'Balanced tokens, logical properties for Arabic & English, and crisp contrast.',
+          pCta: 'Start Building',
+          cHead: 'Instant RTL & Arabic UI Checker',
+          cSub: 'Paste CSS or HTML/Tailwind to catch directional bugs and generate a fixed version.',
+          btnScan: 'Scan & Auto-Fix',
+          btnSample: 'Reset Sample',
+          fixHead: 'Suggested Auto-Fixed Code',
+          copyFix: 'Copy Fixed Code',
+          bridgeHtml: 'Want all <strong>10 Anti-Slop systems</strong>? Upgrade to <strong>AI Design Atelier Pack ($14)</strong> or try Tactile Metaphor free.'
+        }
+      };
+
+      let lang = 'ar';
+      let previewDir = 'rtl';
+      let state = { ...PRESETS[0] };
+      let toastTimer = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 1700);
+      }
+
+      function syncInputs() {
+        $('inp-bg').value = state.bg;
+        $('inp-surface').value = state.surface;
+        $('inp-primary').value = state.primary;
+        $('inp-ink').value = state.ink;
+        $('inp-font').value = state.font;
+        $('inp-shadow').value = state.shadow;
+        $('inp-radius').value = state.radius;
+        $('inp-space').value = state.space;
+      }
+
+      function buildMarkdown() {
+        return `# DESIGN.md — ${state.label_en || 'Custom AI Atelier'}\n\n` +
+          `## Color Tokens\n` +
+          `- --bg: ${state.bg};\n` +
+          `- --surface: ${state.surface};\n` +
+          `- --accent: ${state.primary};\n` +
+          `- --ink: ${state.ink};\n\n` +
+          `## Typography & Spacing\n` +
+          `- font-family: '${state.font}', sans-serif;\n` +
+          `- radius: ${state.radius}px;\n` +
+          `- padding: ${state.space}px;\n` +
+          `- shadow: ${state.shadow};\n\n` +
+          `## Mandatory LTR / RTL Rules\n` +
+          `- Active direction preview: ${previewDir.toUpperCase()}\n` +
+          `- Use logical CSS properties (margin-inline, padding-inline, inset-inline-start, text-align: start).\n` +
+          `- Avoid positive letter-spacing on Arabic/Persian scripts.\n` +
+          `- Wrap URLs, prices, and versions in <span dir="ltr"> inside RTL prose.\n`;
+      }
+
+      function isDarkColor(hex) {
+        const c = hex.replace('#', '');
+        const r = parseInt(c.slice(0, 2), 16) || 0;
+        const g = parseInt(c.slice(2, 4), 16) || 0;
+        const b = parseInt(c.slice(4, 6), 16) || 0;
+        return (0.299 * r + 0.587 * g + 0.114 * b) < 130;
+      }
+
+      function renderDesigner() {
+        const d = I18N[lang];
+        $('preset-buttons').innerHTML = '';
+        PRESETS.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (p.id === state.id ? ' active' : '');
+          btn.textContent = lang === 'ar' ? p.label_ar : p.label_en;
+          btn.onclick = () => {
+            state = { ...p };
+            syncInputs();
+            renderDesigner();
+          };
+          $('preset-buttons').appendChild(btn);
+        });
+
+        const stage = $('preview-stage');
+        const card = $('preview-card');
+        const darkPrimary = isDarkColor(state.primary);
+        const darkBg = isDarkColor(state.bg);
+
+        stage.style.background = state.bg;
+        stage.setAttribute('dir', previewDir);
+
+        card.style.background = state.surface;
+        card.style.color = state.ink;
+        card.style.borderRadius = `${state.radius}px`;
+        card.style.padding = `${state.space}px`;
+        card.style.fontFamily = `'${state.font}', sans-serif`;
+        card.style.border = state.shadow === 'neu' ? '1px solid rgba(255,255,255,0.6)' : `1px solid ${darkBg ? 'rgba(255,255,255,0.16)' : 'rgba(28,25,23,0.12)'}`;
+        card.style.boxShadow =
+          state.shadow === 'neu'
+            ? '-7px -7px 16px #FFFFFF, 7px 7px 16px rgba(163, 177, 198, 0.55)'
+            : state.shadow === 'soft'
+              ? '0 18px 40px rgba(0, 0, 0, 0.08)'
+              : 'none';
+
+        $('preview-badge').textContent = d.pBadge;
+        $('preview-badge').style.background = darkBg ? 'rgba(255,255,255,0.12)' : 'rgba(212,154,58,0.22)';
+        $('preview-badge').style.color = darkBg ? state.primary : state.ink;
+        $('preview-title').textContent = d.pTitle;
+        $('preview-body').textContent = d.pBody;
+        $('preview-cta').textContent = d.pCta;
+        $('preview-cta').style.background = state.primary;
+        $('preview-cta').style.color = darkPrimary ? '#F5F1EB' : '#111827';
+
+        $('md-output').textContent = buildMarkdown();
+      }
+
+      function applyText() {
+        const d = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        $('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'ع';
+        $('dir-toggle').textContent = previewDir.toUpperCase();
+        $('tab-designer').textContent = d.tabDesigner;
+        $('tab-checker').textContent = d.tabChecker;
+        $('d-head').textContent = d.dHead;
+        $('d-sub').textContent = d.dSub;
+        $('lbl-bg').textContent = d.lblBg;
+        $('lbl-surface').textContent = d.lblSurface;
+        $('lbl-primary').textContent = d.lblPrimary;
+        $('lbl-ink').textContent = d.lblInk;
+        $('lbl-font').textContent = d.lblFont;
+        $('lbl-shadow').textContent = d.lblShadow;
+        $('lbl-radius').textContent = `${d.lblRadius} (${state.radius}px)`;
+        $('lbl-space').textContent = `${d.lblSpace} (${state.space}px)`;
+        $('btn-copy-md').textContent = d.copyMd;
+        $('btn-dl-md').textContent = d.dlMd;
+        $('c-head').textContent = d.cHead;
+        $('c-sub').textContent = d.cSub;
+        $('btn-scan').textContent = d.btnScan;
+        $('btn-sample').textContent = d.btnSample;
+        $('fix-head').textContent = d.fixHead;
+        $('btn-copy-fix').textContent = d.copyFix;
+        $('bridge-text').innerHTML = d.bridgeHtml;
+        renderDesigner();
+      }
+
+      function runRtlScan() {
+        const raw = $('rtl-input').value;
+        const issues = [];
+        let fixed = raw;
+
+        const rules = [
+          { re: /\bmargin-left\s*:/gi, rep: 'margin-inline-start:', msg: 'margin-left → margin-inline-start' },
+          { re: /\bmargin-right\s*:/gi, rep: 'margin-inline-end:', msg: 'margin-right → margin-inline-end' },
+          { re: /\bpadding-left\s*:/gi, rep: 'padding-inline-start:', msg: 'padding-left → padding-inline-start' },
+          { re: /\bpadding-right\s*:/gi, rep: 'padding-inline-end:', msg: 'padding-right → padding-inline-end' },
+          { re: /\bborder-left\s*:/gi, rep: 'border-inline-start:', msg: 'border-left → border-inline-start' },
+          { re: /\bborder-right\s*:/gi, rep: 'border-inline-end:', msg: 'border-right → border-inline-end' },
+          { re: /text-align\s*:\s*left/gi, rep: 'text-align: start', msg: 'text-align: left → text-align: start' },
+          { re: /text-align\s*:\s*right/gi, rep: 'text-align: end', msg: 'text-align: right → text-align: end' },
+          { re: /(^|[\s;{])left\s*:/gim, rep: '$1inset-inline-start:', msg: 'left: → inset-inline-start:' },
+          { re: /(^|[\s;{])right\s*:/gim, rep: '$1inset-inline-end:', msg: 'right: → inset-inline-end:' },
+          { re: /\bml-(\d+)/g, rep: 'ms-$1', msg: 'Tailwind ml-* → ms-*' },
+          { re: /\bmr-(\d+)/g, rep: 'me-$1', msg: 'Tailwind mr-* → me-*' },
+          { re: /\bpl-(\d+)/g, rep: 'ps-$1', msg: 'Tailwind pl-* → ps-*' },
+          { re: /\bpr-(\d+)/g, rep: 'pe-$1', msg: 'Tailwind pr-* → pe-*' },
+          { re: /\btext-left\b/g, rep: 'text-start', msg: 'Tailwind text-left → text-start' },
+          { re: /\btext-right\b/g, rep: 'text-end', msg: 'Tailwind text-right → text-end' },
+        ];
+
+        rules.forEach((r) => {
+          const matches = fixed.match(r.re);
+          if (matches) {
+            issues.push({ cls: 'warn', text: `[${matches.length}×] ${r.msg}` });
+            fixed = fixed.replace(r.re, r.rep);
+          }
+        });
+
+        if (/letter-spacing\s*:\s*0?\.[0-9]+(em|px|rem)/i.test(raw)) {
+          issues.push({ cls: 'err', text: 'Positive letter-spacing breaks Arabic cursive letters → reset to 0.' });
+          fixed = fixed.replace(/letter-spacing\s*:\s*0?\.[0-9]+(em|px|rem)/gi, 'letter-spacing: 0');
+        }
+
+        const hasArabic = /[\u0600-\u06FF]/.test(raw);
+        if (hasArabic && !/dir\s*=\s*["']rtl["']/i.test(raw)) {
+          issues.push({ cls: 'warn', text: 'Arabic text detected without dir="rtl" attribute.' });
+        }
+        if (hasArabic && !/line-height\s*:/i.test(raw)) {
+          issues.push({ cls: 'warn', text: 'Recommended line-height: 1.7 for readable Arabic UI copy.' });
+        }
+        if (issues.length === 0) {
+          issues.push({ cls: 'ok', text: 'PASS — No common RTL or Arabic typography bugs detected.' });
+        }
+
+        $('issue-list').innerHTML = issues
+          .map((i) => `<li class="issue ${i.cls} mono">${i.text}</li>`).join('');
+        $('fixed-output').textContent = fixed;
+      }
+
+      // Wire controls
+      ['bg', 'surface', 'primary', 'ink', 'font', 'shadow', 'radius', 'space'].forEach((k) => {
+        const el = $('inp-' + k);
+        el.addEventListener('input', () => {
+          state.id = 'custom';
+          state[k] = (k === 'radius' || k === 'space') ? Number(el.value) : el.value;
+          applyText();
+        });
+      });
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-tab]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const t = btn.getAttribute('data-tab');
+          $('view-designer').hidden = t !== 'designer';
+          $('view-checker').hidden = t !== 'checker';
+        };
+      });
+
+      $('lang-toggle').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyText(); };
+      $('dir-toggle').onclick = () => { previewDir = previewDir === 'rtl' ? 'ltr' : 'rtl'; applyText(); };
+      $('btn-copy-md').onclick = async () => {
+        try { await navigator.clipboard.writeText(buildMarkdown()); } catch (_) {}
+        toast(I18N[lang].copied);
+      };
+      $('btn-dl-md').onclick = () => {
+        const blob = new Blob([buildMarkdown()], { type: 'text/markdown' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `DESIGN-${state.id}.md`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+      $('btn-scan').onclick = runRtlScan;
+      $('btn-sample').onclick = () => {
+        $('rtl-input').value = `<section class="card ml-4 pl-3 text-left">\n  <style>\n    .card {\n      margin-left: 16px;\n      padding-right: 12px;\n      border-left: 2px solid #4A1216;\n      text-align: left;\n      left: 0;\n      letter-spacing: 0.08em;\n    }\n  </style>\n  <h2 class="arabic-heading">مرحباً بكم في Agentry</h2>\n</section>`;
+        runRtlScan();
+      };
+      $('btn-copy-fix').onclick = async () => {
+        try { await navigator.clipboard.writeText($('fixed-output').textContent); } catch (_) {}
+        toast(I18N[lang].copied);
+      };
+
+      syncInputs();
+      applyText();
+      runRtlScan();
+    })();
+  </script>
+</body>
+</html>

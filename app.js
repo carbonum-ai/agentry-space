@@ -39,12 +39,14 @@
       badgeSoon: 'SOON',
       actionPreview: 'تنبيه',
       actionVisit: 'معاينة',
-      storeTitle: 'معاينة متجر الأدوات',
-      storeDesc: 'مختارات أولية من الوكلاء، السكلات، وقوالب الأتمتة التي ستتوفر عند إطلاق المتجر.',
-      catAgents: 'وكلاء',
-      catSkills: 'سكلات',
-      catWorkflows: 'أتمتة',
-      storeNote: 'جميع الأدوات تُفحص مصدرياً قبل إدراجها في المتجر',
+      storeTitle: 'متجر مهارات Agentry على Agensi',
+      storeDesc: 'الأربع مهارات الرسمية المبنية والمفحوصة أمنياً من Agentry Studio — متاحة ومجدولة للنشر على Agensi.io.',
+      catAll: 'الكل (4)',
+      catUi: 'واجهات وتصميم',
+      catAgents: 'وكلاء وMCP',
+      ctaOpenLab: 'افتح المختبر المجاني',
+      ctaAgensiAll: 'تصفّح على Agensi ↗',
+      storeNote: 'جميع المهارات مفحوصة أمنياً مصدرياً على Agensi.io',
       waitlistTitle: 'كن أول من يدخل المرسم عند الإطلاق',
       waitlistDesc: 'سجّل بريدك الإلكتروني لنرسل لك تنبيهاً واحداً فور فتح متجر أدوات Agentry ودعوات الوصول المبكر.',
       emailLabel: 'البريد الإلكتروني',
@@ -91,12 +93,14 @@
       badgeSoon: 'SOON',
       actionPreview: 'Notify',
       actionVisit: 'Preview',
-      storeTitle: 'Tools Store Preview',
-      storeDesc: 'Early selections of agents, verified skills, and workflow templates coming at launch.',
-      catAgents: 'Agents',
-      catSkills: 'Skills',
-      catWorkflows: 'Workflows',
-      storeNote: 'Every tool is source-scanned before joining the catalog',
+      storeTitle: 'Agentry Skills on Agensi',
+      storeDesc: 'Four official, security-scanned agent skills by Agentry Studio — live and in review on Agensi.io.',
+      catAll: 'All (4)',
+      catUi: 'UI & Design',
+      catAgents: 'Agents & MCP',
+      ctaOpenLab: 'Open Free Lab',
+      ctaAgensiAll: 'Browse on Agensi ↗',
+      storeNote: 'Every skill passes source security scanning on Agensi.io',
       waitlistTitle: 'Be First Inside the Atelier',
       waitlistDesc: 'Leave your email for a single launch alert when the Agentry tools store opens.',
       emailLabel: 'Email address',
@@ -218,10 +222,80 @@
 
   let lang = localStorage.getItem('agentry_lang') || 'ar';
   let activeFilter = 'all';
-  let activeCategory = 'agents';
+  let activeCategory = 'all';
   let activeView = 'cover';
   let isTransitioning = false;
   let toastTimer = null;
+  let catalogProducts = [
+    {
+      id: 'tactile-metaphor-spatial-ui-designer',
+      num: '01',
+      title_ar: 'Tactile Metaphor Spatial UI Designer',
+      title_en: 'Tactile Metaphor Spatial UI Designer',
+      price: 0,
+      priceLabel: 'Free',
+      priceLabel_ar: 'مجاني',
+      status: 'live',
+      category: 'ui',
+      categoryLabel: 'UI / Design System',
+      agensiUrl: 'https://agensi.io/skills/tactile-metaphor-spatial-ui-designer',
+      getlyUrl: '',
+      waylUrl: '',
+      description_ar: 'نظام تصميم مكاني ولمسي جاهز لوكلاء البرمجة لتوليد واجهات غير نمطية.',
+      description_en: 'Frameless spatial and tactile UI system for AI coding agents to generate bespoke interfaces.',
+    },
+    {
+      id: 'carbonum-quickstart-ai-coding-agents-mcp',
+      num: '02',
+      title_ar: 'Carbonum Quickstart for AI Coding Agents & MCP',
+      title_en: 'Carbonum Quickstart for AI Coding Agents & MCP',
+      price: 0,
+      priceLabel: 'Free',
+      priceLabel_ar: 'مجاني',
+      status: 'pending',
+      category: 'agents',
+      categoryLabel: 'Agents / MCP',
+      agensiUrl: 'https://agensi.io/skills/carbonum-quickstart-for-ai-coding-agents-mcp',
+      getlyUrl: '',
+      waylUrl: '',
+      description_ar: 'دليل التهيئة السريعة لـ OpenCode وGemini CLI وClaude Code وCursor وربط خوادم MCP بأمان.',
+      description_en: 'Fast, safe setup guide for OpenCode, Gemini CLI, Claude Code, Cursor, and MCP servers.',
+    },
+    {
+      id: 'ai-design-atelier-pack',
+      num: '03',
+      title_ar: 'AI Design Atelier Pack — 10 Anti-Slop UI Systems',
+      title_en: 'AI Design Atelier Pack — 10 Anti-Slop UI Systems',
+      price: 14,
+      priceLabel: '$14',
+      priceLabel_ar: '$14 · دفعة واحدة',
+      status: 'pending',
+      category: 'ui',
+      categoryLabel: 'UI / Design Systems (LTR & RTL)',
+      agensiUrl: 'https://agensi.io/skills/ai-design-atelier-pack-10-anti-slop-ui-systems',
+      getlyUrl: '',
+      waylUrl: '',
+      description_ar: '10 أنظمة تصميم Anti-Slop جاهزة بصيغة DESIGN.md + SKILL.md مع دعم كامل للعربية والإنجليزية.',
+      description_en: '10 cohesive Anti-Slop design systems (DESIGN.md + SKILL.md) with full LTR & RTL support.',
+    },
+    {
+      id: 'carbonum-safe-loop',
+      num: '04',
+      title_ar: 'Carbonum Safe Loop — Autonomous Coding Guardrails',
+      title_en: 'Carbonum Safe Loop — Autonomous Coding Guardrails',
+      price: 12,
+      priceLabel: '$12',
+      priceLabel_ar: '$12 · دفعة واحدة',
+      status: 'pending',
+      category: 'agents',
+      categoryLabel: 'Agents / Guardrails',
+      agensiUrl: 'https://agensi.io/skills/carbonum-safe-loop-autonomous-coding-guardrails',
+      getlyUrl: '',
+      waylUrl: '',
+      description_ar: 'قواعد أمان وسقف ميزانية وعزل git worktree لحماية الوكلاء من الحلقات المفرغة واستنزاف التوكنز.',
+      description_en: 'Budget caps, atomic state, anti-cheat tests, and git worktree safety for AI coding loops.',
+    },
+  ];
 
   const listEl = document.getElementById('subdomains-list');
   const storeGridEl = document.getElementById('store-grid');
@@ -365,24 +439,70 @@
       .join('');
   }
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatStatusLabel(status) {
+    if (lang === 'ar') {
+      if (status === 'live') return 'متاح الآن · LIVE';
+      return 'قيد المراجعة / قريباً';
+    }
+    if (status === 'live') return 'LIVE';
+    return 'In Review / Coming Soon';
+  }
+
   function renderStoreGrid() {
     if (!storeGridEl) return;
-    const items = STORE_ITEMS[activeCategory] || [];
+    const items = catalogProducts.filter((p) =>
+      activeCategory === 'all' ? true : p.category === activeCategory
+    );
     storeGridEl.innerHTML = items
       .map((item) => {
-        const copy = item[lang];
+        const title = lang === 'ar' ? (item.title_ar || item.name) : (item.title_en || item.name);
+        const desc = lang === 'ar' ? (item.description_ar || item.tagline_ar || '') : (item.description_en || item.tagline_en || '');
+        const priceLabel = lang === 'ar' ? (item.priceLabel_ar || item.priceLabel || 'Free') : (item.priceLabel || 'Free');
+        const isLive = item.status === 'live';
+        const statusLabel = formatStatusLabel(item.status);
+        const url = item.agensiUrl || item.getlyUrl || item.waylUrl || 'https://www.agensi.io/r/AGENTRYSPACE';
+        const ctaLabel = isLive
+          ? (lang === 'ar' ? 'احصل على المهارة ↗' : 'Get Skill ↗')
+          : (lang === 'ar' ? 'عرض على Agensi ↗' : 'View on Agensi ↗');
         return `
           <article class="catalog-card">
             <div class="catalog-card-top">
-              <span class="catalog-num mono">${item.num}</span>
-              <span class="badge-amber mono">${item.tag}</span>
+              <span class="catalog-num mono">${escapeHtml(item.num || '')}</span>
+              <span class="badge-amber mono" dir="ltr">${escapeHtml(priceLabel)}</span>
             </div>
-            <h3 class="catalog-name">${copy.name}</h3>
-            <p class="catalog-meta">${copy.meta}</p>
+            <span class="catalog-cat mono">${escapeHtml(item.categoryLabel || '')}</span>
+            <h3 class="catalog-name">${escapeHtml(title)}</h3>
+            <p class="catalog-meta">${escapeHtml(desc)}</p>
+            <div class="catalog-card-foot">
+              <span class="catalog-status mono ${isLive ? 'live' : 'pending'}">${escapeHtml(statusLabel)}</span>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="catalog-link">${escapeHtml(ctaLabel)}</a>
+            </div>
           </article>
         `;
       })
       .join('');
+  }
+
+  async function loadCatalogProducts() {
+    try {
+      const res = await fetch('./data/products.json?v=4', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.products) && data.products.length > 0) {
+        catalogProducts = data.products;
+        renderStoreGrid();
+      }
+    } catch (_) {
+      // Keep inline fallback matching data/products.json
+    }
   }
 
   // Global delegated navigation (zero scrollIntoView)
@@ -435,6 +555,14 @@
       const domain = btn.getAttribute('data-subdomain');
       const status = btn.getAttribute('data-status');
       const dict = I18N[lang];
+      if (domain === 'lab.agentry.space') {
+        window.location.href = './lab/';
+        return;
+      }
+      if (domain === 'store.agentry.space') {
+        navigateTo('store');
+        return;
+      }
       if (status === 'soon') {
         showToast(`${dict.toastPrefix} ${domain} ${dict.toastSoon}`);
         navigateTo('access');
@@ -490,8 +618,11 @@
   applyStaticTranslations();
   renderSubdomains();
   renderStoreGrid();
+  loadCatalogProducts();
 
   const initialHash = window.location.hash.replace('#', '');
-  setActiveViewDOM(VIEWS.includes(initialHash) ? initialHash : 'cover');
+  const isStoreSubdomain = window.location.hostname === 'store.agentry.space';
+  const defaultView = isStoreSubdomain ? 'store' : 'cover';
+  setActiveViewDOM(VIEWS.includes(initialHash) ? initialHash : defaultView);
   setTimeout(positionDockIndicator, 80);
 })();

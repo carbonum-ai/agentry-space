@@ -10,11 +10,11 @@
   <meta property="og:title" content="Agentry — AI Atelier" />
   <meta property="og:description" content="مرسم وكلاء الذكاء الاصطناعي والأدوات الرقمية على agentry.space." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <a href="#stage" class="skip-link" data-i18n="skip">تخطّ إلى المحتوى الرئيسي</a>
@@ -160,9 +160,9 @@
             </div>
 
             <div class="filter-pills light" role="tablist" aria-label="Store categories">
-              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="agents" data-i18n="catAgents">وكلاء</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="skills" data-i18n="catSkills">سكلات</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="workflows" data-i18n="catWorkflows">أتمتة</button>
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all" data-i18n="catAll">الكل (4)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="ui" data-i18n="catUi">واجهات وتصميم</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="agents" data-i18n="catAgents">وكلاء وMCP</button>
             </div>
           </div>
 
@@ -178,7 +178,10 @@
               </svg>
               <span class="ink-note-text" data-i18n="storeNote">جميع الأدوات تُفحص مصدرياً قبل إدراجها في المتجر</span>
             </div>
-            <button type="button" class="btn btn-burgundy" data-nav="access" data-i18n="ctaEarlyAccess">انضم لقائمة الإطلاق</button>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="./lab/" class="btn btn-outline" data-i18n="ctaOpenLab">افتح المختبر المجاني</a>
+              <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn btn-burgundy" data-i18n="ctaAgensiAll">تصفّح على Agensi ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -226,6 +229,8 @@
               <button type="button" class="footer-link-btn" data-nav="cover" data-i18n="dockCover">المرسم</button>
               <button type="button" class="footer-link-btn" data-nav="index" data-i18n="dockIndex">النطاقات</button>
               <button type="button" class="footer-link-btn" data-nav="store" data-i18n="dockStore">المتجر</button>
+              <a href="./lab/" class="mono">lab.agentry.space</a>
+              <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="mono">Agensi ↗</a>
               <a href="https://github.com/carbonum-ai/agentry-space" target="_blank" rel="noopener noreferrer" class="mono">GitHub</a>
             </div>
           </footer>
@@ -263,6 +268,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=3" defer></script>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>
