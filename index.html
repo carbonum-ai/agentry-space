@@ -10,11 +10,11 @@
   <meta property="og:title" content="Agentry — Spatial AI Ecosystem" />
   <meta property="og:description" content="Carbonum · SkillTrust · ScanZero · Agentry Lab · 50 UI/UX Design Systems." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=11" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=12" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <a href="#orbit-stage" class="skip-link">تخطّ إلى المحتوى الرئيسي</a>
@@ -103,22 +103,26 @@
 
       <!-- TILTING SPATIAL MARQUEE RIBBON -->
       <div class="spatial-ribbon-wrap" aria-hidden="true">
-        <div class="spatial-ribbon">
+        <div class="spatial-ribbon" dir="ltr">
           <div class="ribbon-track mono">
-            <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
-            <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
-            <span>SCANZERO STATIC ENGINE</span><i>◆</i>
-            <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
-            <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
-            <span>AGENSI GRADE-A SKILLS</span><i>◆</i>
-            <span>CLOUDFLARE GLOBAL EDGE</span><i>◆</i>
-            <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
-            <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
-            <span>SCANZERO STATIC ENGINE</span><i>◆</i>
-            <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
-            <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
-            <span>AGENSI GRADE-A SKILLS</span><i>◆</i>
-            <span>CLOUDFLARE GLOBAL EDGE</span><i>◆</i>
+            <div class="ribbon-content">
+              <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
+              <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
+              <span>SCANZERO STATIC ENGINE</span><i>◆</i>
+              <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
+              <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
+              <span>AGENSI GRADE-A SKILLS</span><i>◆</i>
+              <span>CLOUDFLARE GLOBAL EDGE</span><i>◆</i>
+            </div>
+            <div class="ribbon-content" aria-hidden="true">
+              <span>CARBONUM ACP WORKSPACE</span><i>◆</i>
+              <span>SKILLTRUST ZERO-LLM AUDIT</span><i>◆</i>
+              <span>SCANZERO STATIC ENGINE</span><i>◆</i>
+              <span>AGENTRY LAB DESIGN.MD</span><i>◆</i>
+              <span>50 ANTI-SLOP UI SYSTEMS</span><i>◆</i>
+              <span>AGENSI GRADE-A SKILLS</span><i>◆</i>
+              <span>CLOUDFLARE GLOBAL EDGE</span><i>◆</i>
+            </div>
           </div>
         </div>
       </div>
@@ -307,44 +311,146 @@
         </div>
       </section>
 
-      <!-- SECTION 5: ACCESS / JOIN PORTAL & FOOTER -->
+      <!-- SECTION 5: ACCESS, PRICING & DIRECT PAYMENT PORTAL -->
       <section class="spatial-section portal-section" id="portal" aria-labelledby="portalTitle">
         <div class="container">
-          <div class="portal-card glass-panel" data-xray="Z-LAYER // ACCESS_PORTAL">
-            <div class="portal-vortex" aria-hidden="true">
-              <span class="vortex-ring v1"></span>
-              <span class="vortex-ring v2"></span>
-              <span class="vortex-ring v3"></span>
+          <div class="sec-head">
+            <div>
+              <p class="sec-kicker mono">04 // ACCESS &amp; DIRECT PAYMENT</p>
+              <h2 id="portalTitle" class="sec-title">بوابة الاشتراك والدفع المباشر</h2>
+              <p class="sec-desc">
+                ابدأ مجاناً بالأنماط والأدوات المفتوحة، أو احصل على حزمة الكتالوك الكامل (50 نظاماً بصرياً + الكود والمهارات) عبر الدفع المحلي في العراق، USDT (BEP20)، أو متجر Agensi مباشرةً.
+              </p>
+            </div>
+            <div class="portal-head-pills">
+              <a href="mailto:pay@agentry.space?subject=Agentry%20Activation" class="btn-cyan mono" dir="ltr">pay@agentry.space ↗</a>
+            </div>
+          </div>
+
+          <!-- Pricing / Access Tiers -->
+          <div class="tiers-grid">
+            <article class="tier-card glass-panel" data-xray="Z-LAYER // FREE_TIER">
+              <div class="tier-top">
+                <span class="tier-badge mono">FREE ACCESS</span>
+                <strong class="tier-price mono" dir="ltr">$0</strong>
+              </div>
+              <h3 class="tier-title">الباقة المجانية المفتوحة</h3>
+              <p class="tier-sub">كل ما تحتاجه لتجربة جودة منظومة Agentry والبدء الفوري بدون بطاقة دفع.</p>
+              <ul class="tier-list">
+                <li><strong>5 أنماط كاملة</strong> مفتوحة بالكامل مع <code>CSS Tokens</code> و <code>AGENT SKILL PROMPT</code> للنسخ المباشر.</li>
+                <li>الوصول الكامل والمجاني إلى <strong>Agentry Lab</strong> لتوليد <code>DESIGN.md</code> وفحص <code>RTL</code>.</li>
+                <li>استخدام أدوات <strong>ScanZero</strong> وبوابة تدقيق <strong>SkillTrust</strong> الحتمية.</li>
+              </ul>
+              <div class="tier-actions">
+                <a href="#catalog" class="btn-glass">تصفح الأنماط المجانية</a>
+                <a href="./lab/" class="btn-cyan">افتح المختبر ↗</a>
+              </div>
+            </article>
+
+            <article class="tier-card tier-card-pro glass-panel" data-xray="Z-LAYER // CATALOG_PRO_PACK">
+              <div class="tier-top">
+                <span class="tier-badge tier-badge-pro mono">CATALOG VOL.01 · 50 STYLES</span>
+                <strong class="tier-price mono text-amber" dir="ltr">$9 – $19</strong>
+              </div>
+              <h3 class="tier-title">حزمة الكتالوك الكامل (50 نمطاً)</h3>
+              <p class="tier-sub">52 صفحة مصممة بعناية مع حزمة المطورين و50 مهارة جاهزة لوكلاء البرمجة.</p>
+              <div class="tier-options">
+                <div class="tier-opt-row">
+                  <span>النسخة العربية (52 صفحة RTL)</span>
+                  <strong class="mono" dir="ltr">$9</strong>
+                </div>
+                <div class="tier-opt-row">
+                  <span>النسخة الإنجليزية (52 صفحة LTR)</span>
+                  <strong class="mono" dir="ltr">$15</strong>
+                </div>
+                <div class="tier-opt-row is-featured">
+                  <span><strong>حزمة Pro الكاملة</strong> (AR+EN + <code>tokens.json</code> + <code>styles.css</code> + <code>Tailwind @theme</code> + 50 مهارة)</span>
+                  <strong class="mono text-amber" dir="ltr">$19</strong>
+                </div>
+              </div>
+              <div class="tier-actions">
+                <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber">طلب فوري عبر Agensi ↗</a>
+                <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass mono">عينة PDF ↓</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Approved Direct Payment Channels -->
+          <div class="pay-grid">
+            <article class="pay-card glass-panel" data-xray="Z-LAYER // ZAINCASH_IQ">
+              <div class="pay-head">
+                <span class="pay-tag mono" style="--pay-accent: var(--emerald);">تحويل محلي — العراق</span>
+                <span class="pay-net mono">ZAINCASH IQ</span>
+              </div>
+              <h3 class="pay-title">زين كاش العراق (ZainCash)</h3>
+              <p class="pay-desc">تحويل سريع ومباشر من داخل العراق بدون عمولات دولية.</p>
+              <div class="pay-value-box">
+                <code class="mono pay-code" dir="ltr">07831707212</code>
+                <button type="button" class="pay-copy-btn" data-copy-value="07831707212" data-copy-label="تم نسخ رقم زين كاش: 07831707212">نسخ الرقم</button>
+              </div>
+            </article>
+
+            <article class="pay-card glass-panel" data-xray="Z-LAYER // USDT_BEP20">
+              <div class="pay-head">
+                <span class="pay-tag mono" style="--pay-accent: var(--amber);">BNB Smart Chain فقط</span>
+                <span class="pay-net mono">USDT · BEP20</span>
+              </div>
+              <h3 class="pay-title">تحويل رقمي USDT (BEP20)</h3>
+              <p class="pay-desc">أرسل قيمة الحزمة عبر شبكة <strong>BEP20</strong> حصراً إلى المحفظة المعتمدة.</p>
+              <div class="pay-value-box">
+                <code class="mono pay-code pay-addr" dir="ltr">0x277F66F721005d9fEBF2a439098ECD5B3fdF89b3</code>
+                <button type="button" class="pay-copy-btn" data-copy-value="0x277F66F721005d9fEBF2a439098ECD5B3fdF89b3" data-copy-label="تم نسخ عنوان محفظة USDT (BEP20) ✓">نسخ العنوان</button>
+              </div>
+            </article>
+
+            <article class="pay-card glass-panel" data-xray="Z-LAYER // AGENSI_STORE">
+              <div class="pay-head">
+                <span class="pay-tag mono" style="--pay-accent: var(--cyan);">دفع دولي وتفعيل فوري</span>
+                <span class="pay-net mono">AGENSI.IO</span>
+              </div>
+              <h3 class="pay-title">متجر Agensi الرسمي</h3>
+              <p class="pay-desc">اطلب حزمة الكتالوك ومهارات Agentry المفحوصة مباشرةً بتسليم تلقائي.</p>
+              <div class="pay-value-box pay-value-link">
+                <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber" style="width:100%;min-height:40px;">افتح متجر Agensi الرسمي ↗</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3-Step Fast Manual Activation + Official Email Box -->
+          <div class="activation-box glass-panel" data-xray="Z-LAYER // FAST_ACTIVATION">
+            <div class="act-steps">
+              <div class="act-step">
+                <span class="act-num mono">01</span>
+                <div>
+                  <strong>اختر الحزمة وحوّل</strong>
+                  <p>حوّل قيمة الحزمة عبر <strong>ZainCash</strong> أو <strong>USDT (BEP20)</strong>، أو اطلب مباشرة من <strong>Agensi</strong>.</p>
+                </div>
+              </div>
+              <div class="act-step">
+                <span class="act-num mono">02</span>
+                <div>
+                  <strong>أرسل إيصال التحويل</strong>
+                  <p>أرسل لقطة شاشة أو رقم العملية (<span class="mono">TxID / Hash</span>) إلى <code class="mono">pay@agentry.space</code> مع اسم الحزمة.</p>
+                </div>
+              </div>
+              <div class="act-step">
+                <span class="act-num mono">03</span>
+                <div>
+                  <strong>استلام التفعيل الفوري</strong>
+                  <p>يتم إرسال رابط التحميل الكامل وكود التفعيل مباشرةً إلى بريدك الإلكتروني.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="portal-content">
-              <p class="sec-kicker mono">04 // ACCESS PORTAL</p>
-              <h2 id="portalTitle" class="portal-title">انضم إلى مدار الإطلاق المبكر</h2>
-              <p class="portal-desc">
-                سجّل بريدك الإلكتروني للحصول على تنبيه واحد فقط عند فتح <strong>store.agentry.space</strong> وإصدار الدفعة الجديدة من أدوات Carbonum ومهارات الوكلاء المفحوصة.
-              </p>
-
-              <form id="portalWaitlistForm" class="portal-form" novalidate>
-                <label for="portalEmail" class="sr-only">البريد الإلكتروني</label>
-                <input
-                  type="email"
-                  id="portalEmail"
-                  name="email"
-                  class="portal-input mono"
-                  placeholder="you@domain.com"
-                  autocomplete="email"
-                  required
-                />
-                <button type="submit" class="btn-amber" data-cursor="JOIN">حجز الوصول المبكر</button>
-              </form>
-              <p id="portalFeedback" class="portal-feedback" role="status" aria-live="polite"></p>
-
-              <div class="portal-links-row">
-                <a href="./lab/" class="btn-glass mono">lab.agentry.space ↗</a>
-                <a href="https://carbonum.space" target="_blank" rel="noopener" class="btn-glass mono">Carbonum ↗</a>
-                <a href="https://skilltrust.carbonum.space" target="_blank" rel="noopener" class="btn-glass mono">SkillTrust ↗</a>
-                <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-glass mono">Agensi Store ↗</a>
-                <a href="https://github.com/carbonum-ai/agentry-space" target="_blank" rel="noopener noreferrer" class="btn-glass mono">GitHub ↗</a>
+            <div class="official-mail-bar">
+              <div class="mail-copy">
+                <span class="mail-kicker mono">OFFICIAL ACTIVATION DESK · CF EMAIL ROUTING</span>
+                <strong class="mail-heading">راسلنا للتفعيل أو الاستفسار أو إرسال إيصال الدفع</strong>
+              </div>
+              <div class="mail-actions">
+                <code class="mail-addr mono" dir="ltr">pay@agentry.space</code>
+                <button type="button" class="btn-glass" style="min-height:40px;padding:8px 14px;" data-copy-value="pay@agentry.space" data-copy-label="تم نسخ البريد الرسمي: pay@agentry.space">نسخ البريد</button>
+                <a href="mailto:pay@agentry.space?subject=Agentry%20Activation%20Receipt&amp;body=Package%3A%20Catalog%20Vol.01%20Pro%20(%2419)%0APayment%20Method%3A%20ZainCash%20%2F%20USDT%20BEP20%0ATxID%20%2F%20Receipt%3A%20" class="btn-amber" style="min-height:40px;padding:8px 16px;">إرسال الإيصال ↗</a>
               </div>
             </div>
           </div>
@@ -360,9 +466,10 @@
               <a href="#observatory">المرصد</a>
               <a href="#catalog">الكتالوك</a>
               <a href="#pipeline">المسار</a>
+              <a href="#portal">الاشتراك والدفع</a>
               <a href="./lab/" class="mono">Lab</a>
-              <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="mono">PDF AR</a>
-              <a href="./assets/catalog/UI-UX-Catalog-Sample-EN.pdf" target="_blank" rel="noopener" class="mono">PDF EN</a>
+              <a href="https://carbonum.space" target="_blank" rel="noopener" class="mono">Carbonum</a>
+              <a href="https://skilltrust.carbonum.space" target="_blank" rel="noopener" class="mono">SkillTrust</a>
               <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="mono">Agensi ↗</a>
               <a href="https://github.com/carbonum-ai/agentry-space" target="_blank" rel="noopener noreferrer" class="mono">GitHub</a>
             </div>
@@ -473,7 +580,7 @@
   <!-- Floating Toast -->
   <div id="toast" class="spatial-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./specimens.js?v=11" defer></script>
-  <script src="./app.js?v=11" defer></script>
+  <script src="./specimens.js?v=12" defer></script>
+  <script src="./app.js?v=12" defer></script>
 </body>
 </html>

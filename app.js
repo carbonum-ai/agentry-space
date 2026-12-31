@@ -1129,7 +1129,7 @@
     const prof = spec?.profile;
 
     inspKickerEl.textContent = `SPECIMEN #${st.num} // ${st.familyAr} · ${prof ? prof.tag : 'SPECIMEN'} · P.${st.page}`;
-    inspTitleEl.textContent = `${st.nameAr} (${st.nameEn})`;
+    inspTitleEl.innerHTML = `${escapeHtml(st.nameAr)} <span dir="ltr" style="unicode-bidi: isolate; display: inline-block;">(${escapeHtml(st.nameEn)})</span>`;
 
     const labBg = prof?.stageBg?.startsWith('#') ? prof.stageBg : st.colors.bg;
     const labSurf = prof?.cardBg?.startsWith('#') ? prof.cardBg : st.colors.surface;
@@ -1426,7 +1426,42 @@
     }
   });
 
-  // Portal Waitlist Form
+  // Direct Payment & Official Email Copy Buttons (#portal)
+  async function copyTextSafe(val) {
+    try {
+      await navigator.clipboard.writeText(val);
+      return true;
+    } catch (_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        return true;
+      } catch (__) {
+        return false;
+      }
+    }
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-value]');
+    if (!btn) return;
+    const val = btn.getAttribute('data-copy-value') || '';
+    const msg = btn.getAttribute('data-copy-label') || `تم النسخ: ${val}`;
+    await copyTextSafe(val);
+    sfx.click();
+    const orig = btn.textContent;
+    btn.textContent = 'تم النسخ ✓';
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+    showToast(msg);
+  });
+
+  // Legacy Portal Waitlist Form (kept safe if present)
   const portalForm = document.getElementById('portalWaitlistForm');
   const portalEmail = document.getElementById('portalEmail');
   const portalFeedback = document.getElementById('portalFeedback');
@@ -1478,7 +1513,7 @@
 
   async function loadExternalData() {
     try {
-      const res = await fetch('./data/products.json?v=11', { cache: 'no-store' });
+      const res = await fetch('./data/products.json?v=12', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
@@ -1489,7 +1524,7 @@
     } catch (_) {}
 
     try {
-      const res = await fetch('./data/catalog.json?v=11', { cache: 'no-store' });
+      const res = await fetch('./data/catalog.json?v=12', { cache: 'no-store' });
       if (res.ok) {
         catalogData = await res.json();
         renderCatalogFamilies();
