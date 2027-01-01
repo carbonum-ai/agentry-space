@@ -48,7 +48,7 @@
       orbs: ['#3B82F6', '#A855F7', '#38BDF8']
     },
     '03': {
-      mat: 'mat-skeuo', tag: 'WARM SKEUO', archetype: 'hardware',
+      mat: 'mat-skeuo', tag: 'WARM SKEUO', archetype: 'skeuo-gauge',
       stageBg: '#3A2616', cardBg: 'linear-gradient(180deg, #5A3B22 0%, #432B18 100%)', text: '#F8EFE2', muted: '#D4BEA2',
       accent: '#C89B4D', accent2: '#8C5A2B', border: '#7B5432', radius: '14px',
       shadow: '0 14px 28px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,228,186,0.34), inset 0 -3px 6px rgba(0,0,0,0.45)'
@@ -90,7 +90,7 @@
       shadow: '0 16px 34px rgba(0,0,0,0.48)'
     },
     '10': {
-      mat: 'mat-liquid-glass', tag: 'LIQUID GLASS', archetype: 'spatial-media',
+      mat: 'mat-liquid-glass', tag: 'LIQUID GLASS', archetype: 'liquid-prism',
       stageBg: '#0A1024', cardBg: 'rgba(234,243,255,0.14)', text: '#F4F8FF', muted: 'rgba(220,234,255,0.76)',
       accent: '#6366F1', accent2: '#38BDF8', border: 'rgba(234,243,255,0.34)', radius: '26px',
       shadow: '0 22px 46px rgba(15,23,42,0.5), inset 0 2px 3px rgba(255,255,255,0.48), inset 0 -4px 12px rgba(99,102,241,0.22)',
@@ -121,7 +121,7 @@
       shadow: '0 4px 12px rgba(15,23,42,0.07)'
     },
     '15': {
-      mat: 'mat-arch', tag: 'ARCHITECTURAL', archetype: 'swiss-grid',
+      mat: 'mat-arch', tag: 'ARCHITECTURAL', archetype: 'arch-elevation',
       stageBg: '#DFDDD5', cardBg: '#ECEAE4', text: '#1F1D1A', muted: '#6D685F',
       accent: '#1F1D1A', accent2: '#9E9689', border: 'rgba(31,29,26,0.22)', radius: '2px',
       shadow: 'none'
@@ -145,13 +145,13 @@
       shadow: '0 4px 14px rgba(0,0,0,0.06)'
     },
     '19': {
-      mat: 'mat-math-grid', tag: 'MATH GRID', archetype: 'swiss-grid',
+      mat: 'mat-math-grid', tag: 'MATH GRID', archetype: 'math-coord',
       stageBg: '#0F172A', cardBg: '#162136', text: '#F8FAFC', muted: '#94A3B8',
       accent: '#93C5FD', accent2: '#38BDF8', border: 'rgba(147,197,253,0.3)', radius: '2px',
       shadow: 'none'
     },
     '20': {
-      mat: 'mat-highcontrast', tag: 'HIGH CONTRAST', archetype: 'magazine',
+      mat: 'mat-highcontrast', tag: 'HIGH CONTRAST', archetype: 'hc-editorial',
       stageBg: '#E6E6E6', cardBg: '#FFFFFF', text: '#0A0A0A', muted: '#333333',
       accent: '#0A0A0A', accent2: '#0A0A0A', border: '#0A0A0A', radius: '0px',
       shadow: '0 0 0 2px #0A0A0A'
@@ -187,13 +187,13 @@
       shadow: '0 16px 32px rgba(0,0,0,0.55)'
     },
     '26': {
-      mat: 'mat-crt', tag: 'RETRO CRT PHOSPHOR', archetype: 'terminal',
+      mat: 'mat-crt', tag: 'RETRO CRT PHOSPHOR', archetype: 'retro-bios',
       stageBg: '#0B0702', cardBg: '#140E05', text: '#FFB000', muted: '#B87A14',
       accent: '#FFB000', accent2: '#FF6A00', border: 'rgba(255,176,0,0.45)', radius: '8px',
       shadow: '0 0 26px rgba(255,176,0,0.18), inset 0 0 24px rgba(255,176,0,0.08)'
     },
     '27': {
-      mat: 'mat-hologram', tag: 'OPTICAL HOLOGRAM', archetype: 'spatial-media',
+      mat: 'mat-hologram', tag: 'OPTICAL HOLOGRAM', archetype: 'holo-pass',
       stageBg: '#070C16', cardBg: 'linear-gradient(135deg, rgba(103,232,249,0.16), rgba(167,139,250,0.16), rgba(52,211,153,0.16))', text: '#F0FDFA', muted: '#A5F3FC',
       accent: '#67E8F9', accent2: '#34D399', border: 'rgba(103,232,249,0.52)', radius: '16px',
       shadow: '0 0 28px rgba(103,232,249,0.24), inset 0 1px 1px rgba(255,255,255,0.45)',
@@ -212,7 +212,7 @@
       shadow: '0 16px 36px rgba(0,0,0,0.55)'
     },
     '30': {
-      mat: 'mat-wireframe-luxe', tag: 'WIREFRAME LUXE', archetype: 'linear-cmd',
+      mat: 'mat-wireframe-luxe', tag: 'WIREFRAME LUXE', archetype: 'wireframe-luxe',
       stageBg: '#100F0D', cardBg: '#161513', text: '#F4EDE0', muted: '#9A8F7E',
       accent: '#C9A45C', accent2: '#B48A3E', border: 'rgba(180,138,62,0.52)', radius: '6px',
       shadow: '0 14px 32px rgba(0,0,0,0.52)'
@@ -242,32 +242,32 @@
       shadow: '0 14px 32px rgba(230,34,182,0.34), inset 0 2px 3px #FFFFFF'
     },
     '35': {
-      mat: 'mat-comic', tag: 'GRAPHIC COMIC', archetype: 'brutalist',
+      mat: 'mat-comic', tag: 'GRAPHIC COMIC', archetype: 'comic-panel',
       stageBg: '#FFD600', cardBg: '#FFFFFF', text: '#0D0D0D', muted: '#333333',
       accent: '#E62429', accent2: '#0057B8', border: '#0D0D0D', radius: '4px',
       shadow: '5px 5px 0 #0D0D0D'
     },
     '36': {
-      mat: 'mat-dark-brutal', tag: 'DARK SWISS BRUTAL', archetype: 'kinetic-type',
+      mat: 'mat-dark-brutal', tag: 'DARK SWISS BRUTAL', archetype: 'dark-swiss-brutal',
       stageBg: '#050505', cardBg: '#0B0B0B', text: '#F5F5F2', muted: '#999994',
       accent: '#FF3B00', accent2: '#F5F5F2', border: '#F5F5F2', radius: '0px',
       shadow: '5px 5px 0 #FF3B00'
     },
     '37': {
-      mat: 'mat-aurora', tag: 'AURORA MESH', archetype: 'spatial-media',
+      mat: 'mat-aurora', tag: 'AURORA MESH', archetype: 'aurora-card',
       stageBg: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 48%, #064E3B 100%)', cardBg: 'rgba(255,255,255,0.12)', text: '#F8FAFC', muted: 'rgba(226,232,255,0.8)',
       accent: '#5EEAD4', accent2: '#A78BFA', border: 'rgba(255,255,255,0.24)', radius: '20px',
       shadow: '0 20px 44px rgba(15,23,42,0.45)',
       orbs: ['#5EEAD4', '#818CF8', '#F472B6']
     },
     '38': {
-      mat: 'mat-acid', tag: 'ACID GRAPHICS', archetype: 'kinetic-type',
+      mat: 'mat-acid', tag: 'ACID GRAPHICS', archetype: 'acid-ticket',
       stageBg: '#070707', cardBg: '#101014', text: '#F8FAFC', muted: '#A1A1AA',
       accent: '#9D00FF', accent2: '#CCFF00', border: '#CCFF00', radius: '4px',
       shadow: '0 0 26px rgba(157,0,255,0.34)'
     },
     '39': {
-      mat: 'mat-noir', tag: 'CINEMA NOIR', archetype: 'magazine',
+      mat: 'mat-noir', tag: 'CINEMA NOIR', archetype: 'noir-cinema',
       stageBg: '#090909', cardBg: '#121110', text: '#F2ECE4', muted: '#8E867E',
       accent: '#C81E1E', accent2: '#E04F4F', border: 'rgba(255,255,255,0.14)', radius: '2px',
       shadow: '0 20px 46px rgba(0,0,0,0.72)'
@@ -279,7 +279,7 @@
       shadow: '4px 4px 0 #111111'
     },
     '41': {
-      mat: 'mat-quiet-lux', tag: 'QUIET LUXURY', archetype: 'zen-editorial',
+      mat: 'mat-quiet-lux', tag: 'QUIET LUXURY', archetype: 'quiet-atelier',
       stageBg: '#EAE3DA', cardBg: '#F7F3EE', text: '#2C2621', muted: '#867868',
       accent: '#9C856B', accent2: '#C5B7A7', border: 'rgba(156,133,107,0.26)', radius: '8px',
       shadow: '0 10px 26px rgba(44,38,33,0.06)'
@@ -291,7 +291,7 @@
       shadow: '0 16px 34px rgba(4,16,36,0.34)'
     },
     '43': {
-      mat: 'mat-wellness', tag: 'ORGANIC WELLNESS', archetype: 'slider-panel',
+      mat: 'mat-wellness', tag: 'ORGANIC WELLNESS', archetype: 'wellness-breath',
       stageBg: '#E4ECE3', cardBg: '#F5F9F4', text: '#213429', muted: '#5A7565',
       accent: '#3F6B54', accent2: '#84B097', border: 'rgba(63,107,84,0.18)', radius: '24px',
       shadow: '0 14px 30px rgba(33,52,41,0.09)'
@@ -303,7 +303,7 @@
       shadow: '0 0 24px rgba(34,211,238,0.2)'
     },
     '45': {
-      mat: 'mat-boutique', tag: 'EDITORIAL BOUTIQUE', archetype: 'magazine',
+      mat: 'mat-boutique', tag: 'EDITORIAL BOUTIQUE', archetype: 'boutique-item',
       stageBg: '#F5F1EB', cardBg: '#FFFDF8', text: '#1C1917', muted: '#6B655D',
       accent: '#4A1216', accent2: '#D49A3A', border: 'rgba(74,18,22,0.16)', radius: '12px',
       shadow: '0 14px 32px rgba(74,18,22,0.1)'
@@ -321,13 +321,13 @@
       shadow: '0 18px 36px rgba(0,0,0,0.46), inset 0 0 0 1px rgba(227,189,107,0.22)'
     },
     '48': {
-      mat: 'mat-scrolly', tag: 'SCROLLYTELLING', archetype: 'progress-card',
+      mat: 'mat-scrolly', tag: 'SCROLLYTELLING', archetype: 'scrolly-rail',
       stageBg: '#18181B', cardBg: '#FFFFFF', text: '#18181B', muted: '#64748B',
       accent: '#C2410C', accent2: '#FB923C', border: '#E4E4E7', radius: '8px',
       shadow: '0 16px 34px rgba(0,0,0,0.34)'
     },
     '49': {
-      mat: 'mat-micro-spatial', tag: 'MICRO-SPATIAL 3D', archetype: 'bento-mini',
+      mat: 'mat-micro-spatial', tag: 'MICRO-SPATIAL 3D', archetype: 'micro-stack',
       stageBg: '#F1F4F9', cardBg: '#FFFFFF', text: '#1E293B', muted: '#64748B',
       accent: '#E85D4A', accent2: '#5D6C8A', border: 'rgba(93,108,138,0.16)', radius: '18px',
       shadow: '0 2px 4px rgba(15,23,42,0.04), 0 12px 24px rgba(15,23,42,0.08), 0 24px 48px rgba(15,23,42,0.06)'
@@ -1084,6 +1084,234 @@
             <div class="sp-top">
               <span style="font-size:0.84rem;font-weight:700;">${titleAr}</span>
               <span class="mono" style="font-size:0.6rem;opacity:0.75;">2.1°C · 384 ATM</span>
+            </div>
+          </div>
+        `;
+
+      case 'skeuo-gauge':
+        return `
+          <div class="sp-skeuo-wrap">
+            <div class="sp-top">
+              <span class="mono" style="font-size:0.62rem;color:${p.accent};letter-spacing:0.1em;">ANALOG VU · #${num}</span>
+              <span class="mono" style="font-size:0.6rem;opacity:0.8;">+3 dB</span>
+            </div>
+            <div class="sp-skeuo-dial">
+              <div class="sp-skeuo-ticks" aria-hidden="true"></div>
+              <span class="sp-skeuo-needle" style="background:${p.accent};"></span>
+              <span class="sp-skeuo-cap"></span>
+            </div>
+            <div class="sp-title" style="font-size:0.94rem;text-align:center;">${titleAr}</div>
+          </div>
+        `;
+
+      case 'liquid-prism':
+        return `
+          <div class="sp-prism-wrap">
+            <div class="sp-prism-dock">
+              <button type="button" class="is-on" data-sp-ping="عدسة زجاجية نشطة">Glass</button>
+              <button type="button" data-sp-ping="انكسار طيفي">Prism</button>
+              <button type="button" data-sp-ping="تبديل اللمعان">Refract</button>
+            </div>
+            <div class="sp-title" style="font-size:0.98rem;">${titleAr}</div>
+            <div class="sp-prism-specular mono">IOR 1.52 · SPECULAR ON</div>
+          </div>
+        `;
+
+      case 'arch-elevation':
+        return `
+          <div class="sp-elev-wrap">
+            <div class="sp-top mono" style="font-size:0.58rem;opacity:0.75;">
+              <span>ELEVATION A-A</span>
+              <span>SCALE 1:50</span>
+            </div>
+            <div class="sp-elev-sketch" aria-hidden="true">
+              <i class="ev-b1"></i><i class="ev-b2"></i><i class="ev-b3"></i>
+            </div>
+            <div class="sp-elev-foot">
+              <span style="font-size:0.86rem;font-weight:700;">${titleAr}</span>
+              <span class="mono" style="font-size:0.58rem;opacity:0.7;"># ${num}</span>
+            </div>
+          </div>
+        `;
+
+      case 'math-coord':
+        return `
+          <div class="sp-math-wrap mono" dir="ltr">
+            <div class="sp-math-top">
+              <span>f(x) = φ · x</span>
+              <span style="color:${p.accent};">1.618</span>
+            </div>
+            <div class="sp-math-grid">
+              <span>(0,0)</span><span>(1,φ)</span><span>(φ,φ²)</span>
+            </div>
+            <div class="sp-title" style="font-size:0.86rem;text-align:right;" dir="rtl">${titleAr}</div>
+          </div>
+        `;
+
+      case 'hc-editorial':
+        return `
+          <div class="sp-hce-wrap">
+            <div class="sp-hce-bar" style="background:${p.text};color:${p.cardBg};">EDITORIAL // #${num}</div>
+            <div class="sp-hce-quote">${titleAr}</div>
+            <div class="sp-hce-rule"></div>
+            <span class="mono" style="font-size:0.6rem;font-weight:700;">CONTRAST 21:1 · PURE INK</span>
+          </div>
+        `;
+
+      case 'retro-bios':
+        return `
+          <div class="sp-bios-wrap mono" dir="ltr">
+            <div class="sp-bios-head">BIOS v2.4 · CRT #${num}</div>
+            <div class="sp-bios-lines">
+              <div>&gt; PHOSPHOR: AMBER OK</div>
+              <div>&gt; SCANLINE: 60Hz LOCK</div>
+              <div>&gt; RAM TEST: 640K PASS</div>
+            </div>
+          </div>
+        `;
+
+      case 'holo-pass':
+        return `
+          <div class="sp-holo-wrap">
+            <div class="sp-holo-head mono">
+              <span>ID PASS · #${num}</span>
+              <span class="sp-holo-chip" aria-hidden="true"></span>
+            </div>
+            <div class="sp-title" style="font-size:1rem;">${titleAr}</div>
+            <div class="sp-holo-sheen mono">OPTICAL FOIL · VERIFIED</div>
+          </div>
+        `;
+
+      case 'wireframe-luxe':
+        return `
+          <div class="sp-wfl-wrap">
+            <div class="sp-wfl-top mono">
+              <span>WIRE // ${num}</span>
+              <span>24K HAIRLINE</span>
+            </div>
+            <div class="sp-wfl-skel" aria-hidden="true">
+              <div class="wfl-box"></div>
+              <div class="wfl-lines"><i></i><i></i></div>
+            </div>
+            <div class="sp-title" style="font-size:0.9rem;color:${p.accent};">${titleAr}</div>
+          </div>
+        `;
+
+      case 'comic-panel':
+        return `
+          <div class="sp-comic-wrap">
+            <span class="sp-comic-bubble mono" style="background:${p.accent};color:#FFF;">POW! #${num}</span>
+            <div class="sp-comic-title">${titleAr}</div>
+            <div class="sp-comic-dots" aria-hidden="true"></div>
+          </div>
+        `;
+
+      case 'dark-swiss-brutal':
+        return `
+          <div class="sp-dsb-wrap">
+            <div class="sp-dsb-strip mono" style="background:${p.accent};color:#050505;">IDX ${num}</div>
+            <div class="sp-dsb-body">
+              <div class="sp-title" style="font-size:0.98rem;">${titleAr}</div>
+              <span class="mono" style="font-size:0.6rem;color:${p.accent};">BRUTAL GRID ↗</span>
+            </div>
+          </div>
+        `;
+
+      case 'aurora-card':
+        return `
+          <div class="sp-aur-wrap">
+            <div class="sp-top">
+              <span class="mono" style="font-size:0.6rem;opacity:0.85;">AURORA // ${num}</span>
+              <span class="sp-aur-chip mono">AMBIENT</span>
+            </div>
+            <div class="sp-title" style="font-size:1rem;">${titleAr}</div>
+            <div class="sp-aur-metrics mono">
+              <span>GLOW 0.65</span><span>BLEND SOFT</span>
+            </div>
+          </div>
+        `;
+
+      case 'acid-ticket':
+        return `
+          <div class="sp-acid-wrap">
+            <div class="sp-acid-head mono">
+              <span>ADMIT ONE · ${num}</span>
+              <span class="sp-acid-star">✹</span>
+            </div>
+            <div class="sp-title" style="font-size:0.98rem;color:${p.accent2};">${titleAr}</div>
+            <div class="sp-acid-perf mono">ACID RAVE // 03:00 AM</div>
+          </div>
+        `;
+
+      case 'noir-cinema':
+        return `
+          <div class="sp-noir-wrap">
+            <div class="sp-noir-bar mono"><span>● REC</span><span>01:24:09</span></div>
+            <div class="sp-noir-frame">
+              <div class="sp-title" style="font-size:0.96rem;">${titleAr}</div>
+              <span class="mono" style="font-size:0.56rem;opacity:0.65;">2.39:1 ANAMORPHIC</span>
+            </div>
+            <div class="sp-noir-bar"></div>
+          </div>
+        `;
+
+      case 'quiet-atelier':
+        return `
+          <div class="sp-qa-wrap">
+            <span class="mono" style="font-size:0.56rem;letter-spacing:0.18em;color:${p.muted};">ATELIER NO. ${num}</span>
+            <div class="sp-title" style="font-size:1.02rem;margin:6px 0;">${titleAr}</div>
+            <div class="sp-qa-foot mono"><span>LINEN EDITION</span><span>$480</span></div>
+          </div>
+        `;
+
+      case 'wellness-breath':
+        return `
+          <div class="sp-wb-wrap">
+            <div class="sp-wb-ring" style="border-color:${p.accent};">
+              <span class="mono" style="font-size:0.72rem;font-weight:700;color:${p.accent};">4-7-8</span>
+            </div>
+            <div>
+              <div class="sp-title" style="font-size:0.96rem;">${titleAr}</div>
+              <div class="sp-wb-chips mono"><span>INHALE</span><span>CALM</span></div>
+            </div>
+          </div>
+        `;
+
+      case 'boutique-item':
+        return `
+          <div class="sp-btq-wrap">
+            <div class="sp-btq-arch" style="border-color:${p.accent};"></div>
+            <div class="sp-btq-info">
+              <div class="sp-title" style="font-size:0.92rem;">${titleAr}</div>
+              <div class="sp-btq-dots"><i style="background:${p.accent};"></i><i style="background:${p.accent2};"></i><i style="background:#D6CFC2;"></i></div>
+              <button type="button" class="sp-btq-btn mono" data-sp-ping="أُضيف للحقيبة ✓" style="background:${p.accent};color:#FFFDF8;">ADD TO BAG</button>
+            </div>
+          </div>
+        `;
+
+      case 'scrolly-rail':
+        return `
+          <div class="sp-scr-wrap">
+            <div class="sp-scr-rail" aria-hidden="true">
+              <i class="is-on" style="background:${p.accent};"></i><i></i><i></i>
+            </div>
+            <div class="sp-scr-body">
+              <span class="mono" style="font-size:0.58rem;color:${p.accent};">CHAPTER 01 → 03</span>
+              <div class="sp-title" style="font-size:0.96rem;margin-top:2px;">${titleAr}</div>
+              <span class="sp-sub" style="font-size:0.72rem;">سرد تفاعلي متدرّج مع التمرير</span>
+            </div>
+          </div>
+        `;
+
+      case 'micro-stack':
+        return `
+          <div class="sp-mst-wrap">
+            <div class="sp-mst-back b2" aria-hidden="true"></div>
+            <div class="sp-mst-back b1" aria-hidden="true"></div>
+            <div class="sp-mst-front">
+              <span class="mono" style="font-size:0.58rem;color:${p.accent};">Z-STACK // #${num}</span>
+              <div class="sp-title" style="font-size:0.96rem;">${titleAr}</div>
+              <span class="mono" style="font-size:0.58rem;opacity:0.65;">ELEVATION L3</span>
             </div>
           </div>
         `;
