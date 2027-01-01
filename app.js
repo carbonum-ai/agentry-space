@@ -54,11 +54,11 @@
         { label: 'اعتماد LLM', value: '0% (حتمي)' },
         { label: 'التنسيق', value: 'SARIF 2.1' }
       ],
-      command: 'curl -s https://skilltrust.carbonum.space/api/v1/transparency.json | jq .',
-      primaryUrl: 'https://skilltrust.carbonum.space',
+      command: 'curl -s https://carbonum.space/api/v1/transparency.json | jq .',
+      primaryUrl: 'https://carbonum.space',
       primaryLabel: 'افتح بوابة SkillTrust ↗',
-      secondaryUrl: 'https://skilltrust.carbonum.space/.well-known/agent-card.json',
-      secondaryLabel: 'بطاقة الوكيل JSON ↗',
+      secondaryUrl: 'https://carbonum.space',
+      secondaryLabel: 'منظومة carbonum.space ↗',
       keywords: 'skilltrust سكل ترست أمان تدقيق فحص mcp skill.md rug-pull sha256 grade a'
     },
     {
@@ -81,7 +81,7 @@
         { label: 'دقة القواعد', value: 'Deterministic' }
       ],
       command: 'scanzero scan ./skills --strict --fail-on=high --format=sarif',
-      primaryUrl: 'https://skilltrust.carbonum.space',
+      primaryUrl: 'https://carbonum.space',
       primaryLabel: 'عرض تقارير الفحص ↗',
       keywords: 'scanzero سكان زيرو فحص صامت حقن أوامر prompt injection أسرار أمان'
     },
@@ -125,7 +125,7 @@
     },
     {
       index: '02',
-      subdomain: 'skilltrust.carbonum.space',
+      subdomain: 'carbonum.space',
       status: 'live',
       version: 'v3.2.0',
       title: 'بوابة تدقيق SkillTrust',
@@ -235,7 +235,10 @@
   let activeLens = 'all';
   let activeCatFamily = 'all';
   let catQuery = '';
-  let catExpanded = false;
+  let catExpanded = true;
+  let currentLang = 'ar';
+  let activeTab = 'catalog';
+  let isTabSwitching = false;
   let soundEnabled = false;
   let audioCtx = null;
   let toastTimer = null;
@@ -598,6 +601,7 @@
     const scene = document.getElementById('orbitScene');
     const coreSubEl = document.getElementById('coreStatusSub');
     if (!container || !scene) return;
+    const defaultCoreLabel = () => (currentLang === 'en' ? '50 FREE STYLES' : '50 FREE STYLES');
 
     container.innerHTML = ORBIT_SATELLITES.map((s) => `
       <button type="button" class="orbit-sat" data-inspect="${escapeHtml(s.id)}" data-sat-meta="${escapeHtml(s.label.toUpperCase())} // ${escapeHtml(s.tag)}" data-cursor="INSPECT ${escapeHtml(s.label.toUpperCase())}" style="--sat-color:${s.color}">
@@ -615,17 +619,17 @@
     scene.addEventListener('mouseenter', () => { targetSpeed = 0.22; });
     scene.addEventListener('mouseleave', () => {
       targetSpeed = 1;
-      if (coreSubEl) coreSubEl.textContent = '5 ACTIVE NODES';
+      if (coreSubEl) coreSubEl.textContent = defaultCoreLabel();
     });
 
     satEls.forEach((el) => {
       el.addEventListener('mouseenter', () => {
         targetSpeed = 0.08;
-        if (coreSubEl) coreSubEl.textContent = el.getAttribute('data-sat-meta') || '5 ACTIVE NODES';
+        if (coreSubEl) coreSubEl.textContent = el.getAttribute('data-sat-meta') || defaultCoreLabel();
       });
       el.addEventListener('mouseleave', () => {
         targetSpeed = 0.22;
-        if (coreSubEl) coreSubEl.textContent = '5 ACTIVE NODES';
+        if (coreSubEl) coreSubEl.textContent = defaultCoreLabel();
       });
     });
 
@@ -874,24 +878,27 @@
 
   function renderCatalogFamilies() {
     if (!catFamilyBarEl || !catalogData) return;
+    const isEn = currentLang === 'en';
     const pills = [
-      { id: 'all', label: `الكل (${catalogData.totalStyles || 50})` },
-      { id: 'free', label: `المجانية (${catalogData.freeCount || 5})` },
-      ...catalogData.families.map((f) => ({ id: f.id, label: `${f.num} ${f.titleAr}` }))
+      { id: 'all', label: isEn ? `All (${catalogData.styles.length})` : `الكل (${catalogData.styles.length})` },
+      ...catalogData.families.map((f) => ({
+        id: f.id,
+        label: isEn ? f.titleEn : f.titleAr
+      }))
     ];
     catFamilyBarEl.innerHTML = pills.map((p) => `
-      <button type="button" class="cat-chip${activeCatFamily === p.id ? ' is-active' : ''}" data-fam="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>
+      <button type="button" class="cat-chip${activeCatFamily === p.id ? ' is-active' : ''}" role="tab" aria-selected="${activeCatFamily === p.id ? 'true' : 'false'}" data-fam="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>
     `).join('');
   }
 
   function renderCatalogGrid() {
     if (!catGridEl || !catalogData) return;
+    const isEn = currentLang === 'en';
     const q = catQuery.trim().toLowerCase();
     const list = catalogData.styles.filter((st) => {
-      if (activeCatFamily === 'free' && st.locked) return false;
-      if (activeCatFamily !== 'all' && activeCatFamily !== 'free' && st.familyId !== activeCatFamily) return false;
+      if (activeCatFamily !== 'all' && st.familyId !== activeCatFamily) return false;
       if (!q) return true;
-      const hay = `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${(st.swatches || []).map((s) => s.hex).join(' ')}`.toLowerCase();
+      const hay = `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${st.familyEn} ${(st.swatches || []).map((s) => s.hex).join(' ')}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -899,30 +906,31 @@
       catCountBadgeEl.textContent = `${list.length} / ${catalogData.styles.length}`;
     }
 
-    const limit = (!catExpanded && activeCatFamily === 'all' && !q) ? 12 : list.length;
-    const visible = list.slice(0, limit);
+    if (!list.length) {
+      catGridEl.innerHTML = `<div class="cat-empty-state">${isEn ? 'No styles match your search.' : 'لا توجد أنماط مطابقة لبحثك.'}</div>`;
+      if (catExpandWrapEl) catExpandWrapEl.hidden = true;
+      return;
+    }
+
+    const visible = list;
 
     catGridEl.innerHTML = visible.map((st) => {
-      const dots = (st.swatches || []).slice(0, 5).map((s) => `<i style="background:${escapeHtml(s.hex)};"></i>`).join('');
       const miniStage = window.AgentrySpecimens ? window.AgentrySpecimens.renderGridMiniPreview(st) : '';
+      const displayName = isEn ? st.nameEn : st.nameAr;
+      const categoryTag = isEn ? st.familyEn : st.familyAr;
       return `
-        <button type="button" class="cat-card" data-style-num="${escapeHtml(st.num)}" data-cursor="SPECIMEN #${escapeHtml(st.num)}" style="--st-accent:${escapeHtml(st.colors.accent || '#38f2d6')}">
-          <div class="cat-card-top">
-            <span class="cat-num mono" dir="ltr">#${escapeHtml(st.num)}</span>
-            <span class="cat-badge mono ${st.locked ? 'pro' : 'free'}">${st.locked ? '🔒 PRO' : 'FREE ✓'}</span>
-          </div>
+        <button type="button" class="cat-card" data-style-num="${escapeHtml(st.num)}" data-cursor="${escapeHtml(st.nameEn.toUpperCase())}" style="--st-accent:${escapeHtml(st.colors.accent || '#38f2d6')}">
           ${miniStage}
-          <h3 class="cat-name">${escapeHtml(st.nameAr)}</h3>
-          <span class="cat-en mono" dir="ltr">${escapeHtml(st.nameEn)}</span>
-          <div class="cat-swatches">${dots}</div>
+          <div class="cat-card-meta">
+            <h3 class="cat-name">${escapeHtml(displayName)}</h3>
+            <span class="cat-tag-subtle">${escapeHtml(categoryTag)}</span>
+          </div>
         </button>
       `;
     }).join('');
 
-    if (catExpandWrapEl && catExpandBtnEl) {
-      const hasMore = list.length > limit;
-      catExpandWrapEl.hidden = !hasMore;
-      catExpandBtnEl.textContent = `عرض جميع الـ ${list.length} نمطاً`;
+    if (catExpandWrapEl) {
+      catExpandWrapEl.hidden = true;
     }
   }
 
@@ -1117,83 +1125,107 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   }
 
+  function buildStyleSkillPrompt(st, prof) {
+    if (st.skillPrompt && String(st.skillPrompt).trim()) {
+      return st.skillPrompt.trim();
+    }
+    const bg = prof?.stageBg?.startsWith('#') ? prof.stageBg : st.colors.bg;
+    const surface = prof?.cardBg?.startsWith('#') ? prof.cardBg : st.colors.surface;
+    const ink = prof?.text?.startsWith('#') ? prof.text : st.colors.ink;
+    const accent = prof?.accent?.startsWith('#') ? prof.accent : st.colors.accent;
+    const border = prof?.border?.startsWith('#') ? prof.border : st.colors.border;
+    const radius = prof?.radius || st.radius || '12px';
+    const useCase = st.guide?.whenToUse ? `\nBest for: ${st.guide.whenToUse}` : '';
+    return [
+      `Design System Skill — ${st.nameEn} (${st.nameAr})`,
+      `Category: ${st.familyEn} | Style #${st.num}`,
+      `Feel: ${String(st.essence || '').replace(/^جوهر النمط\s*/, '').trim()}${useCase}`,
+      ``,
+      `Color Palette (Use strictly):`,
+      `- Background: ${bg}`,
+      `- Surface: ${surface}`,
+      `- Text / Ink: ${ink}`,
+      `- Accent: ${accent}`,
+      `- Border: ${border}`,
+      ``,
+      `Geometry & Typography:`,
+      `- Border Radius: ${radius}`,
+      `- Fonts: ${st.fonts || 'Cairo / IBM Plex Sans Arabic + Space Grotesk / JetBrains Mono'}`,
+      ``,
+      `Instructions for AI Agent (Carbonum / Claude Code / Cursor / Codex):`,
+      `Apply this cohesive visual system to the requested UI. Keep generous spacing, clear visual hierarchy, strong contrast, and 44px+ touch targets on mobile. Avoid generic gradients or unstyled browser defaults.`
+    ].join('\n');
+  }
+
+  function buildShortDescription(st) {
+    const rawEssence = String(st.essence || '').replace(/^جوهر النمط\s*/, '').trim();
+    const rawUse = String(st.guide?.whenToUse || '').trim();
+    if (rawEssence && rawUse) {
+      return `${rawEssence} مناسب لـ: ${rawUse}`;
+    }
+    return rawEssence || rawUse || '';
+  }
+
+  function setCopyFeedback(btn, labelText, ms = 1500) {
+    if (!btn) return;
+    if (!btn.dataset.origLabel) {
+      btn.dataset.origLabel = btn.textContent.trim();
+    }
+    const lockedWidth = btn.getBoundingClientRect().width;
+    if (lockedWidth > 0) btn.style.minWidth = `${Math.ceil(lockedWidth)}px`;
+    btn.textContent = labelText;
+    btn.classList.add('is-copied');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.origLabel || labelText;
+      btn.classList.remove('is-copied');
+      btn.style.minWidth = '';
+    }, ms);
+  }
+
   function openStyleInspector(num) {
     if (!catalogData || !inspectorModalEl) return;
     const st = catalogData.styles.find((x) => x.num === num);
     if (!st) return;
     sfx.click();
 
+    const isEn = currentLang === 'en';
     const spec = window.AgentrySpecimens
       ? window.AgentrySpecimens.renderSpecimenPreview(st)
       : null;
     const prof = spec?.profile;
 
-    inspKickerEl.textContent = `SPECIMEN #${st.num} // ${st.familyAr} · ${prof ? prof.tag : 'SPECIMEN'} · P.${st.page}`;
-    inspTitleEl.innerHTML = `${escapeHtml(st.nameAr)} <span dir="ltr" style="unicode-bidi: isolate; display: inline-block;">(${escapeHtml(st.nameEn)})</span>`;
-
-    const labBg = prof?.stageBg?.startsWith('#') ? prof.stageBg : st.colors.bg;
-    const labSurf = prof?.cardBg?.startsWith('#') ? prof.cardBg : st.colors.surface;
-    const labAcc = prof?.accent?.startsWith('#') ? prof.accent : st.colors.accent;
-    const labInk = prof?.text?.startsWith('#') ? prof.text : st.colors.ink;
-    const labBorder = prof?.border?.startsWith('#') ? prof.border : st.colors.border;
-    const labUrl = `./lab/?num=${encodeURIComponent(st.num)}&name=${encodeURIComponent(st.nameEn)}&bg=${encodeURIComponent(labBg)}&surface=${encodeURIComponent(labSurf)}&accent=${encodeURIComponent(labAcc)}&ink=${encodeURIComponent(labInk)}&border=${encodeURIComponent(labBorder)}&radius=${encodeURIComponent(parseInt(prof?.radius || st.radius, 10) || 12)}`;
+    inspKickerEl.textContent = `${isEn ? st.familyEn : st.familyAr} · #${st.num}`;
+    inspTitleEl.innerHTML = isEn
+      ? `${escapeHtml(st.nameEn)}`
+      : `${escapeHtml(st.nameAr)} <span dir="ltr" style="unicode-bidi: isolate; display: inline-block; opacity: 0.72; font-size: 0.85em;">${escapeHtml(st.nameEn)}</span>`;
 
     const swatchesHtml = (st.swatches || []).slice(0, 5).map((s) => `
-      <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}">
+      <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}" aria-label="Copy ${escapeHtml(s.hex)}">
         <i style="background:${escapeHtml(s.hex)};"></i>
         <span class="mono" dir="ltr">${escapeHtml(s.hex)}</span>
       </button>
     `).join('');
 
-    const cssTokens = spec?.cssTokens || '';
-
-    const codeSectionHtml = !st.locked
-      ? `
-        <div class="insp-code-box">
-          <div class="insp-code-head mono">
-            <span>CSS TOKENS / VARIABLES · FREE UNLOCKED</span>
-            <button type="button" class="quick-chip mono" id="inspCopyCssTokens">نسخ الكود</button>
-          </div>
-          <pre class="insp-pre mono">${escapeHtml(cssTokens)}</pre>
-        </div>
-        ${st.skillPrompt ? `
-        <div class="insp-code-box">
-          <div class="insp-code-head mono">
-            <span>AGENT SKILL PROMPT · FREE UNLOCKED</span>
-            <button type="button" class="quick-chip mono" id="inspCopyStylePrompt">نسخ المهارة</button>
-          </div>
-          <pre class="insp-pre mono">${escapeHtml(st.skillPrompt)}</pre>
-        </div>` : ''}
-        <div class="insp-actions">
-          <a href="${escapeHtml(labUrl)}" class="btn-amber">جرّبه في Agentry Lab ↗</a>
-          <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass">تحميل عينة PDF ↓</a>
-        </div>
-      `
-      : `
-        <div class="insp-locked-box">
-          <div class="insp-code-head mono">
-            <span>🔒 CSS TOKENS &amp; SKILL.MD · PRO PACK</span>
-            <span style="color:var(--amber);">VOL.01 (50 STYLES)</span>
-          </div>
-          <div class="insp-locked-preview" aria-hidden="true">
-            <pre class="insp-pre mono">${escapeHtml(cssTokens)}</pre>
-            <div class="insp-locked-veil">
-              <span class="locked-pill mono">🔒 CODE LOCKED — PRO SPECIMEN</span>
-              <p class="locked-msg">المعاينة الحية مفتوحة لتجربة الملمس الفعلي — احصل على كود CSS Tokens الكامل وملف SKILL.md ومفاتيح Tailwind ضمن حزمة الكتالوك الكامل (50 نمطاً).</p>
-            </div>
-          </div>
-        </div>
-        <div class="insp-actions">
-          <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber">افتح الـ 50 نمطاً على Agensi ↗</a>
-          <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass">عينة PDF مجانية ↓</a>
-        </div>
-      `;
+    const shortDesc = buildShortDescription(st);
+    const skillPrompt = buildStyleSkillPrompt(st, prof);
+    const cssTokens = spec?.cssTokens || `/* ${st.nameEn} Tokens */\n:root {\n  --bg: ${st.colors.bg};\n  --surface: ${st.colors.surface};\n  --ink: ${st.colors.ink};\n  --accent: ${st.colors.accent};\n  --border: ${st.colors.border};\n  --radius: ${st.radius || '12px'};\n}`;
 
     inspBodyEl.innerHTML = `
       ${spec ? spec.html : ''}
-      ${st.essence ? `<p class="insp-desc">${escapeHtml(st.essence)}</p>` : ''}
-      <div class="insp-swatches">${swatchesHtml}</div>
-      ${codeSectionHtml}
+      ${shortDesc ? `<p class="insp-desc insp-desc-concise">${escapeHtml(shortDesc)}</p>` : ''}
+      <div class="insp-swatches-block">
+        <div class="insp-sub-label mono">${isEn ? 'COLOR PALETTE — TAP TO COPY HEX' : 'لوحة الألوان — انقر لنسخ كود HEX'}</div>
+        <div class="insp-swatches">${swatchesHtml}</div>
+      </div>
+      <div class="insp-sticky-actions">
+        <button type="button" class="btn-amber insp-action-btn" id="inspCopyStylePrompt">
+          ${isEn ? 'Copy Agent Skill' : 'نسخ مهارة الوكيل'}
+        </button>
+        <button type="button" class="btn-glass insp-action-btn" id="inspCopyCssTokens">
+          ${isEn ? 'Copy Code / Tokens' : 'نسخ الكود / Tokens'}
+        </button>
+      </div>
     `;
 
     if (window.AgentrySpecimens) {
@@ -1206,31 +1238,50 @@
     inspBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
       b.onclick = async () => {
         const hx = b.getAttribute('data-copy-hex');
-        try { await navigator.clipboard.writeText(hx); } catch (_) {}
+        const label = b.querySelector('span');
+        await copyTextSafe(hx);
         sfx.click();
-        showToast(`تم نسخ اللون ${hx}`);
+        if (label) {
+          if (!label.dataset.origHex) label.dataset.origHex = hx;
+          label.textContent = 'Copied ✓';
+          b.classList.add('is-copied');
+          clearTimeout(b._hexTimer);
+          b._hexTimer = setTimeout(() => {
+            label.textContent = label.dataset.origHex;
+            b.classList.remove('is-copied');
+          }, 1500);
+        }
+        showToast(isEn ? `Copied ${hx} ✓` : `تم نسخ اللون ${hx} ✓`);
       };
     });
-
-    const cpCss = document.getElementById('inspCopyCssTokens');
-    if (cpCss) {
-      cpCss.onclick = async () => {
-        try { await navigator.clipboard.writeText(cssTokens); } catch (_) {}
-        sfx.click();
-        showToast('تم نسخ كود CSS Tokens بنجاح ✓');
-      };
-    }
 
     const cpPrompt = document.getElementById('inspCopyStylePrompt');
     if (cpPrompt) {
       cpPrompt.onclick = async () => {
-        try { await navigator.clipboard.writeText(st.skillPrompt); } catch (_) {}
+        await copyTextSafe(skillPrompt);
         sfx.click();
-        showToast('تم نسخ مهارة النمط بالكامل ✓');
+        setCopyFeedback(cpPrompt, 'Copied ✓');
+        showToast(isEn ? 'Agent Skill copied ✓' : 'تم نسخ مهارة الوكيل بنجاح ✓');
+      };
+    }
+
+    const cpCss = document.getElementById('inspCopyCssTokens');
+    if (cpCss) {
+      cpCss.onclick = async () => {
+        await copyTextSafe(cssTokens);
+        sfx.click();
+        setCopyFeedback(cpCss, 'Copied ✓');
+        showToast(isEn ? 'Code / Tokens copied ✓' : 'تم نسخ كود CSS Tokens بنجاح ✓');
       };
     }
 
     inspectorModalEl.hidden = false;
+    const sheetEl = document.getElementById('inspectorSheet');
+    if (sheetEl) {
+      sheetEl.style.transform = '';
+      sheetEl.style.transition = '';
+      sheetEl.scrollTop = 0;
+    }
     syncModalBodyState();
   }
 
@@ -1265,7 +1316,7 @@
   function getCommandEntries() {
     const actions = [
       { title: 'تبديل وضع الأشعة المعمارية (X-Ray Blueprint)', sub: 'إظهار الشبكة ثلاثية الأبعاد والإطارات السيانية', kind: 'ACTION', run: () => toggleXray() },
-      { title: 'تشغيل محاكاة خط الإنتاج الحي', sub: 'ScanZero → SkillTrust → Carbonum → Agentry Lab', kind: 'SIM', run: () => { document.getElementById('pipeline')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => window.__runAgentryPipelineSim?.(), 350); } },
+      { title: 'تشغيل محاكاة خط الإنتاج الحي', sub: 'ScanZero → SkillTrust → Carbonum → Agentry Lab', kind: 'SIM', run: () => { switchTab('pipeline'); setTimeout(() => window.__runAgentryPipelineSim?.(), 520); } },
       { title: 'فتح مختبر Agentry Lab المجاني', sub: 'مولّد DESIGN.md وفاحص تباين WCAG وكود RTL', kind: 'LINK', run: () => { window.location.href = './lab/'; } },
       { title: 'تحميل عينة الكتالوك العربية (PDF)', sub: 'UI-UX-Catalog-Sample-AR.pdf', kind: 'PDF', run: () => window.open('./assets/catalog/UI-UX-Catalog-Sample-AR.pdf', '_blank', 'noopener') },
       { title: 'تصفح متجر مهارات Agentry على Agensi', sub: 'agensi.io/r/AGENTRYSPACE', kind: 'STORE', run: () => window.open('https://www.agensi.io/r/AGENTRYSPACE', '_blank', 'noopener') }
@@ -1280,10 +1331,10 @@
     }));
 
     const styles = (catalogData?.styles || []).map((st) => ({
-      title: `#${st.num} ${st.nameAr} (${st.nameEn})`,
-      sub: `${st.familyAr} · ${st.locked ? 'PRO' : 'FREE UNLOCKED'}`,
+      title: `${st.nameAr} (${st.nameEn})`,
+      sub: `${st.familyAr} · FREE`,
       kind: 'STYLE',
-      search: `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr}`,
+      search: `${st.num} ${st.nameAr} ${st.nameEn} ${st.familyAr} ${st.familyEn}`,
       run: () => openStyleInspector(st.num)
     }));
 
@@ -1455,11 +1506,235 @@
     const msg = btn.getAttribute('data-copy-label') || `تم النسخ: ${val}`;
     await copyTextSafe(val);
     sfx.click();
-    const orig = btn.textContent;
-    btn.textContent = 'تم النسخ ✓';
-    setTimeout(() => { btn.textContent = orig; }, 1600);
+    setCopyFeedback(btn, 'Copied ✓', 1500);
     showToast(msg);
   });
+
+  /* ========================================================================
+     13b. Tab Mounting System + Curtain Wipe Transition + Drag-to-Close Sheet
+     ======================================================================== */
+
+  const tabStageEl = document.getElementById('tabStage');
+  const curtainWipeEl = document.getElementById('curtainWipe');
+  const VALID_TABS = ['catalog', 'observatory', 'pipeline', 'pricing'];
+  const tabNodes = new Map();
+
+  if (tabStageEl) {
+    VALID_TABS.forEach((id) => {
+      const el = document.getElementById(`view-${id}`);
+      if (el) {
+        tabNodes.set(id, el);
+      }
+    });
+  }
+
+  function syncDockActive(tabId) {
+    document.querySelectorAll('.dock-item[data-tab]').forEach((btn) => {
+      const isActive = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+    });
+  }
+
+  function mountOnlyTab(tabId) {
+    if (!tabStageEl) return;
+    const targetNode = tabNodes.get(tabId);
+    if (!targetNode) return;
+
+    // Unmount all other tabs from the live DOM to eliminate mobile scroll flicker
+    tabNodes.forEach((node, id) => {
+      if (id !== tabId && node.parentNode === tabStageEl) {
+        node.hidden = true;
+        node.remove();
+      }
+    });
+
+    if (targetNode.parentNode !== tabStageEl) {
+      targetNode.hidden = false;
+      tabStageEl.appendChild(targetNode);
+    } else {
+      targetNode.hidden = false;
+    }
+
+    activeTab = tabId;
+    syncDockActive(tabId);
+
+    if (tabId === 'observatory') {
+      requestAnimationFrame(() => positionLensIndicator(true));
+    }
+  }
+
+  function switchTab(rawId, { animate = true, updateHash = true } = {}) {
+    const id = VALID_TABS.includes(rawId) ? rawId : 'catalog';
+    if (id === activeTab && tabNodes.get(id)?.parentNode === tabStageEl) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (isTabSwitching) return;
+    closeInspector();
+    closeCmdPalette();
+
+    const finishSwap = () => {
+      mountOnlyTab(id);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (updateHash && window.location.hash !== `#${id}`) {
+        history.replaceState(null, '', `#${id}`);
+      }
+    };
+
+    if (!animate || reducedMotion || !curtainWipeEl) {
+      finishSwap();
+      return;
+    }
+
+    isTabSwitching = true;
+    sfx.click();
+    curtainWipeEl.classList.remove('is-leaving');
+    curtainWipeEl.classList.add('is-active');
+
+    setTimeout(() => {
+      finishSwap();
+      curtainWipeEl.classList.remove('is-active');
+      curtainWipeEl.classList.add('is-leaving');
+      setTimeout(() => {
+        curtainWipeEl.classList.remove('is-leaving');
+        isTabSwitching = false;
+      }, 260);
+    }, 200);
+  }
+
+  document.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-tab], [data-switch-tab]');
+    if (!tabBtn) return;
+    const nextTab = tabBtn.getAttribute('data-tab') || tabBtn.getAttribute('data-switch-tab');
+    if (!nextTab) return;
+    e.preventDefault();
+    switchTab(nextTab, { animate: true, updateHash: true });
+  });
+
+  function resolveTabFromHash() {
+    const h = window.location.hash.replace('#', '').toLowerCase();
+    if (h === 'observatory' || h === 'store' || h === 'index') return 'observatory';
+    if (h === 'pipeline') return 'pipeline';
+    if (h === 'pricing' || h === 'portal' || h === 'access') return 'pricing';
+    return 'catalog';
+  }
+
+  window.addEventListener('hashchange', () => {
+    const next = resolveTabFromHash();
+    if (next !== activeTab) {
+      switchTab(next, { animate: true, updateHash: false });
+    }
+  });
+
+  // AR / EN Subtitle & Home UI Toggle
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const valuePropTextEl = document.getElementById('valuePropText');
+  const softDiscoveryTextEl = document.getElementById('softDiscoveryText');
+
+  function applyHomeLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ar';
+    const isEn = currentLang === 'en';
+
+    if (langToggleBtn) {
+      langToggleBtn.textContent = isEn ? 'AR' : 'EN';
+      langToggleBtn.setAttribute('aria-label', isEn ? 'التبديل إلى العربية' : 'Switch to English');
+    }
+    if (valuePropTextEl) {
+      valuePropTextEl.textContent = isEn
+        ? 'Interactive Visual Systems Catalog — 50 Free Styles'
+        : 'الكتالوج التفاعلي للأنظمة البصرية — 50 نمط مجاني';
+      valuePropTextEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    }
+    if (catSearchEl) {
+      catSearchEl.placeholder = isEn
+        ? 'Search by name, category, or HEX color...'
+        : 'ابحث بالاسم أو التصنيف أو كود لون HEX...';
+      catSearchEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    }
+    if (softDiscoveryTextEl) {
+      softDiscoveryTextEl.innerHTML = isEn
+        ? 'This catalog is offered 100% free to explore and copy UI/UX systems directly. If you would like to explore our other tools and services, open <button type="button" class="soft-tab-link" data-switch-tab="observatory">[Observatory]</button> or <button type="button" class="soft-tab-link" data-switch-tab="pipeline">[Pipeline]</button> from the bottom dock.'
+        : 'يُقدَّم هذا الكتالوج كخدمة مجانية بالكامل لاستكشاف أنماط الـ UI/UX ونسخها مباشرة. وإذا أحببت التعرّف على أدواتنا وخدماتنا الأخرى، يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="observatory">[المرصد]</button> أو <button type="button" class="soft-tab-link" data-switch-tab="pipeline">[المسار]</button> من الشريط السفلي.';
+      softDiscoveryTextEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    }
+
+    renderCatalogFamilies();
+    renderCatalogGrid();
+  }
+
+  langToggleBtn?.addEventListener('click', () => {
+    sfx.click();
+    applyHomeLang(currentLang === 'ar' ? 'en' : 'ar');
+  });
+
+  // Smooth Drag-to-Close on Preview Sheet (Mobile / Touch / Pointer)
+  function initSheetDragToClose() {
+    const sheet = document.getElementById('inspectorSheet');
+    const handle = document.getElementById('sheetDragHandle');
+    if (!sheet || !handle) return;
+
+    let startY = 0;
+    let deltaY = 0;
+    let dragging = false;
+
+    const onStart = (y) => {
+      if (inspectorModalEl.hidden) return;
+      dragging = true;
+      startY = y;
+      deltaY = 0;
+      sheet.style.transition = 'none';
+    };
+
+    const onMove = (y, e) => {
+      if (!dragging) return;
+      deltaY = Math.max(0, y - startY);
+      if (deltaY > 0 && e?.cancelable) e.preventDefault();
+      sheet.style.transform = `translateY(${deltaY}px)`;
+    };
+
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      sheet.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+      if (deltaY > 96) {
+        sheet.style.transform = 'translateY(100%)';
+        setTimeout(() => {
+          closeInspector();
+          sheet.style.transform = '';
+          sheet.style.transition = '';
+        }, 180);
+      } else {
+        sheet.style.transform = '';
+        setTimeout(() => { sheet.style.transition = ''; }, 230);
+      }
+      deltaY = 0;
+    };
+
+    handle.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) onStart(e.touches[0].clientY);
+    }, { passive: true });
+    handle.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) onMove(e.touches[0].clientY, e);
+    }, { passive: false });
+    handle.addEventListener('touchend', onEnd);
+    handle.addEventListener('touchcancel', onEnd);
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      handle.setPointerCapture?.(e.pointerId);
+      onStart(e.clientY);
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      onMove(e.clientY, e);
+    });
+    handle.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch') return;
+      onEnd();
+    });
+    handle.addEventListener('pointercancel', onEnd);
+  }
 
   // Legacy Portal Waitlist Form (kept safe if present)
   const portalForm = document.getElementById('portalWaitlistForm');
@@ -1546,6 +1821,7 @@
     }
   }
 
+  // Boot sequence: mount only the initial active tab (default: #catalog)
   initNeuralCanvas();
   bindSpecularAndTilt();
   initOrbitSatellites();
@@ -1553,19 +1829,18 @@
   renderObservatory();
   renderSubdomains();
   initPipelineSimulation();
-  initScrollSpy();
+  initSheetDragToClose();
+  mountOnlyTab(resolveTabFromHash());
   loadExternalData();
 
   positionLensIndicator(true);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => positionLensIndicator(true));
   }
-  // Support ?mode=xray for quick blueprint preview and legacy hash routes
   const urlMode = new URLSearchParams(window.location.search).get('mode');
   if (urlMode === 'xray') {
     document.documentElement.dataset.mode = 'xray';
     xrayBtn?.setAttribute('aria-pressed', 'true');
     dockXrayBtn?.setAttribute('aria-pressed', 'true');
   }
-  handleLegacyHash();
 })();

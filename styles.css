@@ -3704,3 +3704,455 @@ html[data-mode="xray"] .dock-shell {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   v13 UX & Spatial Hierarchy Layer (Zero Visual Redesign)
+   - Compact above-the-fold hero + catalog peek (desktop & 390px mobile)
+   - 4-tab view mounting with curtain-wipe transition
+   - Clean catalog cards, 44px touch targets, generous gutters & dock clearance
+   - Visual-to-technical preview sheet with sticky copy row & drag handle
+   ========================================================================== */
+
+/* Safe clearance so last card row and soft-discovery footer clear the Floating Dock */
+.spatial-world {
+  padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+}
+
+.tab-view {
+  min-height: 100%;
+}
+
+.tab-section-pad {
+  padding-top: 36px;
+}
+
+/* Curtain Wipe Transition Overlay */
+.curtain-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  background: rgba(5, 6, 8, 0.96);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  opacity: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.curtain-wipe .curtain-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--amber) 50%, var(--violet) 100%);
+  opacity: 0.9;
+}
+
+.curtain-wipe.is-active {
+  transform: scaleY(1);
+  transform-origin: bottom center;
+  opacity: 1;
+}
+
+.curtain-wipe.is-leaving {
+  transform: scaleY(0);
+  transform-origin: top center;
+  opacity: 0;
+}
+
+/* Compact Hero Hook (Preserves exact Orbital Core visuals & animation) */
+.orbit-stage-compact {
+  min-height: auto;
+  padding: 18px 16px 14px;
+}
+
+.orbit-stage-compact .hero-centerpiece {
+  gap: 10px;
+}
+
+.orbital-scene-compact {
+  width: min(94vw, 980px);
+  height: clamp(290px, 42dvh, 410px);
+}
+
+/* Zone 2: Value-Proposition Subtitle + AR/EN Toggle */
+.hero-value-prop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 720px;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+.value-prop-line {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+.lang-toggle-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.lang-toggle-btn:hover {
+  border-color: rgba(56, 242, 214, 0.55);
+  color: var(--cyan);
+  background: rgba(56, 242, 214, 0.08);
+}
+
+/* Zone 3: Catalog Home Section Spacing & Clean Cards */
+.catalog-section-home {
+  padding-top: 8px;
+  padding-bottom: 18px;
+}
+
+.cat-family-bar {
+  gap: 8px;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cat-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.cat-grid {
+  gap: 16px;
+}
+
+@media (min-width: 1080px) {
+  .cat-grid {
+    gap: 18px;
+  }
+}
+
+.cat-card {
+  gap: 10px;
+  padding: 14px;
+  touch-action: manipulation;
+}
+
+.cat-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cat-tag-subtle {
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+/* Zone 4: Subtle Soft-Discovery Footer */
+.soft-discovery-footer {
+  margin-top: 40px;
+  padding: 18px 12px 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.soft-discovery-text {
+  margin: 0 auto;
+  max-width: 660px;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--ink-dim);
+}
+
+.soft-tab-link {
+  display: inline;
+  padding: 4px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(56, 242, 214, 0.4);
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.soft-tab-link:hover {
+  color: var(--amber);
+  text-decoration-color: rgba(245, 185, 113, 0.65);
+}
+
+.foot-tab-btn {
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.foot-tab-btn:hover {
+  color: var(--cyan);
+}
+
+/* Minimum 44px touch targets on dock tabs, modal close & copy buttons */
+.dock-item {
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+}
+
+.modal-close {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.pay-copy-btn {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+/* Style Preview Sheet: Drag Handle, Visual-to-Technical Stack & Sticky Actions */
+.sheet-drag-handle {
+  display: none;
+  justify-content: center;
+  padding: 4px 0 12px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-drag-handle span {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.insp-desc-concise {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.insp-swatches-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insp-sub-label {
+  font-size: 0.66rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+}
+
+.insp-sw {
+  min-height: 54px;
+  padding: 7px 6px;
+  touch-action: manipulation;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.insp-sw:hover {
+  border-color: rgba(56, 242, 214, 0.45);
+}
+
+.insp-sw.is-copied {
+  border-color: var(--emerald);
+  background: rgba(52, 211, 153, 0.14);
+}
+
+.insp-sw.is-copied span {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.insp-sticky-actions {
+  position: sticky;
+  bottom: -20px;
+  margin: 4px -22px -20px;
+  padding: 14px 22px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: rgba(9, 12, 18, 0.96);
+  border-top: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 4;
+}
+
+.insp-action-btn {
+  min-height: 48px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.insp-action-btn.is-copied,
+.pay-copy-btn.is-copied,
+.btn-glass.is-copied {
+  border-color: var(--emerald) !important;
+  background: rgba(52, 211, 153, 0.2) !important;
+  color: var(--emerald) !important;
+}
+
+/* Mobile Bottom-Sheet + 390px Above-the-Fold Polish */
+@media (max-width: 768px) {
+  .spatial-world {
+    padding-bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .orbit-stage-compact {
+    min-height: auto;
+    padding: 10px 12px 8px;
+  }
+
+  .orbit-stage-compact .hero-centerpiece {
+    gap: 8px;
+  }
+
+  .orbital-scene-compact {
+    height: 256px;
+  }
+
+  .ring-outer {
+    width: 244px;
+    height: 244px;
+  }
+
+  .ring-mid {
+    width: 186px;
+    height: 186px;
+  }
+
+  .ring-inner {
+    width: 134px;
+    height: 134px;
+  }
+
+  .core-singularity {
+    width: 96px;
+    height: 96px;
+  }
+
+  .hero-wordmark {
+    font-size: clamp(2.8rem, 15.5vw, 3.8rem);
+  }
+
+  .value-prop-line {
+    font-size: 0.9rem;
+  }
+
+  .catalog-section-home {
+    padding-top: 6px;
+  }
+
+  .catalog-controls {
+    padding: 12px;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cat-grid {
+    gap: 12px;
+  }
+
+  .cat-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .soft-discovery-footer {
+    margin-top: 30px;
+    padding: 16px 8px 6px;
+  }
+
+  /* Sheet slides up from bottom on mobile */
+  .spatial-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .spatial-modal {
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 16px 16px;
+    border-bottom: 0;
+    animation: sheetRise 260ms var(--ease-spatial);
+  }
+
+  .sheet-drag-handle {
+    display: flex;
+  }
+
+  .insp-swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .insp-sw span {
+    font-size: 0.56rem;
+  }
+
+  .insp-sticky-actions {
+    bottom: -16px;
+    margin: 4px -16px -16px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dock-item {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding-inline: 10px;
+  }
+}
+
+@keyframes sheetRise {
+  from { transform: translateY(100%); opacity: 0.85; }
+  to { transform: translateY(0); opacity: 1; }
+}
