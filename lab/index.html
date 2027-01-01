@@ -399,13 +399,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 18px;
       border-radius: 20px;
       border: 1px solid var(--glass-border-strong);
-      padding: 16px;
+      padding: 20px 18px 16px;
       transition: background-color 260ms var(--ease);
       position: relative;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
     }
     .stage-canvas.tex-grain::before {
@@ -422,16 +424,19 @@
         radial-gradient(circle at 78% 76%, rgba(245, 185, 113, 0.24), transparent 52%);
     }
 
-    /* Bottom Corner WCAG + Mode Bar */
+    /* Bottom WCAG + Mode Bar (Normal Flow — Never Overlaps Preview Card) */
     .stage-meta-bar {
-      position: absolute;
-      inset-block-end: 10px;
-      inset-inline: 10px;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      flex-shrink: 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      pointer-events: none;
+      gap: 8px;
+      padding-top: 6px;
+      pointer-events: auto;
       z-index: 4;
     }
     .stage-meta-bar > * { pointer-events: auto; }
@@ -479,19 +484,75 @@
 
     .preview-card {
       width: 100%;
-      max-width: clamp(420px, 42vw, 560px);
+      max-width: clamp(320px, 42vw, 560px);
       min-width: 0;
       position: relative;
       z-index: 2;
-      margin-block-end: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-block: auto;
+      margin-inline: auto;
+      padding-bottom: 16px;
     }
     .preview-card:active { transform: scale(0.99); }
-    .pv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 8px; }
+    .pv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 0; }
     .pv-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; }
     .pv-dot { width: 6px; height: 6px; border-radius: 999px; }
-    .pv-title { margin: 0 0 5px; font-size: clamp(1.1rem, 3.8vw, 1.48rem); font-weight: 800; line-height: 1.24; }
-    .pv-body { margin: 0 0 12px; font-size: 0.84rem; line-height: 1.58; }
-    .pv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pv-title { margin: 0; font-size: clamp(1.12rem, 3.8vw, 1.48rem); font-weight: 800; line-height: 1.28; }
+    .pv-body { margin: 0; font-size: 0.85rem; line-height: 1.62; }
+    .pv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
+
+    /* Mobile Natural Flow — Zero Overlap or Clipping at 360px-390px */
+    @media (max-width: 959px) {
+      html, body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+      }
+      .workbench {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+      .studio {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+      }
+      .stage {
+        height: auto;
+        overflow: visible;
+        padding: 12px 12px 16px;
+      }
+      .stage-canvas {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        padding: 18px 14px 16px;
+        gap: 20px;
+        justify-content: flex-start;
+      }
+      .preview-card {
+        max-width: 100%;
+        margin-block: 0;
+        padding-bottom: 18px;
+        gap: 14px;
+      }
+      .stage-meta-bar {
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .dock {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .insp-body {
+        overflow: visible;
+      }
+    }
     .pv-cta { display: inline-flex; align-items: center; justify-content: center; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 0; cursor: pointer; transition: transform var(--pv-dur, 240ms) var(--pv-ease, ease); }
     .pv-cta:active { transform: scale(0.95); }
     .pv-ghost { background: transparent; border: 1px solid currentColor; padding: 6px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
