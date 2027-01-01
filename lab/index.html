@@ -903,8 +903,8 @@
           <span class="xray-lbl">X-RAY</span>
         </button>
         <button type="button" id="lang-toggle" class="icon-btn mono" title="تبديل اللغة">EN</button>
-        <a href="https://agentry.space/#catalog" class="icon-btn hide-xs mono">60 Styles</a>
-        <a href="https://agentry.space/#tools" class="icon-btn hide-xs">الأدوات ↗</a>
+        <a href="https://agentry.space/#catalog" id="lab-styles-link" class="icon-btn hide-xs mono">60 Styles</a>
+        <a href="https://agentry.space/#tools" id="lab-tools-link" class="icon-btn hide-xs">الأدوات ↗</a>
       </div>
     </header>
 
@@ -1176,7 +1176,7 @@
 
       const SAMPLE_SNIPPET = `<section class="card ml-4 pl-3 text-left">\n  <style>\n    .card {\n      margin-left: 16px;\n      padding-right: 12px;\n      border-left: 2px solid #f5b971;\n      text-align: left;\n      left: 0;\n      letter-spacing: 0.08em;\n    }\n  </style>\n  <h2>مرحباً بكم في Agentry</h2>\n</section>`;
 
-      let lang = 'ar';
+      let lang = (() => { try { return localStorage.getItem('agentry_lang') === 'en' ? 'en' : 'ar'; } catch (_) { return 'ar'; } })();
       let previewDir = 'rtl';
       let previewMode = 'hero';
       let exportFmt = 'md';
@@ -1490,7 +1490,11 @@
         const d = I18N[lang];
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        $('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'ع';
+        $('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+        const tl = $('lab-tools-link');
+        if (tl) tl.textContent = lang === 'ar' ? 'الأدوات ↗' : 'Tools ↗';
+        const sl = $('lab-styles-link');
+        if (sl) sl.textContent = lang === 'ar' ? '60 نمط' : '60 Styles';
         $('btn-copy').textContent = d.copy;
         $('btn-copy-exp').textContent = d.copyExp;
         $('it-colors').textContent = d.itColors;
@@ -1618,7 +1622,11 @@
 
       $('dir-rtl').onclick = () => { previewDir = 'rtl'; renderPreview(); };
       $('dir-ltr').onclick = () => { previewDir = 'ltr'; renderPreview(); };
-      $('lang-toggle').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; renderAll(); };
+      $('lang-toggle').onclick = () => {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        try { localStorage.setItem('agentry_lang', lang); } catch (_) {}
+        renderAll();
+      };
       $('btn-code').onclick = () => { const s = $('stage-code').hidden; $('stage-code').hidden = !s; $('btn-code').classList.toggle('is-active', s); };
       $('btn-close-code').onclick = () => { $('stage-code').hidden = true; $('btn-code').classList.remove('is-active'); };
       $('btn-copy').onclick = async () => { try { await navigator.clipboard.writeText(buildExport(exportFmt)); } catch (_) {} toast(I18N[lang].copied); };

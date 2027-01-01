@@ -1173,7 +1173,13 @@
     ].join('\n');
   }
 
-  function buildShortDescription(st) {
+  function buildShortDescription(st, isEn = false) {
+    if (isEn) {
+      const enEss = String(st.essenceEn || '').trim();
+      const enUse = String(st.guide?.whenToUseEn || '').trim();
+      if (enEss && enUse) return `${enEss} Best for: ${enUse}`;
+      return enEss || enUse || '';
+    }
     const rawEssence = String(st.essence || '').replace(/^جوهر النمط\s*/, '').trim();
     const rawUse = String(st.guide?.whenToUse || '').trim();
     if (rawEssence && rawUse) {
@@ -1208,7 +1214,7 @@
 
     const isEn = currentLang === 'en';
     const spec = window.AgentrySpecimens
-      ? window.AgentrySpecimens.renderSpecimenPreview(st)
+      ? window.AgentrySpecimens.renderSpecimenPreview(st, currentLang)
       : null;
     const prof = spec?.profile;
 
@@ -1229,13 +1235,13 @@
       </button>
     `).join('');
 
-    const shortDesc = buildShortDescription(st);
+    const shortDesc = buildShortDescription(st, isEn);
     const skillPrompt = buildStyleSkillPrompt(st, prof);
     const cssTokens = spec?.cssTokens || `/* ${st.nameEn} Tokens */\n:root {\n  --bg: ${st.colors.bg};\n  --surface: ${st.colors.surface};\n  --ink: ${st.colors.ink};\n  --accent: ${st.colors.accent};\n  --border: ${st.colors.border};\n  --radius: ${st.radius || '12px'};\n}`;
 
     inspBodyEl.innerHTML = `
       ${spec ? spec.html : ''}
-      ${shortDesc ? `<p class="insp-desc insp-desc-concise" dir="rtl">${escapeHtml(shortDesc)}</p>` : ''}
+      ${shortDesc ? `<p class="insp-desc insp-desc-concise" dir="${isEn ? 'ltr' : 'rtl'}">${escapeHtml(shortDesc)}</p>` : ''}
       <div class="insp-swatches-block">
         <div class="insp-sub-label${isEn ? ' mono' : ''}" dir="${isEn ? 'ltr' : 'rtl'}">${isEn ? 'COLOR PALETTE — TAP TO COPY HEX' : 'لوحة الألوان — انقر لنسخ الكود'}</div>
         <div class="insp-swatches">${swatchesHtml}</div>
@@ -1254,7 +1260,7 @@
       window.AgentrySpecimens.bindSpecimenInteractions(inspBodyEl, (msg) => {
         sfx.click();
         showToast(msg);
-      });
+      }, currentLang);
     }
 
     const copiedBadge = isEn ? 'Copied ✓' : 'تم النسخ ✓';
@@ -1656,6 +1662,13 @@
   function applyHomeLang(lang) {
     currentLang = lang === 'en' ? 'en' : 'ar';
     const isEn = currentLang === 'en';
+    try { localStorage.setItem('agentry_lang', currentLang); } catch (_) {}
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+    document.title = isEn
+      ? 'Agentry — Interactive Visual Systems Catalog (60 Free Styles) | agentry.space'
+      : 'Agentry — الكتالوج التفاعلي للأنظمة البصرية (60 نمط مجاني) | agentry.space';
 
     if (langToggleBtn) {
       langToggleBtn.textContent = isEn ? 'AR' : 'EN';
@@ -1678,6 +1691,28 @@
         ? 'All 60 visual systems are 100% free to explore and copy. To browse our tools, open <button type="button" class="soft-tab-link" data-switch-tab="tools">[Tools]</button> or visit <a href="./lab/" class="soft-tab-link">[Lab]</a> from the bottom dock.'
         : 'جميع الأنماط البصرية الـ 60 مجانية بالكامل للاستكشاف والنسخ المباشر. لاستكشاف أدواتنا يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="tools">[الأدوات]</button> أو زيارة <a href="./lab/" class="soft-tab-link">[المختبر]</a> من الشريط السفلي.';
       softDiscoveryTextEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    }
+
+    // Bottom Dock & Tools Tab & Footer & Command Palette
+    const setTxt = (id, ar, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : ar; };
+    setTxt('dockCatalogLbl', 'الكتالوج', 'Catalog');
+    setTxt('dockLabLbl', 'المختبر', 'Lab');
+    setTxt('dockToolsLbl', 'الأدوات', 'Tools');
+    setTxt('toolsTitle', 'الأدوات', 'Tools');
+    setTxt('toolsDesc', 'أدوات ومنصات منظومة Agentry المباشرة — واضحة ومجانية الوصول.', 'Direct tools and platforms of the Agentry ecosystem — clear and free to access.');
+    setTxt('toolCarbonumDesc', 'بيئة عمل سحابية وتطبيق Android لتشغيل وكلاء البرمجة وإدارتهم بسهولة.', 'Cloud workspace and Android app to run and manage AI coding agents effortlessly.');
+    setTxt('toolCarbonumBtn', 'فتح Carbonum ↗', 'Open Carbonum ↗');
+    setTxt('toolSkilltrustDesc', 'تدقيق أمني سريع لمهارات الوكلاء للتأكد من سلامتها قبل التشغيل.', 'Fast security auditing for AI agent skills before execution.');
+    setTxt('toolSkilltrustBtn', 'فتح SkillTrust ↗', 'Open SkillTrust ↗');
+    setTxt('toolAgensiDesc', 'المتجر الرسمي لاكتشاف وتحميل المهارات الجاهزة لوكلاء الذكاء الاصطناعي.', 'Official store to discover and install ready-to-use AI agent skills.');
+    setTxt('toolAgensiBtn', 'فتح متجر Agensi ↗', 'Open Agensi Store ↗');
+    setTxt('footCatalogBtn', 'الكتالوج', 'Catalog');
+    setTxt('footLabLink', 'المختبر', 'Lab');
+    setTxt('footToolsBtn', 'الأدوات', 'Tools');
+    setTxt('cmdHintText', '↑↓ للتنقل · Enter للفتح · ESC للإغلاق', '↑↓ Navigate · Enter Open · ESC Close');
+    if (cmdInputEl) {
+      cmdInputEl.placeholder = isEn ? 'Search 60 styles or tools...' : 'ابحث في الأنماط الـ 60 أو الأدوات...';
+      cmdInputEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
     }
 
     renderCatalogFamilies();
@@ -1846,6 +1881,8 @@
   }
 
   // Boot sequence: mount only the initial active tab (default: #catalog)
+  const savedLang = (() => { try { return localStorage.getItem('agentry_lang'); } catch (_) { return null; } })();
+  if (savedLang === 'en') applyHomeLang('en');
   initNeuralCanvas();
   bindSpecularAndTilt();
   initOrbitSatellites();

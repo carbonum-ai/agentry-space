@@ -450,10 +450,12 @@
      Interactive Mini UI Component Renderer by Archetype
      ======================================================================== */
 
-  function renderArchetypeBody(st, p) {
+  function renderArchetypeBody(st, p, lang = 'ar') {
+    const isEn = lang === 'en';
+    const t = (ar, en) => (isEn ? en : ar);
     const btnInk = contrastInk(p.accent);
     const num = esc(st.num);
-    const titleAr = esc(st.nameAr);
+    const titleAr = esc(isEn ? st.nameEn : st.nameAr);
 
     switch (p.archetype) {
       case 'clay-control':
@@ -469,8 +471,8 @@
             <span class="sp-clay-fill" style="width:74%;"></span>
           </div>
           <div class="sp-actions">
-            <button type="button" class="sp-btn sp-btn-clay" data-sp-ping="تم ضغط زر الصلصال ثلاثي الأبعاد" style="background:${p.accent};color:${btnInk};">تفعيل الطبقة</button>
-            <button type="button" class="sp-btn sp-btn-clay-alt" data-sp-ping="تم اختبار الظل الداخلي" style="background:${p.accent2};color:${contrastInk(p.accent2)};">معاينة</button>
+            <button type="button" class="sp-btn sp-btn-clay" data-sp-ping="${t('تم ضغط زر الصلصال ثلاثي الأبعاد', '3D clay button pressed')}" style="background:${p.accent};color:${btnInk};">${t('تفعيل الطبقة', 'Activate Layer')}</button>
+            <button type="button" class="sp-btn sp-btn-clay-alt" data-sp-ping="${t('تم اختبار الظل الداخلي', 'Inner shadow tested')}" style="background:${p.accent2};color:${contrastInk(p.accent2)};">${t('معاينة', 'Preview')}</button>
           </div>
         `;
 
@@ -484,12 +486,12 @@
           </div>
           <div class="sp-title">${titleAr}</div>
           <div class="sp-neu-row">
-            <span class="sp-sub" data-sp-state>الحالة: مفعّل · 68%</span>
+            <span class="sp-sub" data-sp-state>${t('الحالة: مفعّل · 68%', 'Status: Active · 68%')}</span>
             <span class="sp-neu-pill mono">SOFT UI</span>
           </div>
           <div class="sp-actions">
-            <button type="button" class="sp-btn sp-btn-neu" data-sp-ping="استجابة فيزيائية ناعمة" style="color:${p.accent};">تشغيل الوضع</button>
-            <button type="button" class="sp-btn sp-btn-neu-inset" data-sp-ping="ضغطة غائرة">ضبط</button>
+            <button type="button" class="sp-btn sp-btn-neu" data-sp-ping="${t('استجابة فيزيائية ناعمة', 'Soft tactile feedback')}" style="color:${p.accent};">${t('تشغيل الوضع', 'Enable Mode')}</button>
+            <button type="button" class="sp-btn sp-btn-neu-inset" data-sp-ping="${t('ضغطة غائرة', 'Recessed press')}">${t('ضبط', 'Adjust')}</button>
           </div>
         `;
 
@@ -502,12 +504,12 @@
           </div>
           <div class="sp-title" style="font-size:0.98rem;">${titleAr}</div>
           <div class="sp-linear-list">
-            <button type="button" class="sp-linear-row is-active" data-sp-ping="تم تحديد أمر ⌘K">
-              <span>تفعيل نظام الحدود الشعرية <span class="mono">1px</span></span>
+            <button type="button" class="sp-linear-row is-active" data-sp-ping="${t('تم تحديد أمر ⌘K', '⌘K command selected')}">
+              <span>${t('تفعيل نظام الحدود الشعرية', 'Enable hairline borders')} <span class="mono">1px</span></span>
               <span class="mono" style="color:${p.accent};">↵</span>
             </button>
-            <button type="button" class="sp-linear-row" data-sp-ping="تم نسخ الاختصار">
-              <span>مزامنة المتغيرات السريعة</span>
+            <button type="button" class="sp-linear-row" data-sp-ping="${t('تم نسخ الاختصار', 'Shortcut copied')}">
+              <span>${t('مزامنة المتغيرات السريعة', 'Sync design tokens')}</span>
               <span class="mono" style="opacity:0.6;">⇧P</span>
             </button>
           </div>
@@ -540,13 +542,13 @@
               <div class="sp-title" style="margin-bottom:2px;">${titleAr}</div>
               <span class="sp-sub mono" data-sp-state>GAIN +4.2 dB</span>
             </div>
-            <button type="button" class="sp-knob" data-sp-knob title="تدوير القرص الفيزيائي" aria-label="تدوير القرص">
+            <button type="button" class="sp-knob" data-sp-knob title="${t('تدوير القرص الفيزيائي', 'Rotate physical dial')}" aria-label="${t('تدوير القرص', 'Rotate dial')}">
               <span class="sp-knob-mark" style="background:${p.accent};"></span>
             </button>
           </div>
           <div class="sp-actions">
-            <button type="button" class="sp-btn sp-btn-keycap" data-sp-ping="نقرة مفتاح فيزيائي" style="background:${p.accent};color:${btnInk};">PRESS</button>
-            <button type="button" class="sp-btn sp-btn-keycap-sec" data-sp-ping="تبديل القناة">CH-02</button>
+            <button type="button" class="sp-btn sp-btn-keycap" data-sp-ping="${t('نقرة مفتاح فيزيائي', 'Tactile keycap press')}" style="background:${p.accent};color:${btnInk};">PRESS</button>
+            <button type="button" class="sp-btn sp-btn-keycap-sec" data-sp-ping="${t('تبديل القناة', 'Channel switched')}">CH-02</button>
           </div>
         `;
 
@@ -557,10 +559,10 @@
             <span class="sp-sub mono">${esc(p.tag)}</span>
           </div>
           <div class="sp-title" style="font-weight:700;letter-spacing:0;">${titleAr}</div>
-          <p class="sp-zen-quote">مساحة هادئة، نسيج ورقي ناعم، وإيقاع طباعي يتنفس بلا ضجيج.</p>
+          <p class="sp-zen-quote">${t('مساحة هادئة، نسيج ورقي ناعم، وإيقاع طباعي يتنفس بلا ضجيج.', 'Calm space, soft paper grain, and breathable typography.')}</p>
           <div class="sp-zen-foot">
             <span class="mono" style="font-size:0.64rem;opacity:0.7;">RATIO 1:1.618</span>
-            <button type="button" class="sp-link-btn" data-sp-ping="معاينة الورق الهادئ" style="color:${p.accent};">قراءة النموذج ←</button>
+            <button type="button" class="sp-link-btn" data-sp-ping="${t('معاينة الورق الهادئ', 'Calm paper preview')}" style="color:${p.accent};">${t('قراءة النموذج ←', 'Read specimen →')}</button>
           </div>
         `;
 
@@ -575,7 +577,7 @@
             <span style="height:44%;"></span><span style="height:72%;"></span><span style="height:92%;background:${p.accent};"></span><span style="height:64%;"></span><span style="height:80%;"></span>
           </div>
           <div class="sp-actions">
-            <button type="button" class="sp-btn sp-btn-metal" data-sp-ping="معايرة السطح المعدني">معايرة الأداء</button>
+            <button type="button" class="sp-btn sp-btn-metal" data-sp-ping="${t('معايرة السطح المعدني', 'Metal surface calibrated')}">${t('معايرة الأداء', 'Calibrate')}</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -588,8 +590,8 @@
           </div>
           <div class="sp-leather-inner">
             <div class="sp-title">${titleAr}</div>
-            <p class="sp-sub" style="margin:4px 0 10px;">ورق قطني فاخر مع شريط جلدي مطرّز بخطوط ذهبية دقيقة.</p>
-            <button type="button" class="sp-btn" data-sp-ping="حجز نسخة المرسم" style="background:${p.accent2};color:#F8F3EA;border:1px solid ${p.accent};">فتح الملف الفاخر</button>
+            <p class="sp-sub" style="margin:4px 0 10px;">${t('ورق قطني فاخر مع شريط جلدي مطرّز بخطوط ذهبية دقيقة.', 'Fine cotton paper wrapped in stitched leather with gold trim.')}</p>
+            <button type="button" class="sp-btn" data-sp-ping="${t('حجز نسخة المرسم', 'Atelier edition selected')}" style="background:${p.accent2};color:#F8F3EA;border:1px solid ${p.accent};">${t('فتح الملف الفاخر', 'Open Edition')}</button>
           </div>
         `;
 
@@ -601,7 +603,7 @@
               <span class="mono" style="font-size:0.62rem;opacity:0.75;">GRID // 12-COL</span>
               <div class="sp-title" style="font-size:1.05rem;">${titleAr}</div>
               <div class="sp-swiss-rule" style="background:${p.accent};"></div>
-              <button type="button" class="sp-btn" data-sp-ping="تبديل المحاذاة السويسرية" style="background:${p.accent};color:${btnInk};border-radius:0;margin-top:8px;">استعراض الشبكة →</button>
+              <button type="button" class="sp-btn" data-sp-ping="${t('تبديل المحاذاة السويسرية', 'Swiss alignment toggled')}" style="background:${p.accent};color:${btnInk};border-radius:0;margin-top:8px;">${t('استعراض الشبكة →', 'View Grid →')}</button>
             </div>
           </div>
         `;
@@ -619,7 +621,7 @@
                 <span class="mono" style="font-size:0.6rem;opacity:0.7;">ACTIVE</span>
                 <strong class="mono" style="font-size:0.9rem;">12.4K</strong>
               </div>
-              <button type="button" class="sp-bm-tile sp-bm-btn" data-sp-ping="تفاعل بطاقة البنتو" style="background:${p.accent2};color:${contrastInk(p.accent2)};">فتح الكتلة ↗</button>
+              <button type="button" class="sp-bm-tile sp-bm-btn" data-sp-ping="${t('تفاعل بطاقة البنتو', 'Bento tile interaction')}" style="background:${p.accent2};color:${contrastInk(p.accent2)};">${t('فتح الكتلة ↗', 'Open Tile ↗')}</button>
             </div>
           </div>
         `;
@@ -636,7 +638,7 @@
             <div><span style="color:${p.accent};">$</span> <span data-sp-state>ready</span><span class="sp-caret" style="background:${p.accent};"></span></div>
           </div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn mono" data-sp-ping="تم تنفيذ الأمر بنجاح ✓" style="background:${p.accent};color:${btnInk};font-size:0.7rem;">RUN SCRIPT ↵</button>
+            <button type="button" class="sp-btn mono" data-sp-ping="${t('تم تنفيذ الأمر بنجاح ✓', 'Command executed ✓')}" style="background:${p.accent};color:${btnInk};font-size:0.7rem;">RUN SCRIPT ↵</button>
           </div>
         `;
 
@@ -664,7 +666,7 @@
           <div class="sp-dot-display mono" dir="ltr">21:48 · 84%</div>
           <div class="sp-title" style="font-size:0.92rem;">${titleAr}</div>
           <div class="sp-actions" style="margin-top:6px;">
-            <button type="button" class="sp-btn mono" data-sp-ping="نبضة Dot-Matrix" style="background:${p.accent};color:#FFFFFF;border-radius:999px;">GLYPH PULSE</button>
+            <button type="button" class="sp-btn mono" data-sp-ping="${t('نبضة Dot-Matrix', 'Dot-Matrix pulse')}" style="background:${p.accent};color:#FFFFFF;border-radius:999px;">GLYPH PULSE</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -704,8 +706,8 @@
           </div>
           <div class="sp-title" style="font-weight:900;">${titleAr}</div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="ضغطة وحشية حادة!" style="background:${p.accent};color:#0D0D0D;">اضغط بقوة!</button>
-            <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="تبديل التباين" style="background:#FFFFFF;color:#0D0D0D;">تبديل</button>
+            <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="${t('ضغطة وحشية حادة!', 'Sharp brutalist press!')}" style="background:${p.accent};color:#0D0D0D;">${t('اضغط بقوة!', 'Hit Hard!')}</button>
+            <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="${t('تبديل التباين', 'Contrast toggled')}" style="background:#FFFFFF;color:#0D0D0D;">${t('تبديل', 'Toggle')}</button>
           </div>
         `;
 
@@ -715,9 +717,9 @@
             <span class="mono" style="font-size:0.66rem;color:${p.accent};font-weight:700;">SKETCH #${num}</span>
             <span style="font-size:0.8rem;">✎</span>
           </div>
-          <div class="sp-title">${titleAr} <span class="sp-marker-underline" style="background:${p.accent2};">حيّ</span></div>
+          <div class="sp-title">${titleAr} <span class="sp-marker-underline" style="background:${p.accent2};">${t('حيّ', 'Live')}</span></div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn sp-btn-doodle" data-sp-ping="رسم يدوي تفاعلي" style="background:${p.accent};color:#FFFFFF;">جرّب الرسم ↗</button>
+            <button type="button" class="sp-btn sp-btn-doodle" data-sp-ping="${t('رسم يدوي تفاعلي', 'Hand-drawn interaction')}" style="background:${p.accent};color:#FFFFFF;">${t('جرّب الرسم ↗', 'Try Sketch ↗')}</button>
           </div>
         `;
 
@@ -728,7 +730,7 @@
             <span class="sp-sticker-badge mono" style="background:${p.accent};color:#FFFFFF;transform:rotate(4deg);">POP!</span>
           </div>
           <div class="sp-title">${titleAr}</div>
-          <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="ملصق تفاعلي!" style="background:${p.accent};color:#FFFFFF;border-radius:999px;margin-top:8px;">إلصاق النمط ★</button>
+          <button type="button" class="sp-btn sp-btn-brutal" data-sp-ping="${t('ملصق تفاعلي!', 'Sticker applied!')}" style="background:${p.accent};color:#FFFFFF;border-radius:999px;margin-top:8px;">${t('إلصاق النمط ★', 'Stick It ★')}</button>
         `;
 
       case 'y2k-chrome':
@@ -739,7 +741,7 @@
           </div>
           <div class="sp-title" style="font-weight:900;">${titleAr}</div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn sp-btn-y2k" data-sp-ping="لمعان كروم Y2K" style="background:linear-gradient(180deg,#FF8CE8 0%,${p.accent} 100%);color:#FFFFFF;">✦ LAUNCH</button>
+            <button type="button" class="sp-btn sp-btn-y2k" data-sp-ping="${t('لمعان كروم Y2K', 'Y2K chrome shimmer')}" style="background:linear-gradient(180deg,#FF8CE8 0%,${p.accent} 100%);color:#FFFFFF;">✦ LAUNCH</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -749,7 +751,7 @@
           <div class="sp-kinetic-word mono" style="color:${p.accent};">STYLE ${num}</div>
           <div class="sp-title" style="font-size:1.05rem;">${titleAr}</div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn mono" data-sp-ping="نبضة تايبوغرافية" style="background:${p.accent};color:${btnInk};border-radius:2px;">ACTIVATE →</button>
+            <button type="button" class="sp-btn mono" data-sp-ping="${t('نبضة تايبوغرافية', 'Typographic pulse')}" style="background:${p.accent};color:${btnInk};border-radius:2px;">ACTIVATE →</button>
           </div>
         `;
 
@@ -764,7 +766,7 @@
             <div>
               <span class="mono" style="font-size:0.62rem;font-weight:700;">BAUHAUS // ${num}</span>
               <div class="sp-title" style="font-size:1rem;">${titleAr}</div>
-              <button type="button" class="sp-btn" data-sp-ping="توازن هندسي" style="background:#111111;color:#FFFFFF;border-radius:0;margin-top:6px;">تشكيل</button>
+              <button type="button" class="sp-btn" data-sp-ping="${t('توازن هندسي', 'Geometric balance')}" style="background:#111111;color:#FFFFFF;border-radius:0;margin-top:6px;">${t('تشكيل', 'Compose')}</button>
             </div>
           </div>
         `;
@@ -778,7 +780,7 @@
           <div class="mono" dir="ltr" style="font-size:1.35rem;font-weight:800;text-align:start;">$48,920.00</div>
           <div class="sp-sub" style="margin-bottom:8px;">${titleAr}</div>
           <div class="sp-actions">
-            <button type="button" class="sp-btn" data-sp-ping="تحويل فوري آمن" style="background:#0B2545;color:#FFFFFF;">تحويل فوري</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تحويل فوري آمن', 'Instant transfer ready')}" style="background:#0B2545;color:#FFFFFF;">${t('تحويل فوري', 'Send Now')}</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -791,7 +793,7 @@
           </div>
           <div class="sp-title" style="font-size:0.96rem;">${titleAr}</div>
           <div class="sp-game-segs"><i style="background:${p.accent};"></i><i style="background:${p.accent};"></i><i style="background:${p.accent};"></i><i style="background:${p.accent};"></i><i style="opacity:0.2;background:${p.accent};"></i></div>
-          <button type="button" class="sp-btn mono" data-sp-ping="تم شحن الدرع!" style="background:${p.accent};color:#070A10;margin-top:8px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);">ENGAGE</button>
+          <button type="button" class="sp-btn mono" data-sp-ping="${t('تم شحن الدرع!', 'Shield charged!')}" style="background:${p.accent};color:#070A10;margin-top:8px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);">ENGAGE</button>
         `;
 
       case 'edtech':
@@ -802,20 +804,20 @@
           </div>
           <div class="sp-title">${titleAr}</div>
           <div class="sp-progress" style="height:10px;border-radius:999px;background:#E0F2FE;"><span style="width:76%;background:${p.accent};border-radius:999px;"></span></div>
-          <button type="button" class="sp-btn sp-btn-edtech" data-sp-ping="إجابة ممتازة +25 XP!" style="background:${p.accent};color:#FFFFFF;margin-top:8px;">متابعة الدرس ✓</button>
+          <button type="button" class="sp-btn sp-btn-edtech" data-sp-ping="${t('إجابة ممتازة +25 XP!', 'Great answer +25 XP!')}" style="background:${p.accent};color:#FFFFFF;margin-top:8px;">${t('متابعة الدرس ✓', 'Continue Lesson ✓')}</button>
         `;
 
       case 'arabic-geo':
         return `
           <div class="sp-top">
-            <span class="mono" style="font-size:0.66rem;color:${p.accent};">✦ نمط #${num}</span>
+            <span class="mono" style="font-size:0.66rem;color:${p.accent};">✦ ${t('نمط #', 'Style #')}${num}</span>
             <span class="mono" style="font-size:0.62rem;color:${p.muted};">ANDALUSIAN GEO</span>
           </div>
           <div class="sp-title" style="color:${p.accent};">${titleAr}</div>
-          <p class="sp-sub" style="margin:4px 0 10px;">زخرفة هندسية ثمانية مع توازن معاصر بين النيلي والذهب العتيق.</p>
+          <p class="sp-sub" style="margin:4px 0 10px;">${t('زخرفة هندسية ثمانية مع توازن معاصر بين النيلي والذهب العتيق.', 'Eightfold geometric pattern balancing deep navy and antique gold.')}</p>
           <div class="sp-actions">
-            <button type="button" class="sp-btn" data-sp-ping="تم تفعيل الزخرفة الهندسية" style="background:${p.accent};color:#0B1D33;">استعراض الإرث</button>
-            <button type="button" class="sp-btn" data-sp-ping="تبديل النمط الذهبي" style="background:transparent;color:${p.accent};border:1px solid ${p.accent};">تفاصيل</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تم تفعيل الزخرفة الهندسية', 'Geometric motif enabled')}" style="background:${p.accent};color:#0B1D33;">${t('استعراض الإرث', 'Explore Motif')}</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تبديل النمط الذهبي', 'Gold accent toggled')}" style="background:transparent;color:${p.accent};border:1px solid ${p.accent};">${t('تفاصيل', 'Details')}</button>
           </div>
         `;
 
@@ -827,7 +829,7 @@
           </div>
           <div class="sp-title">${titleAr}</div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn" data-sp-ping="تثبيت الطبقة في الفضاء" style="background:${p.accent};color:#06211A;">تثبيت في الفضاء</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تثبيت الطبقة في الفضاء', 'Layer anchored in space')}" style="background:${p.accent};color:#06211A;">${t('تثبيت في الفضاء', 'Anchor Layer')}</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -839,9 +841,9 @@
             <span class="mono" style="font-size:0.68rem;color:${p.accent};font-weight:700;" data-sp-val>72%</span>
           </div>
           <div class="sp-title">${titleAr}</div>
-          <input type="range" class="sp-range" min="10" max="100" value="72" style="accent-color:${p.accent};" data-sp-range aria-label="معاينة المنزلق" />
+          <input type="range" class="sp-range" min="10" max="100" value="72" style="accent-color:${p.accent};" data-sp-range aria-label="${t('معاينة المنزلق', 'Preview slider')}" />
           <div class="sp-actions">
-            <button type="button" class="sp-btn" data-sp-ping="تم ضبط الإيقاع السطحي" style="background:${p.accent};color:${btnInk};">تطبيق التوازن</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تم ضبط الإيقاع السطحي', 'Surface rhythm updated')}" style="background:${p.accent};color:${btnInk};">${t('تطبيق التوازن', 'Apply Balance')}</button>
           </div>
         `;
 
@@ -852,8 +854,8 @@
             <span class="mono" style="font-size:0.62rem;opacity:0.7;">EDITORIAL</span>
           </div>
           <div class="sp-title" style="font-size:1.12rem;margin-top:6px;">${titleAr}</div>
-          <p class="sp-sub" style="margin:4px 0 10px;">تباين تحريري مقصود، نسب طباعية فاخرة، وتفاصيل مقنّنة.</p>
-          <button type="button" class="sp-btn" data-sp-ping="فتح العدد التحريري" style="background:${p.accent};color:${btnInk};">اقرأ العدد ↗</button>
+          <p class="sp-sub" style="margin:4px 0 10px;">${t('تباين تحريري مقصود، نسب طباعية فاخرة، وتفاصيل مقنّنة.', 'Intentional editorial contrast, refined ratios, and crisp rules.')}</p>
+          <button type="button" class="sp-btn" data-sp-ping="${t('فتح العدد التحريري', 'Editorial issue opened')}" style="background:${p.accent};color:${btnInk};">${t('اقرأ العدد ↗', 'Read Issue ↗')}</button>
         `;
 
       case 'mono-clean':
@@ -992,7 +994,7 @@
             <div class="sp-wabi-content">
               <span class="mono" style="font-size:0.6rem;color:${p.muted};letter-spacing:0.14em;">WABI · ${num}</span>
               <div class="sp-title" style="font-size:1.02rem;margin:6px 0 4px;">${titleAr}</div>
-              <p class="sp-sub" style="margin:0;line-height:1.6;">هدوء الورق الطبيعي وفراغ تنفّس دافئ.</p>
+              <p class="sp-sub" style="margin:0;line-height:1.6;">${t('هدوء الورق الطبيعي وفراغ تنفّس دافئ.', 'Quiet natural paper and warm breathable space.')}</p>
             </div>
           </div>
         `;
@@ -1043,9 +1045,9 @@
               <span class="sp-reel" data-sp-reel><i></i></span>
             </div>
             <div class="sp-deck-keys mono" dir="ltr">
-              <button type="button" data-sp-ping="إرجاع الشريط">◄◄</button>
+              <button type="button" data-sp-ping="${t('إرجاع الشريط', 'Rewind tape')}">◄◄</button>
               <button type="button" class="is-play" data-sp-play aria-pressed="false" style="background:${p.accent};color:#FFF;">▶</button>
-              <button type="button" data-sp-ping="إيقاف الشريط">■</button>
+              <button type="button" data-sp-ping="${t('إيقاف الشريط', 'Stop tape')}">■</button>
             </div>
           </div>
         `;
@@ -1108,9 +1110,9 @@
         return `
           <div class="sp-prism-wrap">
             <div class="sp-prism-dock">
-              <button type="button" class="is-on" data-sp-ping="عدسة زجاجية نشطة">Glass</button>
-              <button type="button" data-sp-ping="انكسار طيفي">Prism</button>
-              <button type="button" data-sp-ping="تبديل اللمعان">Refract</button>
+              <button type="button" class="is-on" data-sp-ping="${t('عدسة زجاجية نشطة', 'Glass lens active')}">Glass</button>
+              <button type="button" data-sp-ping="${t('انكسار طيفي', 'Spectral refraction')}">Prism</button>
+              <button type="button" data-sp-ping="${t('تبديل اللمعان', 'Gloss toggled')}">Refract</button>
             </div>
             <div class="sp-title" style="font-size:0.98rem;">${titleAr}</div>
             <div class="sp-prism-specular mono">IOR 1.52 · SPECULAR ON</div>
@@ -1284,7 +1286,7 @@
             <div class="sp-btq-info">
               <div class="sp-title" style="font-size:0.92rem;">${titleAr}</div>
               <div class="sp-btq-dots"><i style="background:${p.accent};"></i><i style="background:${p.accent2};"></i><i style="background:#D6CFC2;"></i></div>
-              <button type="button" class="sp-btq-btn mono" data-sp-ping="أُضيف للحقيبة ✓" style="background:${p.accent};color:#FFFDF8;">ADD TO BAG</button>
+              <button type="button" class="sp-btq-btn mono" data-sp-ping="${t('أُضيف للحقيبة ✓', 'Added to bag ✓')}" style="background:${p.accent};color:#FFFDF8;">ADD TO BAG</button>
             </div>
           </div>
         `;
@@ -1298,7 +1300,7 @@
             <div class="sp-scr-body">
               <span class="mono" style="font-size:0.58rem;color:${p.accent};">CHAPTER 01 → 03</span>
               <div class="sp-title" style="font-size:0.96rem;margin-top:2px;">${titleAr}</div>
-              <span class="sp-sub" style="font-size:0.72rem;">سرد تفاعلي متدرّج مع التمرير</span>
+              <span class="sp-sub" style="font-size:0.72rem;">${t('سرد تفاعلي متدرّج مع التمرير', 'Progressive scroll-linked story')}</span>
             </div>
           </div>
         `;
@@ -1325,7 +1327,7 @@
           <div class="sp-title">${titleAr}</div>
           <div class="sp-progress"><span style="width:78%;background:${p.accent};"></span></div>
           <div class="sp-actions" style="margin-top:8px;">
-            <button type="button" class="sp-btn" data-sp-ping="تم اختبار المكون" style="background:${p.accent};color:${btnInk};">تشغيل</button>
+            <button type="button" class="sp-btn" data-sp-ping="${t('تم اختبار المكون', 'Component tested')}" style="background:${p.accent};color:${btnInk};">${t('تشغيل', 'Run')}</button>
             <button type="button" class="sp-switch" role="switch" aria-checked="true" data-sp-toggle><span class="sp-switch-knob"></span></button>
           </div>
         `;
@@ -1356,16 +1358,16 @@
      Full Modal Specimen Stage + Interactive Event Wiring
      ======================================================================== */
 
-  function renderSpecimenPreview(st) {
+  function renderSpecimenPreview(st, lang = 'ar') {
     const p = getProfile(st);
     return {
       profile: p,
       cssTokens: buildCssTokens(st, p),
       html: `
-        <div class="specimen-preview ${p.mat}" style="background:${p.stageBg};--sp-accent:${p.accent};--sp-accent2:${p.accent2};--sp-text:${p.text};--sp-muted:${p.muted};--sp-border:${p.border};--sp-radius:${p.radius};">
+        <div class="specimen-preview ${p.mat}" dir="${lang === 'en' ? 'ltr' : 'rtl'}" style="background:${p.stageBg};--sp-accent:${p.accent};--sp-accent2:${p.accent2};--sp-text:${p.text};--sp-muted:${p.muted};--sp-border:${p.border};--sp-radius:${p.radius};">
           ${renderOrbBackdrop(p.orbs)}
           <div class="specimen-surface" style="background:${p.cardBg};color:${p.text};border:1px solid ${p.border};border-radius:${p.radius};box-shadow:${p.shadow};">
-            ${renderArchetypeBody(st, p)}
+            ${renderArchetypeBody(st, p, lang)}
           </div>
           <div class="specimen-meta-bar mono">
             <span>MATERIAL // ${esc(p.tag)}</span>
@@ -1376,7 +1378,8 @@
     };
   }
 
-  function bindSpecimenInteractions(rootEl, onFeedback) {
+  function bindSpecimenInteractions(rootEl, onFeedback, lang = 'ar') {
+    const isEn = lang === 'en';
     if (!rootEl) return;
 
     rootEl.querySelectorAll('[data-sp-toggle]').forEach((sw) => {
@@ -1384,14 +1387,14 @@
         const next = sw.getAttribute('aria-checked') !== 'true';
         sw.setAttribute('aria-checked', String(next));
         const stEl = rootEl.querySelector('[data-sp-state]');
-        if (stEl) stEl.textContent = next ? 'الحالة: مفعّل · 68%' : 'الحالة: متوقف · 0%';
-        onFeedback?.(next ? 'تم التفعيل ✓' : 'تم الإيقاف');
+        if (stEl) stEl.textContent = next ? (isEn ? 'Status: Active · 68%' : 'الحالة: مفعّل · 68%') : (isEn ? 'Status: Off · 0%' : 'الحالة: متوقف · 0%');
+        onFeedback?.(next ? (isEn ? 'Activated ✓' : 'تم التفعيل ✓') : (isEn ? 'Disabled' : 'تم الإيقاف'));
       });
     });
 
     rootEl.querySelectorAll('[data-sp-ping]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const msg = btn.getAttribute('data-sp-ping') || 'تم التفاعل';
+        const msg = btn.getAttribute('data-sp-ping') || (isEn ? 'Interaction triggered' : 'تم التفاعل');
         onFeedback?.(msg);
       });
     });
@@ -1402,7 +1405,7 @@
         btn.setAttribute('aria-pressed', String(playing));
         btn.textContent = playing ? '❚❚' : '▶';
         rootEl.querySelector('.specimen-surface')?.classList.toggle('is-playing', playing);
-        onFeedback?.(playing ? 'تشغيل المعاينة الصوتية' : 'إيقاف مؤقت');
+        onFeedback?.(playing ? (isEn ? 'Playing preview' : 'تشغيل المعاينة الصوتية') : (isEn ? 'Paused' : 'إيقاف مؤقت'));
       });
     });
 
@@ -1414,7 +1417,7 @@
         const db = (((knobAngle % 180) / 18) - 2).toFixed(1);
         const stEl = rootEl.querySelector('[data-sp-state]');
         if (stEl) stEl.textContent = `GAIN ${db >= 0 ? '+' : ''}${db} dB`;
-        onFeedback?.(`تم ضبط القرص (${db} dB)`);
+        onFeedback?.(isEn ? `Dial set (${db} dB)` : `تم ضبط القرص (${db} dB)`);
       });
     });
 

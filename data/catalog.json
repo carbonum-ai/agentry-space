@@ -99,10 +99,12 @@
       "guide": {
         "whenToUse": "تطبيقات الصوت والموسيقى، أدوات المطورين والـ IoT ، لوحات التحكم بالأجهزة، الحاسبات المتخصصة، ومواقع عرض المنتجات الهندسية.",
         "strengths": "هوية فريدة يصعب تقليدها أو نسيانها، استجابة حسية فورية تشعر المستخدم بالتحكم الدقيق، وتفريق واضح بين حالات العناصر.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Audio & music apps, developer & IoT tools, hardware control panels, calculators, and engineering product showcases."
       },
       "locked": false,
-      "skillPrompt": "Use Style #01 (Tactile Industrial / Field Hardware): anodized warm-gray aluminum #DFDDD6 surface, matte graphite #1D1C19 controls, signal orange #FF5A1F accents, recessed olive LCD #2D3628 inputs, concentric radii (12/9/7px), beveled top specular + crisp mechanical press feedback, Space Mono + Cairo RTL."
+      "skillPrompt": "Use Style #01 (Tactile Industrial / Field Hardware): anodized warm-gray aluminum #DFDDD6 surface, matte graphite #1D1C19 controls, signal orange #FF5A1F accents, recessed olive LCD #2D3628 inputs, concentric radii (12/9/7px), beveled top specular + crisp mechanical press feedback, Space Mono + Cairo RTL.",
+      "essenceEn": "Treated like a precision anodized aluminum and matte rubber device with tactile thickness, physical clicks, and real indicator lights."
     },
     {
       "num": "02",
@@ -148,9 +150,11 @@
       "guide": {
         "whenToUse": "تطبيقات الواقع المكاني، مشغّلات الوسائط والموسيقى، لوحات النظام، أدوات الإنتاجية الحديثة، وعروض المنتجات التقنية الفاخرة.",
         "strengths": "إحساس فوري بالحداثة والرحابة البصرية، انسجام سلس مع الصور والخلفيات المتغيرة، وتدرج عمق طبيعي بدون خطوط قاسية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Spatial computing apps, media players, system dashboards, modern productivity suites, and luxury tech showcases."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Frosted glass windows floating in deep luminous space, softly refracting background color with crisp top-edge highlights."
     },
     {
       "num": "03",
@@ -196,9 +200,11 @@
       "guide": {
         "whenToUse": "تطبيقات القهوة المختصة والمطبخ، أدوات المؤقتات والبودكاست، دفاتر اليوميات الرقمية، ومتاجر الحرف والمنتجات الجلدية.",
         "strengths": "دفء عاطفي فوري يبني الألفة والثقة، تجربة ملموسة مريحة، وتميّز واضح وسط موجة الواجهات المسطّحة الباردة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Analog audio gear, vintage-inspired tools, boutique journaling apps, and premium instrument interfaces."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Rich tactile realism blending brushed metal, stitched leather, and warm wood with tangible physical depth."
     },
     {
       "num": "04",
@@ -244,9 +250,11 @@
       "guide": {
         "whenToUse": "أجهزة المنزل الذكي، منظمات الحرارة، مشغّلات الموسيقى الهادئة، وتطبيقات الصحة والقياس ذات العناصر القليلة.",
         "strengths": "مظهر مستقبلي نظيف ومريح للعين، إحساس فريد بالهدوء والوحدة البصرية، وخلوّ كامل من ضجيج الألوان.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Smart home controls, thermostats, minimal calculators, health trackers, and calm settings panels."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Soft extruded and recessed controls emerging seamlessly from a calm matte surface using dual opposing shadows."
     },
     {
       "num": "05",
@@ -292,9 +300,11 @@
       "guide": {
         "whenToUse": "التطبيقات التعليمية والترفيهية، منصات الأطفال، تتبّع العادات والمكافآت، وصفحات الهبوط الودودة للعملات والمنتجات الإبداعية.",
         "strengths": "جاذبية عاطفية عالية، مظهر مرح يشجّع التفاعل والنقر، وتميّز واضح في لقطات العرض التسويقية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Consumer mobile apps, onboarding flows, creative communities, kids & family apps, and friendly SaaS products."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Playful 3D puffed surfaces with rounded silhouettes, soft inner highlights, and buoyant pastel depth."
     },
     {
       "num": "06",
@@ -340,9 +350,11 @@
       "guide": {
         "whenToUse": "تطبيقات القراءة والتدوين، علامات الشاي والعطور، المنتجعات الهادئة، المعارض الفنية، والمحتوى الثقافي والتأملي.",
         "strengths": "أعلى مستوى من الراحة البصرية والقراءة المديدة، فخامة هادئة لا تشيخ، وتميّز ثقافي راقٍ بأقل عناصر ممكنة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Reading apps, note-taking tools, slow-living brands, wellness journals, and cultural essays."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Calm Japanese washi-paper warmth with muted natural ink, subtle grain, and generous meditative whitespace."
     },
     {
       "num": "07",
@@ -388,9 +400,11 @@
       "guide": {
         "whenToUse": "تطبيقات الأمن السيبراني، محافظ التشفير، منتجات الهاردوير الفاخرة، الساعات الذكية، ولوحات التحليل المتقدمة.",
         "strengths": "إحساس فوري بالثقة والصلابة والفخامة الهندسية، راحة ممتازة للوضع الداكن، وتميّز راقٍ دون صخب نيوني.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Pro creative tools, hardware utilities, fintech dark dashboards, and automotive companion apps."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Precision-machined dark titanium panels with cool metallic edges and restrained aerospace-grade sheen."
     },
     {
       "num": "08",
@@ -436,9 +450,11 @@
       "guide": {
         "whenToUse": "متاجر الديكور والمنزل، علامات العناية بالبشرة والعطور، المعارض المعمارية، وتطبيقات الصحة والهدوء.",
         "strengths": "إحساس حسي فائق بالنظافة والرقي، يعرض صور المنتجات بشكل مذهل، ويخلق تجربة تصفح مريحة وغير متعبة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Interior design platforms, skincare & homeware stores, minimal booking flows, and lifestyle apps."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Velvety matte ceramic surfaces in warm mineral tones with soft tactile edges and quiet visual rhythm."
     },
     {
       "num": "09",
@@ -484,9 +500,11 @@
       "guide": {
         "whenToUse": "الفنادق التراثية، الساعات الفاخرة، بطاقات الدعوة الرقمية، دور الخياطة والعطور، والخدمات المصرفية الخاصة.",
         "strengths": "يمنح شعوراً فورياً بالندرة والأصالة والترف الكلاسيكي، ويخلق إطاراً بصرياً فريداً ومميزاً للعلامات الراقية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Luxury portfolios, legal & advisory portals, boutique hospitality, and bespoke digital invitations."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Heritage atelier stationery combining warm cotton paper with deep leather bands and subtle brass accents."
     },
     {
       "num": "10",
@@ -532,9 +550,11 @@
       "guide": {
         "whenToUse": "تطبيقات الموسيقى والإبداع، المنتجات التقنية الحديثة، الواجهات الاستعراضية التفاعلية، ومنصات الذكاء الاصطناعي المستقبلية.",
         "strengths": "مظهر عصري مبهر ومفعَم بالحياة، يلفت الانتباه فوراً ويبرز تطور العلامة التقني وذوقها البصري.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Modern mobile OS concepts, flagship product launches, media controls, and next-gen spatial interfaces."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Fluid refractive glass layers with specular curved rims, dynamic blur, and chromatic light dispersion."
     },
     {
       "num": "11",
@@ -578,11 +598,13 @@
       "radius": "0px",
       "fonts": "العربي: Cairo Black للعناوين العملاقة مع IBM Plex Sans Arabic للنصوص. الإنجليزي: Instrument Serif Italic مع Space Mono للأرقام المرجعية.",
       "guide": {
-        "whenToUse": "",
+        "whenToUse": "وكالات التصميم، شركات الهندسة المعمارية، المجلات التحريرية، التوثيق التقني، ومعارض الأعمال الحديثة.",
         "strengths": "",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Design agencies, architecture firms, editorial magazines, technical documentation, and modern portfolios."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Disciplined 12-column Swiss editorial grid with bold grotesque typography, strict alignment, and a single sharp accent."
     },
     {
       "num": "12",
@@ -628,9 +650,11 @@
       "guide": {
         "whenToUse": "أدوات إدارة المشاريع، تطبيقات الـ SaaS للمطورين، لوحات المراقبة السريعة، ومحررات الأكواد والوثائق التقنية.",
         "strengths": "كثافة معلوماتية عالية بدون فوضى، سهولة مسح بصري فائقة، ومظهر تقني احترافي يحبه المطورون وفرق المنتجات.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Developer tools, issue trackers, SaaS productivity apps, API dashboards, and power-user workspaces."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Razor-thin 1px borders, ultra-dark monochrome canvas, keyboard-first command bars, and zero decorative clutter."
     },
     {
       "num": "13",
@@ -641,7 +665,7 @@
       "familyEn": "Minimalism & Swiss Typography",
       "nameAr": "شبكة البنتو",
       "nameEn": "Bento Grid",
-      "essence": "",
+      "essence": "شبكة بنتو معيارية غير متماثلة تنظم المؤشرات والإجراءات والوسائط في كتل واضحة وسهلة المسح البصري.",
       "colors": {
         "bg": "#A1A5AE",
         "surface": "#D2FF4C",
@@ -676,10 +700,12 @@
       "guide": {
         "whenToUse": "صفحات استعراض الميزات (مثل Apple وVercel)، لوحات المعلومات الشخصية، والبورتفوليو الإبداعي الحديث.",
         "strengths": "يستوعب معلومات متباينة في شاشة واحدة، يخلق إيقاعاً بصرياً جذاباً، وسهل التحويل لشاشات الهاتف.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Product landing pages, personal portfolios, analytics summaries, and feature overview grids."
       },
       "locked": false,
-      "skillPrompt": "Use Style #13 (Bento Grid): clean off-white canvas #F4F5F7, asymmetric modular rounded tiles (16px radius, 10px gap), high-contrast hero cells (#141517 dark, #D2FF4C lime, #4F46E5 indigo), one clear metric/idea per tile, Cairo RTL + Space Mono."
+      "skillPrompt": "Use Style #13 (Bento Grid): clean off-white canvas #F4F5F7, asymmetric modular rounded tiles (16px radius, 10px gap), high-contrast hero cells (#141517 dark, #D2FF4C lime, #4F46E5 indigo), one clear metric/idea per tile, Cairo RTL + Space Mono.",
+      "essenceEn": "Modular asymmetric bento tiles organizing metrics, actions, and media into crisp scannable blocks."
     },
     {
       "num": "14",
@@ -725,9 +751,11 @@
       "guide": {
         "whenToUse": "منصات التعليم، تطبيقات الأعمال والـ SaaS ، البوابات الحكومية الحديثة، وأنظمة إدارة المهام اليومية.",
         "strengths": "أعلى قابلية وصول وتعلّم للمستخدم العادي، خفيف جداً على الأداء، وسهل التوسع لمئات الشاشات.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Enterprise SaaS, web applications, educational platforms, admin panels, and cross-platform products."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Crisp modern flat UI with subtle elevation steps, balanced color roles, and clean geometric icons."
     },
     {
       "num": "15",
@@ -773,9 +801,11 @@
       "guide": {
         "whenToUse": "مكاتب العمارة والهندسة، التطوير العقاري الفاخر، معارض الأثاث والتصميم الداخلي، وملفات الأعمال الراقية.",
         "strengths": "يمنح هيبة فكرية وفنية عالية، يجعل الصور الفوتوغرافية بطلة المشهد، وخالٍ من الصرعات العابرة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Architecture studios, gallery websites, industrial design portfolios, and luxury real estate."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Quiet architectural minimalism built on structural proportions, raw stone neutrals, and hairline rules."
     },
     {
       "num": "16",
@@ -821,9 +851,11 @@
       "guide": {
         "whenToUse": "المهرجانات الثقافية والموسيقية، إطلاق العلامات الجريئة، صفحات الهبوط الدعائية، ومواقع الوكالات الإبداعية.",
         "strengths": "خطف فوري للانتباه خلال ثانية واحدة، سرعة تحميل مذهلة لغياب الصور الثقيلة، وشخصية شبابية متقدة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Campaign microsites, creative studios, music festivals, product drops, and expressive portfolios."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "High-energy display typography driving hierarchy and visual momentum with bold scale contrasts."
     },
     {
       "num": "17",
@@ -869,9 +901,11 @@
       "guide": {
         "whenToUse": "المجلات الثقافية والفنية، المنصات الإخبارية النوعية، مواقع الأزياء والعطور، والتقارير السنوية الفاخرة.",
         "strengths": "يمنح المحتوى النصي هيبة وجاذبية عالية، يعزّز طول مدة القراءة، ويبرز الصور التحريرية بأناقة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Editorial publications, fashion features, culinary guides, long-form journalism, and luxury lookbooks."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Refined digital magazine aesthetic with generous margins, classic serif headlines, and warm ivory paper."
     },
     {
       "num": "18",
@@ -917,9 +951,11 @@
       "guide": {
         "whenToUse": "تطبيقات الملاحظات والكتابة، معارض التصوير الفوتوغرافي، الأزياء الحديثة، وأدوات التركيز العميق.",
         "strengths": "لا يصطدم أبداً مع ألوان الصور المرفوعة، أسرع نمط في البناء والصيانة، وقيمة جمالية خالدة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Minimalist portfolios, typography showcases, documentation sites, and distraction-free readers."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Pure black-and-white restraint relying solely on spacing, weight, and hairline contrast with zero color hues."
     },
     {
       "num": "19",
@@ -965,9 +1001,11 @@
       "guide": {
         "whenToUse": "أنظمة التصميم ( Design Systems )، أدوات الحساب والقياس، التوثيق الهندسي، ومواقع استوديوهات الأرقام.",
         "strengths": "اتساق بصري مطلق، قابلية قراءة وتنظيم مذهلة للبيانات المركبة، وشخصية عقلانية موثوقة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Data science tools, research labs, architecture specs, engineering docs, and technical portfolios."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Precision mathematical coordinate grid inspired by golden-ratio geometry and scientific notation."
     },
     {
       "num": "20",
@@ -1013,9 +1051,11 @@
       "guide": {
         "whenToUse": "الصحافة الاستقصائية، التقارير السنوية، المواقع الإخبارية، ومنصات التوعية وإمكانية الوصول العالية.",
         "strengths": "أعلى معدل وضوح وقراءة لجميع الفئات، سلطة تحريرية فورية، وتأثير بصري جريء يصعب تجاهله.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Accessible publications, news briefs, manifestos, cultural journals, and bold brand statements."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Stark 21:1 high-contrast editorial system using bold ink blocks and crisp structural rules for instant legibility."
     },
     {
       "num": "21",
@@ -1061,9 +1101,11 @@
       "guide": {
         "whenToUse": "أدوات الهندسة والـ CAD ، مواقع الشركات الصناعية والعقارية التقنية، والوثائق المعمارية والروبوتات.",
         "strengths": "إيحاء فوري بالموثوقية والعمق الهندسي، تباين مريح للعين، وقابلية ممتازة لعرض الرسوم المتجهية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Engineering telemetry, drone & robotics interfaces, system diagnostics, and CAD inspection tools."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Technical blueprint HUD featuring sharp crosshair reticles, corner brackets, and coordinate readouts."
     },
     {
       "num": "22",
@@ -1109,10 +1151,12 @@
       "guide": {
         "whenToUse": "أدوات الـ DevOps ، منصات السحابة والـ API ، لوحات مراقبة الخوادم، ومواقع المطورين المستقلين.",
         "strengths": "يعكس مصداقية تقنية عالية فوراً، خفيف جداً على الأداء، ومألوف بشكل طبيعي لجمهور المهندسين.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "CLI tools, DevOps dashboards, API explorers, coding sandboxes, and infrastructure monitors."
       },
       "locked": false,
-      "skillPrompt": "Use Style #22 (Modern Terminal): carbon CLI surface #0B0E11/#11161C, macOS/tmux window bar, emerald #34D399 & amber #FBBF24 ANSI accents, dashed dividers, crisp 4-7px radii, Space Mono + IBM Plex Sans Arabic."
+      "skillPrompt": "Use Style #22 (Modern Terminal): carbon CLI surface #0B0E11/#11161C, macOS/tmux window bar, emerald #34D399 & amber #FBBF24 ANSI accents, dashed dividers, crisp 4-7px radii, Space Mono + IBM Plex Sans Arabic.",
+      "essenceEn": "Modern dark developer terminal pairing crisp monospace output with restrained emerald status indicators."
     },
     {
       "num": "23",
@@ -1158,9 +1202,11 @@
       "guide": {
         "whenToUse": "منصات الألعاب الإلكترونية والـ Esports ، مؤتمرات الأمن السيبراني، والموسيقى الإلكترونية الحديثة.",
         "strengths": "طاقة بصرية آسرة وتميّز شبابي طاغٍ مع الحفاظ على الرقي عبر تقنين النيون واستخدام زوايا نظيفة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Gaming platforms, Web3 & security consoles, futuristic media apps, and sci-fi showcases."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Sleek high-tech cyber deck combining deep obsidian voids with crisp cyan and magenta signal bars."
     },
     {
       "num": "24",
@@ -1206,9 +1252,11 @@
       "guide": {
         "whenToUse": "تطبيقات السماعات والأجهزة الذكية، ودجات الطقس والساعة، ومنتجات التقنية الاستهلاكية المتمردة.",
         "strengths": "بصمة بصرية فورية عالية التذكّر، بساطة منعشة، وتفرّد صناعي بدون تعقيد رسومي ثقيل.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Companion hardware apps, audio recorders, minimalist clocks, weather widgets, and niche utilities."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Monospaced dot-matrix hardware aesthetic inspired by iconic transparent gadgets and red glyph pulses."
     },
     {
       "num": "25",
@@ -1254,9 +1302,11 @@
       "guide": {
         "whenToUse": "لوحات تتبّع الطيران والمسيّرات، السيارات الكهربائية، مراكز العمليات، وأنظمة مراقبة الطاقة والأساطيل.",
         "strengths": "قراءة فائقة السرعة في الظروف الحرجة، فصل تام بين الطبيعي والتحذيري، ومظهر تقني فائق الرصانة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Aerospace dashboards, fleet tracking, live monitoring systems, and real-time analytics."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Mission-control telemetry interface with crisp tabular metrics, horizon lines, and flight-deck clarity."
     },
     {
       "num": "26",
@@ -1302,9 +1352,11 @@
       "guide": {
         "whenToUse": "ألعاب الـ Indie ، أدوات الموسيقى التناظرية، معارض تاريخ الحوسبة، والمواقع القصصية التفاعلية.",
         "strengths": "هوية عاطفية آسرة لا تُنسى، دفء لوني مريح مقارنة بالأخضر الصارخ، وروح إبداعية مرحة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Retro emulators, nostalgic indie games, creative developer portfolios, and terminal art projects."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Vintage curved-bezel phosphor CRT boot screen aesthetic with warm amber text and scanline texture."
     },
     {
       "num": "27",
@@ -1350,9 +1402,11 @@
       "guide": {
         "whenToUse": "منصات الذكاء الاصطناعي، عروض الواقع المختلط، متاحف العلوم المستقبلية، وتطبيقات التصوّر ثلاثي الأبعاد.",
         "strengths": "إبهار بصري مستقبلي راقٍ، عمق طبقي مدهش، ويُبرز الأفكار التقنية المبتكرة بجاذبية عالية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Digital passes, collectibles, verification badges, futuristic events, and creative brand launches."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Iridescent optical hologram aesthetic with shifting cyan, violet, and emerald foil reflections."
     },
     {
       "num": "28",
@@ -1398,9 +1452,11 @@
       "guide": {
         "whenToUse": "تطبيقات الصحة الرقمية، المختبرات الطبية، أجهزة القياس الحيوية، ومنصات السجلات السريرية.",
         "strengths": "يبني الثقة والطمأنينة الفورية، يقلّل الأخطاء البشرية، ويوازن بين راحة الوضع النهاري ودقة الموجات.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Health-tech apps, biotech dashboards, wearable analytics, lab consoles, and telemetry monitors."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "High-clarity clinical lab monitor featuring live SVG waveform styling and calm teal diagnostic readouts."
     },
     {
       "num": "29",
@@ -1446,9 +1502,11 @@
       "guide": {
         "whenToUse": "منصات تعليم البرمجة، توثيق المكتبات والـ SDK ، ساحات تجربة الكود، ومواقع المطورين.",
         "strengths": "ارتياح بصري طويل الأمد، ألفة فورية للمبرمجين، وسهولة دمج مقاطع الشيفرة داخل الصفحة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Developer docs, interactive tutorials, code playgrounds, SDK portals, and technical blogs."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Familiar dark code-editor workspace with tabbed files, line numbers, and calm syntax accents."
     },
     {
       "num": "30",
@@ -1494,9 +1552,11 @@
       "guide": {
         "whenToUse": "شركات التصميم الصناعي، المجوهرات التقنية، معارض الهندسة والعمارة الرقمية، ومواقع الـ Web3 الراقية.",
         "strengths": "يجمع بين الوضوح التقني والفخامة الفنية النادرة، خفيف جداً بالـ SVG ، ولا يشيخ بصرياً.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "High-end architectural concepts, luxury tech previews, jewelry brands, and VIP dashboards."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Luxury dark wireframe system using delicate 24K gold hairlines and refined skeletal structure."
     },
     {
       "num": "31",
@@ -1542,10 +1602,12 @@
       "guide": {
         "whenToUse": "منصات بيع المنتجات الرقمية، المحافظ الشخصية، الشركات الناشئة المتمردة، ومشاريع المبدعين الشباب.",
         "strengths": "شخصية مرحة لا تُخطئها العين، وضوح فائق للعناصر القابلة للنقر، وكسر تام لملل التصميم المؤسسي.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Indie SaaS tools, creator platforms, bold marketing sites, event pages, and youth brands."
       },
       "locked": false,
-      "skillPrompt": "Use Style #31 (Neo-Brutalism): butter yellow #FFF3C4 canvas, thick 2.5px black #0D0D0D borders, hard zero-blur offset shadows (4px 4px 0 #0D0D0D), punchy pink #FF6B9D / cyan #38E8FF / yellow #FFE500 blocks, 0px corners, Cairo Black + Space Mono."
+      "skillPrompt": "Use Style #31 (Neo-Brutalism): butter yellow #FFF3C4 canvas, thick 2.5px black #0D0D0D borders, hard zero-blur offset shadows (4px 4px 0 #0D0D0D), punchy pink #FF6B9D / cyan #38E8FF / yellow #FFE500 blocks, 0px corners, Cairo Black + Space Mono.",
+      "essenceEn": "Unapologetic neo-brutalist UI with thick black ink borders, flat bright fills, and hard offset shadows."
     },
     {
       "num": "32",
@@ -1591,9 +1653,11 @@
       "guide": {
         "whenToUse": "أدوات العصف الذهني والسبورات (مثل Excalidraw )، المنصات التعليمية، وتطبيقات التدوين والمذكرات الإبداعية.",
         "strengths": "يزيل رهبة البرمجيات الرسمية فوراً، يشجع التجربة والخطأ، ويمنح دفئاً بشرياً صادقاً.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Creative notebooks, educational apps, personal blogs, indie startups, and illustration studios."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Expressive hand-drawn ink aesthetic with organic rounded edges, marker highlights, and playful warmth."
     },
     {
       "num": "33",
@@ -1639,9 +1703,11 @@
       "guide": {
         "whenToUse": "التطبيقات الاجتماعية للجيل الجديد، متاجر الأزياء الشبابية، الفعاليات الفنية، وتطبيقات الموسيقى.",
         "strengths": "طاقة مرحة معدية، قابلية عالية للمشاركة على السوشيال ميديا، وهوية بصرية محبّبة وفريدة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Social apps, creator merch drops, festival sites, youth campaigns, and interactive portfolios."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Energetic sticker-pop collage aesthetic with tilted pill badges, high-chroma accents, and playful layering."
     },
     {
       "num": "34",
@@ -1687,9 +1753,11 @@
       "guide": {
         "whenToUse": "علامات الأزياء الشبابية، منصات الموسيقى الـ Pop ، تطبيقات الصور والفلاتر، والحملات التفاعلية.",
         "strengths": "جاذبية فورية لجمهور الـ Gen-Z ، بريق بصري مبهج، وحنين ذكي مطوّر بجودة حديثة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Music drops, digital fashion, gen-Z apps, creative launches, and retro-futuristic storefronts."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Glossy modern Y2K revival featuring metallic silver gradients, magenta capsules, and optimistic chrome shine."
     },
     {
       "num": "35",
@@ -1735,9 +1803,11 @@
       "guide": {
         "whenToUse": "منصات الألعاب والـ Gamification ، تطبيقات القصص والمانغا، تعليم الصغار، والحملات التفاعلية المرحة.",
         "strengths": "سرد بصري ممتع لا يُمل، توجيه قوي لعين المستخدم من إطار لآخر، وروح إبداعية لافتة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Gaming hubs, entertainment apps, interactive storytelling, merch stores, and playful campaigns."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Bold graphic comic UI driven by halftone textures, crisp ink outlines, and punchy callout bubbles."
     },
     {
       "num": "36",
@@ -1783,9 +1853,11 @@
       "guide": {
         "whenToUse": "المعارض الفنية الطليعية، علامات الأزياء الـ Streetwear ، الموسيقى الإلكترونية، وأرشيفات العمارة.",
         "strengths": "هيبة طليعية جريئة وقوية جداً، وضوح تنظيمي صارم، وتفرّد حاد عن التصاميم التقليدية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Experimental agencies, underground music labels, architecture collectives, and bold design tools."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Severe inverted dark Swiss brutalism combining stark monochrome blocks with piercing signal-orange strikes."
     },
     {
       "num": "37",
@@ -1831,9 +1903,11 @@
       "guide": {
         "whenToUse": "منصات الذكاء الاصطناعي، أدوات الموسيقى والتأمل، صفحات إطلاق المنتجات الإبداعية، وتطبيقات الـ SaaS العصرية.",
         "strengths": "ثراء عاطفي وجمالي فوري دون الحاجة لصور، إحساس بالحداثة والحيوية، وسهولة التخصيص.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "AI assistant apps, creative SaaS landing pages, meditation tools, and modern mobile hubs."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Dreamy ambient aurora mesh diffusing soft teal, indigo, and rose glows behind translucent glass cards."
     },
     {
       "num": "38",
@@ -1879,9 +1953,11 @@
       "guide": {
         "whenToUse": "حفلات الموسيقى الإلكترونية، المعارض الرقمية التجريبية، علامات الأزياء الجريئة، والحملات الفيروسية.",
         "strengths": "يستحيل مروره مرور الكرام؛ يمنح طاقة ثورية حادة ويثبّت الهوية في الذاكرة خلال لحظات.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Music events, experimental portfolios, streetwear drops, and avant-garde digital exhibitions."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Subversive acid-graphics aesthetic mixing electric lime, deep purple, stark black, and rave-ticket energy."
     },
     {
       "num": "39",
@@ -1927,9 +2003,11 @@
       "guide": {
         "whenToUse": "منصات بث الأفلام والوثائقيات، مواقع المخرجين والمصورين، المهرجانات السينمائية، والقصص الدرامية.",
         "strengths": "انغماس عاطفي فوري، إبراز مذهل للفيديو والتصوير، وفخامة ليلية مسرحية يصعب مقاومتها.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Film portfolios, podcast studios, dark storytelling sites, photography showcases, and media hubs."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Cinematic film-noir atmosphere with deep shadows, widescreen letterbox framing, and a lone crimson cue."
     },
     {
       "num": "40",
@@ -1975,9 +2053,11 @@
       "guide": {
         "whenToUse": "مدارس التصميم والعمارة، المتاحف، المؤتمرات الإبداعية، ومنصات التعليم الثقافي والفني.",
         "strengths": "تراث بصري عالمي رفيع لا يشيخ، وضوح هندسي مبهج، وتميّز ثقافي وفني أصيل.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Design schools, museum portals, cultural calendars, creative agencies, and editorial posters."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Iconic Bauhaus geometric modernism built from primary red, blue, and black circles, bars, and triangles."
     },
     {
       "num": "41",
@@ -2023,9 +2103,11 @@
       "guide": {
         "whenToUse": "الفنادق الخمس نجوم، دور المجوهرات والساعات، إدارة الثروات الخاصة، والأزياء الراقية.",
         "strengths": "يرفع القيمة المدركة للمنتج فوراً دون شعارات ضخمة، ومثالي لعرض التصوير الاحترافي.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Luxury fashion houses, private hospitality, bespoke skincare, and high-trust advisory brands."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Understated quiet luxury grounded in warm linen neutrals, restrained typography, and effortless breathing room."
     },
     {
       "num": "42",
@@ -2071,9 +2153,11 @@
       "guide": {
         "whenToUse": "البنوك الرقمية، المحافظ الإلكترونية، بوابات الدفع، المحاسبة السحابية، ومنصات الاستثمار.",
         "strengths": "يبني الثقة الفورية لدى العميل، يقلّل أخطاء إدخال المبالغ، ويُسهّل مراجعة العمليات المالية.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Banking apps, payment portals, investment dashboards, B2B finance SaaS, and treasury tools."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "High-trust fintech interface combining deep navy anchors, crisp white cards, and clear positive metrics."
     },
     {
       "num": "43",
@@ -2119,9 +2203,11 @@
       "guide": {
         "whenToUse": "تطبيقات التأمل والنوم، التغذية واليوغا، العيادات النفسية، ومنتجات العناية الطبيعية والعضوية.",
         "strengths": "يُشعر المستخدم بالراحة والاحتواء فوراً، يرفع الاستمرارية اليومية، وخالٍ من الضغط النفسي.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Meditation & sleep apps, nutrition trackers, spa bookings, mental health platforms, and clinics."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Calming organic wellness design blending sage greens, soft rounded forms, and gentle breathing rhythms."
     },
     {
       "num": "44",
@@ -2167,9 +2253,11 @@
       "guide": {
         "whenToUse": "ألعاب الفيديو ومنصات الـ Esports ، تطبيقات البطولات، متاجر عتاد اللاعبين، ولوحات التصنيف التنافسية.",
         "strengths": "يرفع الحماس والانغماس، يبرز التقدم والرتب بوضوح، ومحبوب فوراً لدى مجتمع اللاعبين.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Esports portals, game launchers, interactive overlays, streaming dashboards, and sci-fi tools."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Tactical modern game HUD with segmented shield gauges, sharp clipped corners, and crisp cyan highlights."
     },
     {
       "num": "45",
@@ -2215,9 +2303,11 @@
       "guide": {
         "whenToUse": "دور العطور الفاخرة، المجوهرات، مستحضرات التجميل الراقية، ومتاجر المنتجات البوتيكية ذات القطع المختارة.",
         "strengths": "يحوّل التسوّق إلى عرض أزياء رقمي لا يُنسى، يرفع معدل التحويل للمنتجات عالية السعر، ويبهر من أول تمريرة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Fragrance & cosmetics stores, artisan fashion boutiques, curated gift shops, and lookbooks."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Refined editorial boutique experience pairing arch-framed product cards with rich burgundy and gold accents."
     },
     {
       "num": "46",
@@ -2263,9 +2353,11 @@
       "guide": {
         "whenToUse": "تطبيقات تعلّم اللغات والبرمجة، المنصات المدرسية، الاختبارات التفاعلية، وتطبيقات بناء العادات.",
         "strengths": "يرفع معدلات العودة اليومية ( Retention )، يزيل الملل التعليمي، ويشجع النقر والاستكشاف.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Language apps, coding games, online courses, student portals, and interactive learning tools."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Encouraging playful EdTech UI built around streaks, XP progress bars, friendly sky blues, and bright rewards."
     },
     {
       "num": "47",
@@ -2311,10 +2403,12 @@
       "guide": {
         "whenToUse": "المتاحف والمؤسسات الثقافية العربية، الضيافة الفاخرة، العلامات التراثية الحديثة، ومنصات الكتب والخط.",
         "strengths": "اعتزاز ثقافي عالمي المستوى، تفرّد واضح في السوق العربي، وتوازن مذهل بين الأصالة والحداثة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Cultural platforms, Arabic heritage brands, luxury Middle Eastern products, and editorial portals."
       },
       "locked": false,
-      "skillPrompt": "Use Style #47 (Neo-Arabic Geometric): warm desert limestone #F6F0E4/#FCF9F2, deep royal lapis blue #17375E, burnished antique brass #B8862D, restrained SVG 8-point geometric star & pointed arch hairlines, clean 0-5px radii, Cairo + IBM Plex Sans Arabic."
+      "skillPrompt": "Use Style #47 (Neo-Arabic Geometric): warm desert limestone #F6F0E4/#FCF9F2, deep royal lapis blue #17375E, burnished antique brass #B8862D, restrained SVG 8-point geometric star & pointed arch hairlines, clean 0-5px radii, Cairo + IBM Plex Sans Arabic.",
+      "essenceEn": "Contemporary neo-Arabic geometric identity uniting deep Andalusian navy with refined antique gold motifs."
     },
     {
       "num": "48",
@@ -2360,9 +2454,11 @@
       "guide": {
         "whenToUse": "التحقيقات التفاعلية (مثل NYT )، قصص تأسيس الشركات، التقارير السنوية، وعرض المنتجات الرائدة.",
         "strengths": "أعلى معدل بقاء وتفاعل في الصفحة، يشرح المفاهيم المعقدة خطوة بخطوة، ويصنع تجربة لا تُنسى.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Interactive reports, documentary features, case studies, product stories, and annual reviews."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Narrative editorial scrollytelling structured around vertical chapter rails and progressive reading cues."
     },
     {
       "num": "49",
@@ -2408,9 +2504,11 @@
       "guide": {
         "whenToUse": "تطبيقات الإشعارات والـ Toasts (مثل Sonner )، المحافظ الرقمية، تصفح البطاقات، وتطبيقات الهواتف الراقية.",
         "strengths": "إتقان هندسي ملموس في أصغر التفاصيل، توفير ممتاز لمساحة الشاشة، ومتعة عالية في التفاعل.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "Modern productivity apps, card-based feeds, smart dashboards, and tactile web workspaces."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Subtle micro-spatial cards using layered Z-depth shadows and crisp elevation steps without heavy borders."
     },
     {
       "num": "50",
@@ -2456,9 +2554,11 @@
       "guide": {
         "whenToUse": "الملاحة الحية بالكاميرا، تجربة الأثاث بالواقع المعزز، أدلة المتاحف السياحية، وتطبيقات القياس والنظارات الذكية.",
         "strengths": "دمج سحري للمعلومة الرقمية في العالم الحقيقي دون تشويش، وتجربة مستقبلية ملموسة.",
-        "warning": ""
+        "warning": "",
+        "whenToUseEn": "AR/XR apps, spatial navigation, smart-glasses companions, and camera-first utilities."
       },
-      "locked": true
+      "locked": true,
+      "essenceEn": "Transparent AR overlay HUD combining crisp glass chips, depth reticles, and high-contrast mint cues."
     },
     {
       "num": "51",
@@ -2504,10 +2604,12 @@
       "guide": {
         "whenToUse": "الموسوعات الرقمية، متاجر العطور والمنتجات الطبيعية الفاخرة، المدونات البحثية، وأرشيفات المتاحف.",
         "strengths": "أناقة تحريرية خالدة وقراءة مريحة للعين لفترات طويلة.",
-        "warning": "تجنّب الألوان الفلورية أو الظلال الثقيلة التي تكسر روح الأرشيف الورقي."
+        "warning": "تجنّب الألوان الفلورية أو الظلال الثقيلة التي تكسر روح الأرشيف الورقي.",
+        "whenToUseEn": "Digital encyclopedias, natural apothecary shops, museum archives, and botanical research journals."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Swiss Botanical / Herbarium (#51)\nPalette: bg #F5F1E6, surface #FBF8F0, ink #1F3327, accent #2D5A3D, border #CFC8B4.\nGeometry: 2px corners, 1px hairline botanical dividers, generous archival margins.\nTypography: Editorial Serif headings + monospace index numbers + clean Arabic body.\nBest for: digital archives, botanical commerce, museum catalogs, research journals."
+      "skillPrompt": "Design System Skill — Swiss Botanical / Herbarium (#51)\nPalette: bg #F5F1E6, surface #FBF8F0, ink #1F3327, accent #2D5A3D, border #CFC8B4.\nGeometry: 2px corners, 1px hairline botanical dividers, generous archival margins.\nTypography: Editorial Serif headings + monospace index numbers + clean Arabic body.\nBest for: digital archives, botanical commerce, museum catalogs, research journals.",
+      "essenceEn": "Archival cream paper, deep moss green ink, delicate botanical hairlines, and scholarly serif + mono indexing."
     },
     {
       "num": "52",
@@ -2553,10 +2655,12 @@
       "guide": {
         "whenToUse": "أدوات سطر الأوامر، مراقبة الخوادم والأنظمة، لوحات الأمن السيبراني، وألعاب الخيال العلمي الهندسية.",
         "strengths": "تركيز فائق في البيئات المظلمة وتباين واضح ومميز بعيداً عن اللون الأخضر المكرر.",
-        "warning": "استخدمه بمساحات قراءة قصيرة مع تباين مريح وتجنّب الحواف المستديرة."
+        "warning": "استخدمه بمساحات قراءة قصيرة مع تباين مريح وتجنّب الحواف المستديرة.",
+        "whenToUseEn": "CLI consoles, server monitoring, security dashboards, retro engineering tools, and dark terminals."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Amber CRT Terminal (#52)\nPalette: bg #0C0A08, surface #15110C, ink #FFB000, accent #FFCC4D, border #4D3710.\nGeometry: strict 0px radius, crisp monospace alignment, 1px solid borders, zero soft shadows.\nTypography: JetBrains Mono for metrics/UI/commands; crisp Arabic companion.\nBest for: CLI tools, telemetry dashboards, security consoles, retro-tech apps."
+      "skillPrompt": "Design System Skill — Amber CRT Terminal (#52)\nPalette: bg #0C0A08, surface #15110C, ink #FFB000, accent #FFCC4D, border #4D3710.\nGeometry: strict 0px radius, crisp monospace alignment, 1px solid borders, zero soft shadows.\nTypography: JetBrains Mono for metrics/UI/commands; crisp Arabic companion.\nBest for: CLI tools, telemetry dashboards, security consoles, retro-tech apps.",
+      "essenceEn": "Matte obsidian canvas with glowing phosphor amber monospace grid and strict zero-radius hardware discipline."
     },
     {
       "num": "53",
@@ -2602,10 +2706,12 @@
       "guide": {
         "whenToUse": "منصات المبدعين، المعارض الفنية، النشرات الثقافية، صفحات الإطلاق الشبابية، والمشاريع الإبداعية.",
         "strengths": "هوية فورية غير مكررة قابلة للتعرّف خلال أقل من ثانية.",
-        "warning": "التزم بلونَي حبر رئيسيين فقط للمحافظة على روح الريزوغراف الحقيقية."
+        "warning": "التزم بلونَي حبر رئيسيين فقط للمحافظة على روح الريزوغراف الحقيقية.",
+        "whenToUseEn": "Creative portfolios, indie zines, cultural festivals, youth launches, and editorial experiments."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Risograph Duotone Zine (#53)\nPalette: bg #FAF4EA, surface #FFFBF3, ink #1E40AF, accent #FF4F79, border #1E40AF.\nGeometry: 4px corners, offset hard-shadow accents (3px 3px 0 #FF4F79), print-like layering.\nTypography: Bold expressive headlines + clean editorial body.\nBest for: creative portfolios, indie magazines, cultural events, launch microsites."
+      "skillPrompt": "Design System Skill — Risograph Duotone Zine (#53)\nPalette: bg #FAF4EA, surface #FFFBF3, ink #1E40AF, accent #FF4F79, border #1E40AF.\nGeometry: 4px corners, offset hard-shadow accents (3px 3px 0 #FF4F79), print-like layering.\nTypography: Bold expressive headlines + clean editorial body.\nBest for: creative portfolios, indie magazines, cultural events, launch microsites.",
+      "essenceEn": "Warm off-white paper layered with bold cobalt blue and fluorescent coral offset-print zine energy."
     },
     {
       "num": "54",
@@ -2651,10 +2757,12 @@
       "guide": {
         "whenToUse": "مكاتب الهندسة والعمارة، أدوات الـ CAD والتخطيط، التوثيق المعماري للأنظمة، وعروض البنية التحتية.",
         "strengths": "يوصل فوراً إحساس الدقة الحسابية والتخطيط المسبق.",
-        "warning": "خفف شفافية الشبكة الخلفية حتى لا تنافس النصوص الأساسية."
+        "warning": "خفف شفافية الشبكة الخلفية حتى لا تنافس النصوص الأساسية.",
+        "whenToUseEn": "Architecture studios, engineering specs, infrastructure diagrams, and CAD planning tools."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Architectural Blueprint (#54)\nPalette: bg #0B2545, surface #103159, ink #F1F5F9, accent #7DD3FC, border rgba(147,197,253,0.45).\nGeometry: 0-2px corners, subtle CAD hairline grid, technical dimension callouts.\nTypography: Monospace dimensions & labels + crisp sans-serif copy.\nBest for: architecture studios, engineering specs, system diagrams, CAD tools."
+      "skillPrompt": "Design System Skill — Architectural Blueprint (#54)\nPalette: bg #0B2545, surface #103159, ink #F1F5F9, accent #7DD3FC, border rgba(147,197,253,0.45).\nGeometry: 0-2px corners, subtle CAD hairline grid, technical dimension callouts.\nTypography: Monospace dimensions & labels + crisp sans-serif copy.\nBest for: architecture studios, engineering specs, system diagrams, CAD tools.",
+      "essenceEn": "Deep blueprint navy canvas with crisp chalk-white hairlines, CAD dimension marks, and sharp 0–2px corners."
     },
     {
       "num": "55",
@@ -2700,10 +2808,12 @@
       "guide": {
         "whenToUse": "تطبيقات التأمل والكتابة، المتاجر الحرفية والفخارية، الضيافة الهادئة، والمحتوى الثقافي.",
         "strengths": "شعور عضوي مريح بعيد تماماً عن ضجيج الواجهات الرقمية المعتادة.",
-        "warning": "الفراغ جزء من التصميم — لا تكدّس البطاقات أو المؤثرات اللامعة."
+        "warning": "الفراغ جزء من التصميم — لا تكدّس البطاقات أو المؤثرات اللامعة.",
+        "whenToUseEn": "Mindfulness apps, ceramic & craft stores, calm journaling tools, and slow hospitality sites."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Japanese Wabi-Sabi Paper (#55)\nPalette: bg #F4F0E8, surface #FAF7F2, ink #1C1917, accent #8A5A44, border #D6CFC2.\nGeometry: soft 6px corners, generous negative space, ultra-quiet 1px dividers.\nTypography: Refined calm hierarchy, relaxed line-height (1.75).\nBest for: wellness, slow commerce, journaling apps, ceramic & craft studios."
+      "skillPrompt": "Design System Skill — Japanese Wabi-Sabi Paper (#55)\nPalette: bg #F4F0E8, surface #FAF7F2, ink #1C1917, accent #8A5A44, border #D6CFC2.\nGeometry: soft 6px corners, generous negative space, ultra-quiet 1px dividers.\nTypography: Refined calm hierarchy, relaxed line-height (1.75).\nBest for: wellness, slow commerce, journaling apps, ceramic & craft studios.",
+      "essenceEn": "Serene rice-paper beige, sumi charcoal ink, muted cedar accents, and generous contemplative whitespace."
     },
     {
       "num": "56",
@@ -2749,10 +2859,12 @@
       "guide": {
         "whenToUse": "حملات إطلاق المنتجات، المؤتمرات، صفحات الهبوط الجريئة، ومعارض التصميم والهوية البصرية.",
         "strengths": "أثر بصري مباشر وقوة تسويقية عالية في أول 3 ثوانٍ.",
-        "warning": "خصّص الأحجام الضخمة للعناوين فقط وحافظ على نظافة النصوص الفرعية."
+        "warning": "خصّص الأحجام الضخمة للعناوين فقط وحافظ على نظافة النصوص الفرعية.",
+        "whenToUseEn": "Product launch campaigns, conferences, bold landing pages, and digital exhibition posters."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Kinetic Typographic Poster (#56)\nPalette: bg #FFFFFF, surface #F4F4F5, ink #09090B, accent #E11D48, border #09090B.\nGeometry: 0px sharp corners, bold 2px horizontal/vertical grid rules, tight display tracking.\nTypography: Oversized high-contrast display headings paired with crisp micro labels.\nBest for: campaign landing pages, conferences, bold brand reveals, digital posters."
+      "skillPrompt": "Design System Skill — Kinetic Typographic Poster (#56)\nPalette: bg #FFFFFF, surface #F4F4F5, ink #09090B, accent #E11D48, border #09090B.\nGeometry: 0px sharp corners, bold 2px horizontal/vertical grid rules, tight display tracking.\nTypography: Oversized high-contrast display headings paired with crisp micro labels.\nBest for: campaign landing pages, conferences, bold brand reveals, digital posters.",
+      "essenceEn": "High-contrast stark poster aesthetic driven by oversized display type and sharp vertical/horizontal rules."
     },
     {
       "num": "57",
@@ -2798,10 +2910,12 @@
       "guide": {
         "whenToUse": "منصات الموسيقى والصوت، الموضة الرقمية، تطبيقات الترفيه الشبابية، ومواقع الإطلاق التفاعلية.",
         "strengths": "مظهر مصقول ولافت يعيد جماليات الألفية بمعالجة عصرية نظيفة.",
-        "warning": "تحكم في عدد الأسطح العاكسة حتى لا تفقد وضوح النصوص."
+        "warning": "تحكم في عدد الأسطح العاكسة حتى لا تفقد وضوح النصوص.",
+        "whenToUseEn": "Music platforms, digital fashion drops, interactive promos, and youth entertainment apps."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Liquid Chrome Y2K (#57)\nPalette: bg #0D0B26, surface #17143A, ink #F1F5F9, accent #C084FC, chrome highlight #E2E8F0.\nGeometry: glossy pill badges & controls, crisp metallic top-edge highlights, deep indigo void.\nTypography: Futuristic display sans + crisp monospace pills.\nBest for: music apps, digital fashion, creative drops, interactive promo sites."
+      "skillPrompt": "Design System Skill — Liquid Chrome Y2K (#57)\nPalette: bg #0D0B26, surface #17143A, ink #F1F5F9, accent #C084FC, chrome highlight #E2E8F0.\nGeometry: glossy pill badges & controls, crisp metallic top-edge highlights, deep indigo void.\nTypography: Futuristic display sans + crisp monospace pills.\nBest for: music apps, digital fashion, creative drops, interactive promo sites.",
+      "essenceEn": "Metallic liquid-chrome highlights over a deep indigo void with glossy pill accents and futuristic sheen."
     },
     {
       "num": "58",
@@ -2847,10 +2961,12 @@
       "guide": {
         "whenToUse": "مشغّلات البودكاست والصوت، استوديوهات التحرير والمونتاج، أدوات المبدعين، وأجهزة التحكم.",
         "strengths": "إحساس ميكانيكي موثوق وممتع عند الضغط على كل زر أو تبديل حالة.",
-        "warning": "اجعل الأزرار ذات سماكة وحواف واضحة مع مؤشر تشغيل مضيء واحد."
+        "warning": "اجعل الأزرار ذات سماكة وحواف واضحة مع مؤشر تشغيل مضيء واحد.",
+        "whenToUseEn": "Podcast & audio players, editing studios, synth/MIDI tools, and hardware control decks."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Retro-Futuristic Cassette Deck (#58)\nPalette: bg #2B3038, surface #373D47, ink #F3F4F6, accent #EA580C, border #525B69.\nGeometry: 4px tactile square buttons, recessed meter slots, crisp bevel edge highlights.\nTypography: Technical monospace counters + bold clean Arabic/English labels.\nBest for: audio players, podcast tools, synth/MIDI UIs, hardware control panels."
+      "skillPrompt": "Design System Skill — Retro-Futuristic Cassette Deck (#58)\nPalette: bg #2B3038, surface #373D47, ink #F3F4F6, accent #EA580C, border #525B69.\nGeometry: 4px tactile square buttons, recessed meter slots, crisp bevel edge highlights.\nTypography: Technical monospace counters + bold clean Arabic/English labels.\nBest for: audio players, podcast tools, synth/MIDI UIs, hardware control panels.",
+      "essenceEn": "Brushed slate chassis, tactile square transport buttons, warm analog orange indicators, and VU meters."
     },
     {
       "num": "59",
@@ -2896,10 +3012,12 @@
       "guide": {
         "whenToUse": "المجلات الإخبارية، منصات المقالات الطويلة، التقارير الاقتصادية، والمنشورات الفكرية الرصينة.",
         "strengths": "أعلى درجات الموثوقية والوضوح التحريري بدون أي تشتيت لوني.",
-        "warning": "اعتمد على تباين الأوزان والأحجام والفواصل لبناء التسلسل البصري."
+        "warning": "اعتمد على تباين الأوزان والأحجام والفواصل لبناء التسلسل البصري.",
+        "whenToUseEn": "Newsrooms, long-form essays, economic reports, editorial journals, and policy publications."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Monochrome Newspaper Editorial (#59)\nPalette: bg #F7F5F0, surface #FFFEFB, ink #0A0A0A, secondary #404040, border #1F1F1F (zero accent hue).\nGeometry: 0px radius, strict multi-column hairline rules, bold double-rule header dividers.\nTypography: Classic bold Serif headlines + readable crisp body copy.\nBest for: newsrooms, essays, long-form publications, policy & research reports."
+      "skillPrompt": "Design System Skill — Monochrome Newspaper Editorial (#59)\nPalette: bg #F7F5F0, surface #FFFEFB, ink #0A0A0A, secondary #404040, border #1F1F1F (zero accent hue).\nGeometry: 0px radius, strict multi-column hairline rules, bold double-rule header dividers.\nTypography: Classic bold Serif headlines + readable crisp body copy.\nBest for: newsrooms, essays, long-form publications, policy & research reports.",
+      "essenceEn": "Pure newsprint off-white and jet-black ink in a strict multi-column hairline layout with zero accent color."
     },
     {
       "num": "60",
@@ -2945,10 +3063,12 @@
       "guide": {
         "whenToUse": "لوحات البيانات الليلية، أدوات الذكاء الاصطناعي والتحليلات، منصات التداول، وتطبيقات المراقبة الحية.",
         "strengths": "مريح جداً للعين ليلاً مع إبراز فوري للنقاط المهمة بتوهج حيوي خفيف.",
-        "warning": "اجعل التوهج دقيقاً ومحصوراً في العناصر النشطة فقط."
+        "warning": "اجعل التوهج دقيقاً ومحصوراً في العناصر النشطة فقط.",
+        "whenToUseEn": "Night-mode analytics, AI telemetry dashboards, real-time monitoring, and developer consoles."
       },
       "locked": false,
-      "skillPrompt": "Design System Skill — Bio-Luminescent Deep Sea (#60)\nPalette: bg #020617, surface #0B1120, ink #E2E8F0, primary glow #06B6D4, secondary glow #7C3AED.\nGeometry: 14px smooth corners, whisper-thin slate borders, restrained cyan/violet micro-glows.\nTypography: Clean night-mode sans + crisp tabular monospace data readouts.\nBest for: night-mode analytics, AI telemetry, real-time data UIs, developer tools."
+      "skillPrompt": "Design System Skill — Bio-Luminescent Deep Sea (#60)\nPalette: bg #020617, surface #0B1120, ink #E2E8F0, primary glow #06B6D4, secondary glow #7C3AED.\nGeometry: 14px smooth corners, whisper-thin slate borders, restrained cyan/violet micro-glows.\nTypography: Clean night-mode sans + crisp tabular monospace data readouts.\nBest for: night-mode analytics, AI telemetry, real-time data UIs, developer tools.",
+      "essenceEn": "Ultra-dark abyssal canvas accented with restrained bioluminescent cyan and violet micro-glows for night UIs."
     }
   ]
 }
