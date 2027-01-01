@@ -173,17 +173,17 @@
       height: 32px;
       padding-inline: 10px;
       border-radius: 999px;
-      background: rgba(245, 185, 113, 0.11);
-      border: 1px solid rgba(245, 185, 113, 0.36);
-      color: var(--amber);
+      background: rgba(56, 242, 214, 0.1);
+      border: 1px solid rgba(56, 242, 214, 0.34);
+      color: var(--cyan);
       font-size: 0.72rem;
       font-weight: 700;
       white-space: nowrap;
       transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease);
     }
     .back-home:hover {
-      background: rgba(245, 185, 113, 0.2);
-      border-color: var(--amber);
+      background: rgba(56, 242, 214, 0.18);
+      border-color: var(--cyan);
       transform: translateY(-1px);
     }
     .back-label { display: none; }
@@ -215,21 +215,28 @@
 
     .seg {
       justify-self: center;
-      display: inline-grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
       padding: 3px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--glass-border-strong);
     }
+    .seg::-webkit-scrollbar { display: none; }
     .seg-btn {
+      flex: 0 0 auto;
       height: 30px;
-      padding-inline: 12px;
+      padding-inline: 11px;
       border: 0;
       border-radius: 9px;
       background: transparent;
       color: var(--ink-soft);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -237,9 +244,26 @@
     }
     .seg-btn:hover { color: var(--ink); }
     .seg-btn.is-active {
-      background: linear-gradient(135deg, var(--amber) 0%, var(--cyan) 100%);
+      background: var(--cyan);
       color: #050608;
-      box-shadow: 0 4px 14px rgba(56, 242, 214, 0.22);
+      box-shadow: 0 4px 14px rgba(56, 242, 214, 0.24);
+    }
+    @media (max-width: 639px) {
+      .topbar {
+        gap: 6px;
+        padding-inline: 8px;
+      }
+      .brand-tag { display: none; }
+      .back-home {
+        min-width: 32px;
+        padding-inline: 8px;
+      }
+      .seg-btn {
+        padding-inline: 9px;
+        font-size: 0.68rem;
+      }
+      .top-icons { gap: 4px; }
+      .icon-btn { padding-inline: 7px; }
     }
 
     .top-icons { display: inline-flex; align-items: center; gap: 6px; }
@@ -272,12 +296,12 @@
       background: rgba(56, 242, 214, 0.14);
     }
     .icon-btn.primary {
-      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-hot) 100%);
+      background: var(--cyan);
       color: #050608;
       border-color: transparent;
     }
     .icon-btn.primary:hover {
-      box-shadow: 0 6px 18px rgba(245, 185, 113, 0.35);
+      box-shadow: 0 6px 18px rgba(56, 242, 214, 0.3);
       color: #050608;
     }
     .icon-btn.hide-xs { display: none; }
@@ -363,7 +387,7 @@
     .hud-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
     .hud-btn.is-active { background: rgba(56, 242, 214, 0.18); color: var(--cyan); }
     .hud-btn.accent {
-      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-hot) 100%);
+      background: var(--cyan);
       color: #050608;
     }
     .hud-btn.accent:hover { filter: brightness(1.06); color: #050608; }
@@ -451,7 +475,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .mode-pill.is-active { background: var(--amber); color: #050608; }
+    .mode-pill.is-active { background: var(--cyan); color: #050608; }
 
     .preview-card {
       width: 100%;
@@ -520,7 +544,7 @@
       height: 25px; padding-inline: 9px; border: 0; border-radius: 6px; background: transparent;
       color: var(--ink-soft); font-size: 0.66rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .exp-tab.is-active { background: var(--amber); color: #050608; }
+    .exp-tab.is-active { background: var(--cyan); color: #050608; }
     .stage-code pre {
       margin: 0; flex: 1; overflow: auto; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.62; color: #e6edf8;
       direction: ltr; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere;
@@ -557,9 +581,9 @@
     }
     .preset-chip:hover { border-color: rgba(56, 242, 214, 0.5); color: var(--ink); }
     .preset-chip.is-active {
-      background: linear-gradient(135deg, rgba(245, 185, 113, 0.22), rgba(56, 242, 214, 0.18));
-      color: var(--ink);
-      border-color: rgba(56, 242, 214, 0.6);
+      background: rgba(56, 242, 214, 0.16);
+      color: var(--cyan);
+      border-color: rgba(56, 242, 214, 0.65);
     }
     .chip-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; }
 
@@ -591,32 +615,24 @@
     .mini-act:hover { border-color: var(--amber); color: var(--amber); }
 
     .swatches-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      overflow-x: visible;
       padding-bottom: 2px;
     }
-    .swatches-scroll::-webkit-scrollbar { display: none; }
     .swatches-row {
-      display: flex;
-      gap: 8px;
-      width: max-content;
-      min-width: 100%;
-    }
-    @media (min-width: 960px) {
-      .swatches-scroll { overflow-x: visible; }
-      .swatches-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-      .swatch-btn { min-width: 0; flex: initial; }
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
     }
     .swatch-btn {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      min-width: 68px;
-      flex: 1 0 68px;
-      padding: 8px 5px;
+      gap: 4px;
+      min-width: 0;
+      width: 100%;
+      padding: 8px 4px;
       border-radius: 13px;
       border: 1px solid var(--glass-border);
       background: rgba(255, 255, 255, 0.03);
@@ -690,7 +706,7 @@
     }
     .opt-chip:hover { color: var(--ink); border-color: rgba(56, 242, 214, 0.5); }
     .opt-chip.is-active {
-      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-hot) 100%);
+      background: var(--cyan);
       color: #050608;
       border-color: transparent;
     }
@@ -783,8 +799,8 @@
           <span class="xray-lbl">X-RAY</span>
         </button>
         <button type="button" id="lang-toggle" class="icon-btn mono" title="تبديل اللغة">EN</button>
-        <a href="https://agentry.space/#catalog" class="icon-btn hide-xs mono">50 Styles</a>
-        <a href="https://agentry.space/#observatory" class="icon-btn hide-xs">المرصد ↗</a>
+        <a href="https://agentry.space/#catalog" class="icon-btn hide-xs mono">60 Styles</a>
+        <a href="https://agentry.space/#tools" class="icon-btn hide-xs">الأدوات ↗</a>
       </div>
     </header>
 
@@ -917,8 +933,8 @@
         </div>
 
         <div class="bridge-strip">
-          <span class="bridge-meta" id="bridge-copy"></span>
-          <a href="https://agensi.io/skills/ai-design-atelier-pack-10-anti-slop-ui-systems" target="_blank" rel="noopener" id="bridge-link">$14 ↗</a>
+          <span class="bridge-meta" id="bridge-copy">جميع الهويات الـ 60 مجانية بالكامل</span>
+          <a href="https://agentry.space/#catalog" id="bridge-link">الكتالوج ↗</a>
         </div>
       </aside>
     </main>
@@ -1018,8 +1034,8 @@
           pTitle: 'واجهات بلا قوالب مكررة',
           pBody: 'رموز متوازنة، خصائص منطقية لدعم العربية والإنجليزية، واستجابة مكانية لحظية.',
           pCta: 'ابدأ البناء', pSec: 'معاينة',
-          bridgeCopy: 'تحتاج <strong>10 أنظمة Anti-Slop</strong> كاملة؟',
-          bridgeLink: 'حزمة $14 ↗',
+          bridgeCopy: 'جميع <strong>الهويات الـ 60 مجانية</strong> بالكامل',
+          bridgeLink: 'الكتالوج ↗',
           rtlBridgeCopy: 'جرّب أيضاً مهارة <strong>Tactile Metaphor</strong> المجانية',
           rtlBridgeLink: 'مجاني ↗',
           sample: 'مثال', copyFix: 'نسخ المصلح',
@@ -1042,8 +1058,8 @@
           pTitle: 'Distinct UI, Zero Slop',
           pBody: 'Balanced tokens, logical LTR/RTL properties, and spatial glass motion.',
           pCta: 'Start Building', pSec: 'Preview',
-          bridgeCopy: 'Need all <strong>10 Anti-Slop systems</strong>?',
-          bridgeLink: 'Pack $14 ↗',
+          bridgeCopy: 'All <strong>60 design systems</strong> are 100% free',
+          bridgeLink: 'Catalog ↗',
           rtlBridgeCopy: 'Try our free <strong>Tactile Metaphor</strong> skill',
           rtlBridgeLink: 'Free ↗',
           sample: 'Sample', copyFix: 'Copy Fix',
