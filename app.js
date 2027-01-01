@@ -147,7 +147,7 @@
       status: 'live',
       version: 'v1.0',
       title: 'متجر الأدوات والوكلاء',
-      desc: 'سوق المهارات المفحوصة وحزم الأتمتة وكتالوك الـ 50 نمطاً.',
+      desc: 'سوق المهارات المفحوصة وحزم الأتمتة وكتالوك الـ 60 نمطاً.',
       targetHref: 'https://www.agensi.io/r/AGENTRYSPACE'
     },
     {
@@ -165,7 +165,7 @@
     {
       id: 'ui-ux-catalog-vol1',
       num: '00',
-      title_ar: 'كتالوك الهويات البصرية وأنماط UI/UX — الجزء الأول (50 نمطاً)',
+      title_ar: 'كتالوك الهويات البصرية وأنماط UI/UX — الجزء الأول (60 نمطاً)',
       priceLabel_ar: 'عربي $9 · إنجليزي $15 · برو $19',
       status: 'live',
       featured: true,
@@ -174,7 +174,7 @@
       agensiUrl: 'https://www.agensi.io/r/AGENTRYSPACE',
       samplePdfAr: './assets/catalog/UI-UX-Catalog-Sample-AR.pdf',
       samplePdfEn: './assets/catalog/UI-UX-Catalog-Sample-EN.pdf',
-      description_ar: '50 هوية بصرية كاملة في 52 صفحة + حزمة المطورين (tokens.json، styles.css، Tailwind @theme، و50 مهارة للوكلاء).'
+      description_ar: '60 هوية بصرية كاملة في 52 صفحة + حزمة المطورين (tokens.json، styles.css، Tailwind @theme، و60 مهارة للوكلاء).'
     },
     {
       id: 'tactile-metaphor-spatial-ui-designer',
@@ -227,7 +227,7 @@
     { id: 'skilltrust', label: 'SkillTrust', tag: 'AUDIT', color: '#38f2d6', rx: 0.44, ry: 0.36, tilt: 0.12, phase: 1.50, speed: 0.26 },
     { id: 'scanzero', label: 'ScanZero', tag: 'SEC', color: '#ff7b54', rx: 0.43, ry: 0.34, tilt: 0.16, phase: 2.76, speed: 0.26 },
     { id: 'agentry-lab', label: 'Agentry Lab', tag: 'LIVE', color: '#34d399', rx: 0.41, ry: 0.36, tilt: -0.12, phase: 4.02, speed: 0.26 },
-    { id: 'ui-ux-catalog-vol1', label: 'Catalog 50', tag: 'VOL.1', color: '#f5b971', rx: 0.43, ry: 0.35, tilt: 0.10, phase: 5.28, speed: 0.26 }
+    { id: 'ui-ux-catalog-vol1', label: 'Catalog 60', tag: 'VOL.1', color: '#f5b971', rx: 0.43, ry: 0.35, tilt: 0.10, phase: 5.28, speed: 0.26 }
   ];
 
   let storeProducts = FALLBACK_PRODUCTS.slice();
@@ -338,7 +338,7 @@
         { label: 'الحالة', value: p.status === 'live' ? 'متاح الآن' : 'قريباً' }
       ],
       command: p.num === '00'
-        ? '# UI/UX Design Systems Catalog Vol.1 (50 Styles)\n# Samples: ./assets/catalog/UI-UX-Catalog-Sample-AR.pdf'
+        ? '# UI/UX Design Systems Catalog Vol.1 (60 Styles)\n# Samples: ./assets/catalog/UI-UX-Catalog-Sample-AR.pdf'
         : `agensi install ${p.id}`,
       primaryUrl: p.agensiUrl || 'https://www.agensi.io/r/AGENTRYSPACE',
       primaryLabel: p.status === 'live' ? 'احصل على المهارة على Agensi ↗' : 'معاينة على Agensi ↗',
@@ -601,7 +601,7 @@
     const scene = document.getElementById('orbitScene');
     const coreSubEl = document.getElementById('coreStatusSub');
     if (!container || !scene) return;
-    const defaultCoreLabel = () => (currentLang === 'en' ? '50 FREE STYLES' : '50 FREE STYLES');
+    const defaultCoreLabel = () => (currentLang === 'en' ? '60 FREE STYLES' : '60 FREE STYLES');
 
     container.innerHTML = ORBIT_SATELLITES.map((s) => `
       <button type="button" class="orbit-sat" data-inspect="${escapeHtml(s.id)}" data-sat-meta="${escapeHtml(s.label.toUpperCase())} // ${escapeHtml(s.tag)}" data-cursor="INSPECT ${escapeHtml(s.label.toUpperCase())}" style="--sat-color:${s.color}">
@@ -1642,8 +1642,8 @@
     }
     if (valuePropTextEl) {
       valuePropTextEl.textContent = isEn
-        ? 'Interactive Visual Systems Catalog — 50 Free Styles'
-        : 'الكتالوج التفاعلي للأنظمة البصرية — 50 نمط مجاني';
+        ? 'Interactive Visual Systems Catalog — 60 Free Styles'
+        : 'الكتالوج التفاعلي للأنظمة البصرية — 60 نمط مجاني';
       valuePropTextEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
     }
     if (catSearchEl) {
@@ -1788,7 +1788,7 @@
 
   async function loadExternalData() {
     try {
-      const res = await fetch('./data/products.json?v=12', { cache: 'no-store' });
+      const res = await fetch('./data/products.json?v=15', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
@@ -1799,7 +1799,7 @@
     } catch (_) {}
 
     try {
-      const res = await fetch('./data/catalog.json?v=12', { cache: 'no-store' });
+      const res = await fetch('./data/catalog.json?v=15', { cache: 'no-store' });
       if (res.ok) {
         catalogData = await res.json();
         renderCatalogFamilies();

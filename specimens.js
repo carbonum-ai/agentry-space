@@ -338,6 +338,68 @@
       accent: '#6EE7B7', accent2: '#BAE6FD', border: 'rgba(110,231,183,0.42)', radius: '18px',
       shadow: '0 16px 38px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.32)',
       orbs: ['#10B981', '#0284C7', '#6EE7B7']
+    },
+    '51': {
+      mat: 'mat-paper', tag: 'SWISS HERBARIUM', archetype: 'zen-editorial',
+      stageBg: '#F5F1E6', cardBg: '#FBF8F0', text: '#1F3327', muted: '#526558',
+      accent: '#2D5A3D', accent2: '#8B9D83', border: '#CFC8B4', radius: '2px',
+      shadow: '0 10px 24px rgba(31,51,39,0.08)'
+    },
+    '52': {
+      mat: 'mat-crt', tag: 'AMBER CRT', archetype: 'terminal',
+      stageBg: '#0C0A08', cardBg: '#15110C', text: '#FFB000', muted: '#B87E00',
+      accent: '#FFCC4D', accent2: '#FFB000', border: '#4D3710', radius: '0px',
+      shadow: '0 0 0 1px rgba(255,176,0,0.22), 0 14px 32px rgba(0,0,0,0.65)'
+    },
+    '53': {
+      mat: 'mat-swiss', tag: 'RISOGRAPH ZINE', archetype: 'swiss-grid',
+      stageBg: '#FAF4EA', cardBg: '#FFFBF3', text: '#1E40AF', muted: '#3B5CC7',
+      accent: '#FF4F79', accent2: '#1E40AF', border: '#1E40AF', radius: '4px',
+      shadow: '4px 4px 0 #FF4F79'
+    },
+    '54': {
+      mat: 'mat-blueprint', tag: 'ARCH BLUEPRINT', archetype: 'telemetry',
+      stageBg: '#0B2545', cardBg: '#103159', text: '#F1F5F9', muted: '#93C5FD',
+      accent: '#7DD3FC', accent2: '#93C5FD', border: 'rgba(147,197,253,0.48)', radius: '2px',
+      shadow: '0 12px 28px rgba(2,12,27,0.52), inset 0 0 0 1px rgba(147,197,253,0.18)'
+    },
+    '55': {
+      mat: 'mat-paper', tag: 'WABI-SABI PAPER', archetype: 'zen-editorial',
+      stageBg: '#F4F0E8', cardBg: '#FAF7F2', text: '#1C1917', muted: '#78716C',
+      accent: '#8A5A44', accent2: '#D6CFC2', border: '#D6CFC2', radius: '6px',
+      shadow: '0 10px 26px rgba(28,25,23,0.06)'
+    },
+    '56': {
+      mat: 'mat-kinetic', tag: 'KINETIC POSTER', archetype: 'kinetic-type',
+      stageBg: '#FFFFFF', cardBg: '#F4F4F5', text: '#09090B', muted: '#52525B',
+      accent: '#E11D48', accent2: '#09090B', border: '#09090B', radius: '0px',
+      shadow: '4px 4px 0 #09090B'
+    },
+    '57': {
+      mat: 'mat-hologram', tag: 'LIQUID CHROME Y2K', archetype: 'spatial-media',
+      stageBg: '#0D0B26', cardBg: 'rgba(255,255,255,0.12)', text: '#F1F5F9', muted: '#CBD5E1',
+      accent: '#C084FC', accent2: '#E2E8F0', border: 'rgba(226,232,240,0.46)', radius: '999px',
+      shadow: '0 16px 36px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.45)',
+      orbs: ['#C084FC', '#38BDF8', '#E2E8F0']
+    },
+    '58': {
+      mat: 'mat-industrial', tag: 'CASSETTE DECK', archetype: 'hardware',
+      stageBg: '#2B3038', cardBg: '#373D47', text: '#F3F4F6', muted: '#9CA3AF',
+      accent: '#EA580C', accent2: '#F97316', border: '#525B69', radius: '4px',
+      shadow: '0 12px 26px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)'
+    },
+    '59': {
+      mat: 'mat-magazine', tag: 'MONO NEWSPAPER', archetype: 'magazine',
+      stageBg: '#F7F5F0', cardBg: '#FFFEFB', text: '#0A0A0A', muted: '#404040',
+      accent: '#0A0A0A', accent2: '#404040', border: '#1F1F1F', radius: '0px',
+      shadow: '0 6px 18px rgba(0,0,0,0.08)'
+    },
+    '60': {
+      mat: 'mat-aurora', tag: 'DEEP SEA GLOW', archetype: 'telemetry',
+      stageBg: '#020617', cardBg: 'rgba(11,17,32,0.88)', text: '#E2E8F0', muted: '#94A3B8',
+      accent: '#06B6D4', accent2: '#7C3AED', border: 'rgba(6,182,212,0.34)', radius: '14px',
+      shadow: '0 16px 38px rgba(2,6,23,0.75), 0 0 24px rgba(6,182,212,0.12)',
+      orbs: ['#06B6D4', '#7C3AED']
     }
   };
 

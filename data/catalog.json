@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "updated": "2026-12-31",
-  "totalStyles": 50,
-  "freeCount": 5,
+  "updated": "2027-01-01",
+  "totalStyles": 60,
+  "freeCount": 60,
   "freeIds": [
     "01",
     "13",
@@ -2459,6 +2459,496 @@
         "warning": ""
       },
       "locked": true
+    },
+    {
+      "num": "51",
+      "page": 53,
+      "slug": "51-swiss-botanical-herbarium",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "السويسري النباتي (الأرشيف العشبي)",
+      "nameEn": "Swiss Botanical / Herbarium",
+      "essence": "واجهة أرشيفية هادئة على ورق كريمي معتّق وحبر أخضر طحلبي عميق مع فواصل شعرية دقيقة وترقيم علمي واضح.",
+      "colors": {
+        "bg": "#F5F1E6",
+        "surface": "#FBF8F0",
+        "ink": "#1F3327",
+        "accent": "#2D5A3D",
+        "border": "#CFC8B4"
+      },
+      "swatches": [
+        {
+          "hex": "#F5F1E6",
+          "nameAr": "الخلفية (ورق أرشيفي)"
+        },
+        {
+          "hex": "#FBF8F0",
+          "nameAr": "السطح (كريمي نقي)"
+        },
+        {
+          "hex": "#1F3327",
+          "nameAr": "النص (حبر طحلبي)"
+        },
+        {
+          "hex": "#2D5A3D",
+          "nameAr": "التمييز (نباتي عميق)"
+        },
+        {
+          "hex": "#CFC8B4",
+          "nameAr": "الحدود (فاصل شعري)"
+        }
+      ],
+      "radius": "2px",
+      "fonts": "العربي: IBM Plex Sans Arabic مع Amiri للعناوين. الإنجليزي والأرقام: Instrument Serif أو Cormorant مع JetBrains Mono للفهارس.",
+      "guide": {
+        "whenToUse": "الموسوعات الرقمية، متاجر العطور والمنتجات الطبيعية الفاخرة، المدونات البحثية، وأرشيفات المتاحف.",
+        "strengths": "أناقة تحريرية خالدة وقراءة مريحة للعين لفترات طويلة.",
+        "warning": "تجنّب الألوان الفلورية أو الظلال الثقيلة التي تكسر روح الأرشيف الورقي."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Swiss Botanical / Herbarium (#51)\nPalette: bg #F5F1E6, surface #FBF8F0, ink #1F3327, accent #2D5A3D, border #CFC8B4.\nGeometry: 2px corners, 1px hairline botanical dividers, generous archival margins.\nTypography: Editorial Serif headings + monospace index numbers + clean Arabic body.\nBest for: digital archives, botanical commerce, museum catalogs, research journals."
+    },
+    {
+      "num": "52",
+      "page": 54,
+      "slug": "52-amber-crt-terminal",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "شاشة CRT الكهرمانية",
+      "nameEn": "Amber CRT Terminal",
+      "essence": "واجهة طرفية كلاسيكية حادة من الزجاج المطفأ الأسود وتوهج الفوسفور الكهرماني ضمن شبكة أحادية العرض بلا أي زوايا ناعمة.",
+      "colors": {
+        "bg": "#0C0A08",
+        "surface": "#15110C",
+        "ink": "#FFB000",
+        "accent": "#FFB000",
+        "border": "#4D3710"
+      },
+      "swatches": [
+        {
+          "hex": "#0C0A08",
+          "nameAr": "الخلفية (أوبسيديان مطفي)"
+        },
+        {
+          "hex": "#15110C",
+          "nameAr": "السطح (شاشة داكنة)"
+        },
+        {
+          "hex": "#FFB000",
+          "nameAr": "النص (فوسفور كهرماني)"
+        },
+        {
+          "hex": "#FFCC4D",
+          "nameAr": "التمييز (نبض لامع)"
+        },
+        {
+          "hex": "#4D3710",
+          "nameAr": "الحدود (إطار شبكة)"
+        }
+      ],
+      "radius": "0px",
+      "fonts": "الإنجليزي والأرقام: JetBrains Mono / IBM Plex Mono بأوزان واضحة. العربي: IBM Plex Sans Arabic مع تباعد حاد.",
+      "guide": {
+        "whenToUse": "أدوات سطر الأوامر، مراقبة الخوادم والأنظمة، لوحات الأمن السيبراني، وألعاب الخيال العلمي الهندسية.",
+        "strengths": "تركيز فائق في البيئات المظلمة وتباين واضح ومميز بعيداً عن اللون الأخضر المكرر.",
+        "warning": "استخدمه بمساحات قراءة قصيرة مع تباين مريح وتجنّب الحواف المستديرة."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Amber CRT Terminal (#52)\nPalette: bg #0C0A08, surface #15110C, ink #FFB000, accent #FFCC4D, border #4D3710.\nGeometry: strict 0px radius, crisp monospace alignment, 1px solid borders, zero soft shadows.\nTypography: JetBrains Mono for metrics/UI/commands; crisp Arabic companion.\nBest for: CLI tools, telemetry dashboards, security consoles, retro-tech apps."
+    },
+    {
+      "num": "53",
+      "page": 55,
+      "slug": "53-risograph-duotone-zine",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "مجلة الريزوغراف ثنائية اللون",
+      "nameEn": "Risograph Duotone Zine",
+      "essence": "طاقة الطباعة المطبوعة يدوياً فوق ورق دافئ بتداخل حبر كوبالت جريء ومرجاني فلوري يخلق تبايناً فنياً نابضاً.",
+      "colors": {
+        "bg": "#FAF4EA",
+        "surface": "#FFFBF3",
+        "ink": "#1E40AF",
+        "accent": "#FF4F79",
+        "border": "#1E40AF"
+      },
+      "swatches": [
+        {
+          "hex": "#FAF4EA",
+          "nameAr": "الخلفية (ورق دافئ)"
+        },
+        {
+          "hex": "#FFFBF3",
+          "nameAr": "السطح (طباعة ناعمة)"
+        },
+        {
+          "hex": "#1E40AF",
+          "nameAr": "النص (كوبالت جريء)"
+        },
+        {
+          "hex": "#FF4F79",
+          "nameAr": "التمييز (مرجاني فلوري)"
+        },
+        {
+          "hex": "#38BDF8",
+          "nameAr": "طبقة (حبر شفاف)"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "العربي: Cairo Bold/Black. الإنجليزي: Space Grotesk Bold مع JetBrains Mono لوسوم الأعداد.",
+      "guide": {
+        "whenToUse": "منصات المبدعين، المعارض الفنية، النشرات الثقافية، صفحات الإطلاق الشبابية، والمشاريع الإبداعية.",
+        "strengths": "هوية فورية غير مكررة قابلة للتعرّف خلال أقل من ثانية.",
+        "warning": "التزم بلونَي حبر رئيسيين فقط للمحافظة على روح الريزوغراف الحقيقية."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Risograph Duotone Zine (#53)\nPalette: bg #FAF4EA, surface #FFFBF3, ink #1E40AF, accent #FF4F79, border #1E40AF.\nGeometry: 4px corners, offset hard-shadow accents (3px 3px 0 #FF4F79), print-like layering.\nTypography: Bold expressive headlines + clean editorial body.\nBest for: creative portfolios, indie magazines, cultural events, launch microsites."
+    },
+    {
+      "num": "54",
+      "page": 56,
+      "slug": "54-architectural-blueprint",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "المخطط المعماري الأزرق",
+      "nameEn": "Architectural Blueprint",
+      "essence": "دقة المخططات الهندسية على خلفية كحلية عميقة بخطوط طباشيرية بيضاء وعلامات قياس تقنية وزوايا حادة.",
+      "colors": {
+        "bg": "#0B2545",
+        "surface": "#103159",
+        "ink": "#F1F5F9",
+        "accent": "#7DD3FC",
+        "border": "#93C5FD"
+      },
+      "swatches": [
+        {
+          "hex": "#0B2545",
+          "nameAr": "الخلفية (أزرق مخطط)"
+        },
+        {
+          "hex": "#103159",
+          "nameAr": "السطح (لوحة رسم)"
+        },
+        {
+          "hex": "#F1F5F9",
+          "nameAr": "النص (طباشير أبيض)"
+        },
+        {
+          "hex": "#7DD3FC",
+          "nameAr": "التمييز (خط قياس)"
+        },
+        {
+          "hex": "#93C5FD",
+          "nameAr": "الحدود (شبكة CAD)"
+        }
+      ],
+      "radius": "2px",
+      "fonts": "الإنجليزي والأرقام: JetBrains Mono للأبعاد والإحداثيات. العربي: IBM Plex Sans Arabic الواضح.",
+      "guide": {
+        "whenToUse": "مكاتب الهندسة والعمارة، أدوات الـ CAD والتخطيط، التوثيق المعماري للأنظمة، وعروض البنية التحتية.",
+        "strengths": "يوصل فوراً إحساس الدقة الحسابية والتخطيط المسبق.",
+        "warning": "خفف شفافية الشبكة الخلفية حتى لا تنافس النصوص الأساسية."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Architectural Blueprint (#54)\nPalette: bg #0B2545, surface #103159, ink #F1F5F9, accent #7DD3FC, border rgba(147,197,253,0.45).\nGeometry: 0-2px corners, subtle CAD hairline grid, technical dimension callouts.\nTypography: Monospace dimensions & labels + crisp sans-serif copy.\nBest for: architecture studios, engineering specs, system diagrams, CAD tools."
+    },
+    {
+      "num": "55",
+      "page": 57,
+      "slug": "55-japanese-wabi-sabi-paper",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "ورق وابي سابي الياباني",
+      "nameEn": "Japanese Wabi-Sabi Paper",
+      "essence": "سكينة ورق الأرز البيج الدافئ وحبر السومي الفحمي ولمسة خشب الأرز الهادئة وسط فراغات تنفّس سخية.",
+      "colors": {
+        "bg": "#F4F0E8",
+        "surface": "#FAF7F2",
+        "ink": "#1C1917",
+        "accent": "#8A5A44",
+        "border": "#D6CFC2"
+      },
+      "swatches": [
+        {
+          "hex": "#F4F0E8",
+          "nameAr": "الخلفية (ورق أرز)"
+        },
+        {
+          "hex": "#FAF7F2",
+          "nameAr": "السطح (كتّان فاتح)"
+        },
+        {
+          "hex": "#1C1917",
+          "nameAr": "النص (حبر سومي)"
+        },
+        {
+          "hex": "#8A5A44",
+          "nameAr": "التمييز (أرز دافئ)"
+        },
+        {
+          "hex": "#D6CFC2",
+          "nameAr": "الحدود (طيّة ورق)"
+        }
+      ],
+      "radius": "6px",
+      "fonts": "العربي: IBM Plex Sans Arabic بأوزان خفيفة ومتوازنة. الإنجليزي: Shippori Mincho / Newsreader أو Inter.",
+      "guide": {
+        "whenToUse": "تطبيقات التأمل والكتابة، المتاجر الحرفية والفخارية، الضيافة الهادئة، والمحتوى الثقافي.",
+        "strengths": "شعور عضوي مريح بعيد تماماً عن ضجيج الواجهات الرقمية المعتادة.",
+        "warning": "الفراغ جزء من التصميم — لا تكدّس البطاقات أو المؤثرات اللامعة."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Japanese Wabi-Sabi Paper (#55)\nPalette: bg #F4F0E8, surface #FAF7F2, ink #1C1917, accent #8A5A44, border #D6CFC2.\nGeometry: soft 6px corners, generous negative space, ultra-quiet 1px dividers.\nTypography: Refined calm hierarchy, relaxed line-height (1.75).\nBest for: wellness, slow commerce, journaling apps, ceramic & craft studios."
+    },
+    {
+      "num": "56",
+      "page": 58,
+      "slug": "56-kinetic-typographic-poster",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "ملصق الطباعة الحركية الصارخ",
+      "nameEn": "Kinetic Typographic Poster",
+      "essence": "تكوين ملصق عالي التباين تقوده عناوين ضخمة متلاصقة وخطوط فصل رأسية وأفقية حادة بلا زخرفة زائدة.",
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F5",
+        "ink": "#09090B",
+        "accent": "#E11D48",
+        "border": "#09090B"
+      },
+      "swatches": [
+        {
+          "hex": "#FFFFFF",
+          "nameAr": "الخلفية (أبيض صارخ)"
+        },
+        {
+          "hex": "#F4F4F5",
+          "nameAr": "السطح (رمادي ملصق)"
+        },
+        {
+          "hex": "#09090B",
+          "nameAr": "النص (أسود حاد)"
+        },
+        {
+          "hex": "#E11D48",
+          "nameAr": "التمييز (أحمر صدمة)"
+        },
+        {
+          "hex": "#27272A",
+          "nameAr": "الحدود (مسطرة سوداء)"
+        }
+      ],
+      "radius": "0px",
+      "fonts": "العربي: Cairo Black بأحجام عرض جريئة. الإنجليزي: Space Grotesk / Anton مع JetBrains Mono للفواصل.",
+      "guide": {
+        "whenToUse": "حملات إطلاق المنتجات، المؤتمرات، صفحات الهبوط الجريئة، ومعارض التصميم والهوية البصرية.",
+        "strengths": "أثر بصري مباشر وقوة تسويقية عالية في أول 3 ثوانٍ.",
+        "warning": "خصّص الأحجام الضخمة للعناوين فقط وحافظ على نظافة النصوص الفرعية."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Kinetic Typographic Poster (#56)\nPalette: bg #FFFFFF, surface #F4F4F5, ink #09090B, accent #E11D48, border #09090B.\nGeometry: 0px sharp corners, bold 2px horizontal/vertical grid rules, tight display tracking.\nTypography: Oversized high-contrast display headings paired with crisp micro labels.\nBest for: campaign landing pages, conferences, bold brand reveals, digital posters."
+    },
+    {
+      "num": "57",
+      "page": 59,
+      "slug": "57-liquid-chrome-y2k",
+      "familyId": "bold",
+      "familyAr": "الجرأة والتمرد والتعبير البصري",
+      "familyEn": "Bold, Rebel & Expressive",
+      "nameAr": "الكروم السائل Y2K",
+      "nameEn": "Liquid Chrome Y2K",
+      "essence": "انعكاسات كروم فضية لامعة فوق فراغ نيلي عميق وأزرار كبسولية مصقولة بلمسة مستقبلية خاطفة.",
+      "colors": {
+        "bg": "#0D0B26",
+        "surface": "#17143A",
+        "ink": "#F1F5F9",
+        "accent": "#C084FC",
+        "border": "#CBD5E1"
+      },
+      "swatches": [
+        {
+          "hex": "#0D0B26",
+          "nameAr": "الخلفية (نيلي فضائي)"
+        },
+        {
+          "hex": "#17143A",
+          "nameAr": "السطح (معدني داكن)"
+        },
+        {
+          "hex": "#E2E8F0",
+          "nameAr": "النص (فضي مصقول)"
+        },
+        {
+          "hex": "#C084FC",
+          "nameAr": "التمييز (انعكاس بنفسجي)"
+        },
+        {
+          "hex": "#94A3B8",
+          "nameAr": "الحدود (حافة كروم)"
+        }
+      ],
+      "radius": "999px",
+      "fonts": "العربي: Cairo Bold. الإنجليزي: Space Grotesk / Syne مع JetBrains Mono للوسوم.",
+      "guide": {
+        "whenToUse": "منصات الموسيقى والصوت، الموضة الرقمية، تطبيقات الترفيه الشبابية، ومواقع الإطلاق التفاعلية.",
+        "strengths": "مظهر مصقول ولافت يعيد جماليات الألفية بمعالجة عصرية نظيفة.",
+        "warning": "تحكم في عدد الأسطح العاكسة حتى لا تفقد وضوح النصوص."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Liquid Chrome Y2K (#57)\nPalette: bg #0D0B26, surface #17143A, ink #F1F5F9, accent #C084FC, chrome highlight #E2E8F0.\nGeometry: glossy pill badges & controls, crisp metallic top-edge highlights, deep indigo void.\nTypography: Futuristic display sans + crisp monospace pills.\nBest for: music apps, digital fashion, creative drops, interactive promo sites."
+    },
+    {
+      "num": "58",
+      "page": 60,
+      "slug": "58-retro-futuristic-cassette-deck",
+      "familyId": "materials",
+      "familyAr": "الخامات والواقعية الملموسة",
+      "familyEn": "Tactile & Material Realism",
+      "nameAr": "مسجّل الكاسيت المستقبلي",
+      "nameEn": "Retro-Futuristic Cassette Deck",
+      "essence": "معدن أردوازي مصقول وأزرار مربعة ملموسة مع مؤشرات برتقالية دافئة وعدادات تقنية مستوحاة من أجهزة الصوت الكلاسيكية.",
+      "colors": {
+        "bg": "#2B3038",
+        "surface": "#373D47",
+        "ink": "#F3F4F6",
+        "accent": "#EA580C",
+        "border": "#525B69"
+      },
+      "swatches": [
+        {
+          "hex": "#2B3038",
+          "nameAr": "الخلفية (أردوازي مصقول)"
+        },
+        {
+          "hex": "#373D47",
+          "nameAr": "السطح (هيكل جهاز)"
+        },
+        {
+          "hex": "#F3F4F6",
+          "nameAr": "النص (نقش أبيض)"
+        },
+        {
+          "hex": "#EA580C",
+          "nameAr": "التمييز (مؤشر برتقالي)"
+        },
+        {
+          "hex": "#525B69",
+          "nameAr": "الحدود (حافة زر)"
+        }
+      ],
+      "radius": "4px",
+      "fonts": "الإنجليزي والأرقام: JetBrains Mono لقراءات العدادات. العربي: Cairo / IBM Plex Sans Arabic.",
+      "guide": {
+        "whenToUse": "مشغّلات البودكاست والصوت، استوديوهات التحرير والمونتاج، أدوات المبدعين، وأجهزة التحكم.",
+        "strengths": "إحساس ميكانيكي موثوق وممتع عند الضغط على كل زر أو تبديل حالة.",
+        "warning": "اجعل الأزرار ذات سماكة وحواف واضحة مع مؤشر تشغيل مضيء واحد."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Retro-Futuristic Cassette Deck (#58)\nPalette: bg #2B3038, surface #373D47, ink #F3F4F6, accent #EA580C, border #525B69.\nGeometry: 4px tactile square buttons, recessed meter slots, crisp bevel edge highlights.\nTypography: Technical monospace counters + bold clean Arabic/English labels.\nBest for: audio players, podcast tools, synth/MIDI UIs, hardware control panels."
+    },
+    {
+      "num": "59",
+      "page": 61,
+      "slug": "59-monochrome-newspaper-editorial",
+      "familyId": "swiss",
+      "familyAr": "البساطة والطباعة السويسرية",
+      "familyEn": "Minimalism & Swiss Typography",
+      "nameAr": "الصحيفة التحريرية الأحادية",
+      "nameEn": "Monochrome Newspaper Editorial",
+      "essence": "صرامة ورق الجرائد النقي وأسود الحبر الخالص ضمن أعمدة مفصولة بخطوط شعرية وعناوين Serif جريئة دون أي لون تمييز.",
+      "colors": {
+        "bg": "#F7F5F0",
+        "surface": "#FFFEFB",
+        "ink": "#0A0A0A",
+        "accent": "#0A0A0A",
+        "border": "#1F1F1F"
+      },
+      "swatches": [
+        {
+          "hex": "#F7F5F0",
+          "nameAr": "الخلفية (ورق جرائد)"
+        },
+        {
+          "hex": "#FFFEFB",
+          "nameAr": "السطح (صفحة مطبوعة)"
+        },
+        {
+          "hex": "#0A0A0A",
+          "nameAr": "النص (حبر أسود)"
+        },
+        {
+          "hex": "#404040",
+          "nameAr": "ثانوي (رمادي مطبوع)"
+        },
+        {
+          "hex": "#1F1F1F",
+          "nameAr": "الحدود (فاصل أعمدة)"
+        }
+      ],
+      "radius": "0px",
+      "fonts": "العربي: Amiri للعناوين وIBM Plex Sans Arabic للمتن. الإنجليزي: Playfair Display / Newsreader.",
+      "guide": {
+        "whenToUse": "المجلات الإخبارية، منصات المقالات الطويلة، التقارير الاقتصادية، والمنشورات الفكرية الرصينة.",
+        "strengths": "أعلى درجات الموثوقية والوضوح التحريري بدون أي تشتيت لوني.",
+        "warning": "اعتمد على تباين الأوزان والأحجام والفواصل لبناء التسلسل البصري."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Monochrome Newspaper Editorial (#59)\nPalette: bg #F7F5F0, surface #FFFEFB, ink #0A0A0A, secondary #404040, border #1F1F1F (zero accent hue).\nGeometry: 0px radius, strict multi-column hairline rules, bold double-rule header dividers.\nTypography: Classic bold Serif headlines + readable crisp body copy.\nBest for: newsrooms, essays, long-form publications, policy & research reports."
+    },
+    {
+      "num": "60",
+      "page": 62,
+      "slug": "60-bioluminescent-deep-sea",
+      "familyId": "tech",
+      "familyAr": "التقنية والبيانات والخيال العلمي",
+      "familyEn": "Tech, Data & Sci-Fi",
+      "nameAr": "أعماق البحر الحيوية المضيئة",
+      "nameEn": "Bio-Luminescent Deep Sea",
+      "essence": "هاوية ليلية عميقة تتوهج داخلها إشارات سيانية وبنفسجية حيوية دقيقة مصممة لقراءة البيانات في ساعات الليل المتأخرة.",
+      "colors": {
+        "bg": "#020617",
+        "surface": "#0B1120",
+        "ink": "#E2E8F0",
+        "accent": "#06B6D4",
+        "border": "#1E293B"
+      },
+      "swatches": [
+        {
+          "hex": "#020617",
+          "nameAr": "الخلفية (أعماق المحيط)"
+        },
+        {
+          "hex": "#0B1120",
+          "nameAr": "السطح (لوحة ليلية)"
+        },
+        {
+          "hex": "#E2E8F0",
+          "nameAr": "النص (ضوء قمر)"
+        },
+        {
+          "hex": "#06B6D4",
+          "nameAr": "التمييز (سيان حيوي)"
+        },
+        {
+          "hex": "#7C3AED",
+          "nameAr": "ثانوي (بنفسجي طيفي)"
+        }
+      ],
+      "radius": "14px",
+      "fonts": "العربي: IBM Plex Sans Arabic. الإنجليزي والأرقام: Space Grotesk + JetBrains Mono للرسوم والمؤشرات.",
+      "guide": {
+        "whenToUse": "لوحات البيانات الليلية، أدوات الذكاء الاصطناعي والتحليلات، منصات التداول، وتطبيقات المراقبة الحية.",
+        "strengths": "مريح جداً للعين ليلاً مع إبراز فوري للنقاط المهمة بتوهج حيوي خفيف.",
+        "warning": "اجعل التوهج دقيقاً ومحصوراً في العناصر النشطة فقط."
+      },
+      "locked": false,
+      "skillPrompt": "Design System Skill — Bio-Luminescent Deep Sea (#60)\nPalette: bg #020617, surface #0B1120, ink #E2E8F0, primary glow #06B6D4, secondary glow #7C3AED.\nGeometry: 14px smooth corners, whisper-thin slate borders, restrained cyan/violet micro-glows.\nTypography: Clean night-mode sans + crisp tabular monospace data readouts.\nBest for: night-mode analytics, AI telemetry, real-time data UIs, developer tools."
     }
   ]
 }
