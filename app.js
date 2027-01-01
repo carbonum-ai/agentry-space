@@ -1315,11 +1315,10 @@
 
   function getCommandEntries() {
     const actions = [
-      { title: 'تبديل وضع الأشعة المعمارية (X-Ray Blueprint)', sub: 'إظهار الشبكة ثلاثية الأبعاد والإطارات السيانية', kind: 'ACTION', run: () => toggleXray() },
-      { title: 'تشغيل محاكاة خط الإنتاج الحي', sub: 'ScanZero → SkillTrust → Carbonum → Agentry Lab', kind: 'SIM', run: () => { switchTab('pipeline'); setTimeout(() => window.__runAgentryPipelineSim?.(), 520); } },
+      { title: 'الانتقال إلى الأدوات (Carbonum · SkillTrust · Agensi)', sub: 'عرض البطاقات الثلاث المباشرة', kind: 'TAB', run: () => switchTab('tools') },
       { title: 'فتح مختبر Agentry Lab المجاني', sub: 'مولّد DESIGN.md وفاحص تباين WCAG وكود RTL', kind: 'LINK', run: () => { window.location.href = './lab/'; } },
-      { title: 'تحميل عينة الكتالوك العربية (PDF)', sub: 'UI-UX-Catalog-Sample-AR.pdf', kind: 'PDF', run: () => window.open('./assets/catalog/UI-UX-Catalog-Sample-AR.pdf', '_blank', 'noopener') },
-      { title: 'تصفح متجر مهارات Agentry على Agensi', sub: 'agensi.io/r/AGENTRYSPACE', kind: 'STORE', run: () => window.open('https://www.agensi.io/r/AGENTRYSPACE', '_blank', 'noopener') }
+      { title: 'فتح Carbonum', sub: 'carbonum.space', kind: 'LINK', run: () => window.open('https://carbonum.space', '_blank', 'noopener') },
+      { title: 'تصفح متجر Agensi', sub: 'agensi.io/r/AGENTRYSPACE', kind: 'STORE', run: () => window.open('https://www.agensi.io/r/AGENTRYSPACE', '_blank', 'noopener') }
     ];
 
     const nodes = getAllNodes().map((n) => ({
@@ -1516,7 +1515,7 @@
 
   const tabStageEl = document.getElementById('tabStage');
   const curtainWipeEl = document.getElementById('curtainWipe');
-  const VALID_TABS = ['catalog', 'observatory', 'pipeline', 'pricing'];
+  const VALID_TABS = ['catalog', 'tools'];
   const tabNodes = new Map();
 
   if (tabStageEl) {
@@ -1614,9 +1613,7 @@
 
   function resolveTabFromHash() {
     const h = window.location.hash.replace('#', '').toLowerCase();
-    if (h === 'observatory' || h === 'store' || h === 'index') return 'observatory';
-    if (h === 'pipeline') return 'pipeline';
-    if (h === 'pricing' || h === 'portal' || h === 'access') return 'pricing';
+    if (h === 'tools' || h === 'observatory' || h === 'store' || h === 'index') return 'tools';
     return 'catalog';
   }
 
@@ -1654,8 +1651,8 @@
     }
     if (softDiscoveryTextEl) {
       softDiscoveryTextEl.innerHTML = isEn
-        ? 'This catalog is offered 100% free to explore and copy UI/UX systems directly. If you would like to explore our other tools and services, open <button type="button" class="soft-tab-link" data-switch-tab="observatory">[Observatory]</button> or <button type="button" class="soft-tab-link" data-switch-tab="pipeline">[Pipeline]</button> from the bottom dock.'
-        : 'يُقدَّم هذا الكتالوج كخدمة مجانية بالكامل لاستكشاف أنماط الـ UI/UX ونسخها مباشرة. وإذا أحببت التعرّف على أدواتنا وخدماتنا الأخرى، يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="observatory">[المرصد]</button> أو <button type="button" class="soft-tab-link" data-switch-tab="pipeline">[المسار]</button> من الشريط السفلي.';
+        ? 'All 60 visual systems are 100% free to explore and copy. To browse our tools, open <button type="button" class="soft-tab-link" data-switch-tab="tools">[Tools]</button> or visit <a href="./lab/" class="soft-tab-link">[Lab]</a> from the bottom dock.'
+        : 'جميع الأنماط البصرية الـ 60 مجانية بالكامل للاستكشاف والنسخ المباشر. لاستكشاف أدواتنا يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="tools">[الأدوات]</button> أو زيارة <a href="./lab/" class="soft-tab-link">[المختبر]</a> من الشريط السفلي.';
       softDiscoveryTextEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
     }
 
@@ -1825,10 +1822,6 @@
   initNeuralCanvas();
   bindSpecularAndTilt();
   initOrbitSatellites();
-  initNeuralRouter();
-  renderObservatory();
-  renderSubdomains();
-  initPipelineSimulation();
   initSheetDragToClose();
   mountOnlyTab(resolveTabFromHash());
   loadExternalData();

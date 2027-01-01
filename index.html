@@ -10,11 +10,11 @@
   <meta property="og:title" content="Agentry — 60 Free UI/UX Design Systems" />
   <meta property="og:description" content="Interactive Visual Systems Catalog — 60 Free Styles. Click, preview, and copy Hex, Code, or Agent Skill." />
   <meta property="og:url" content="https://agentry.space" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=17" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=18" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=18" />
 </head>
 <body>
   <a href="#catalog" class="skip-link">تخطّ إلى الكتالوج الرئيسي</a>
@@ -43,11 +43,7 @@
     <main id="tabStage">
 
       <!-- ================================================================
-           TAB 1 (DEFAULT HOME): #catalog — 4 STRICT VERTICAL ZONES
-           1. Hero Hook (Orbital Core + AGENTRY)
-           2. Value-Proposition Subtitle (AR / EN toggle)
-           3. Interactive Catalog Grid (Vol.01 — 60 Free Styles)
-           4. Subtle Soft-Discovery Footer (above Floating Dock)
+           TAB 1 (DEFAULT HOME): #catalog — Orbital Core + 60 Free Styles
            ================================================================ -->
       <div class="tab-view" data-tab-view="catalog" id="view-catalog">
 
@@ -111,7 +107,7 @@
             <!-- Zone 4: Subtle Soft-Discovery Footer (Above the Floating Dock) -->
             <footer class="soft-discovery-footer" id="softDiscoveryFooter">
               <p class="soft-discovery-text" id="softDiscoveryText">
-                يُقدَّم هذا الكتالوج كخدمة مجانية بالكامل لاستكشاف أنماط الـ UI/UX ونسخها مباشرة. وإذا أحببت التعرّف على أدواتنا وخدماتنا الأخرى، يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="observatory">[المرصد]</button> أو <button type="button" class="soft-tab-link" data-switch-tab="pipeline">[المسار]</button> من الشريط السفلي.
+                جميع الأنماط البصرية الـ 60 مجانية بالكامل للاستكشاف والنسخ المباشر. لاستكشاف أدواتنا يمكنك فتح <button type="button" class="soft-tab-link" data-switch-tab="tools">[الأدوات]</button> أو زيارة <a href="./lab/" class="soft-tab-link">[المختبر]</a> من الشريط السفلي.
               </p>
             </footer>
           </div>
@@ -119,319 +115,65 @@
       </div>
 
       <!-- ================================================================
-           TAB 2: #observatory — Carbonum, SkillTrust (carbonum.space), Lab
+           TAB 2: #tools — Clean 3-Card Tools View (Carbonum, SkillTrust, Agensi)
            ================================================================ -->
-      <div class="tab-view" data-tab-view="observatory" id="view-observatory" hidden>
-        <section class="spatial-section tab-section-pad" id="observatory" aria-labelledby="observatoryTitle">
+      <div class="tab-view" data-tab-view="tools" id="view-tools" hidden>
+        <section class="spatial-section tab-section-pad" id="tools" aria-labelledby="toolsTitle">
           <div class="container">
             <div class="sec-head">
               <div>
-                <p class="sec-kicker mono">01 // SPATIAL OBSERVATORY</p>
-                <h2 id="observatoryTitle" class="sec-title">مرصد المشاريع وأدوات الوكلاء</h2>
-                <p class="sec-desc">
-                  Carbonum وSkillTrust وAgentry Lab في شبكة تفاعلية واحدة — انقر على أي بطاقة للفحص الفوري أو النسخ المباشر.
-                </p>
-              </div>
-
-              <!-- Sliding Lens Filter Bar -->
-              <div class="lens-bar glass-panel" id="lensBar" role="tablist" aria-label="تصفية المرصد" data-xray="Z-LAYER // FILTER_LENS">
-                <span class="lens-indicator" id="lensIndicator" aria-hidden="true"></span>
-                <button type="button" class="lens-btn is-active" role="tab" aria-selected="true" data-lens="all" data-cursor="ALL">الكل</button>
-                <button type="button" class="lens-btn" role="tab" aria-selected="false" data-lens="ecosystem" data-cursor="PROJECTS">المنظومة</button>
-                <button type="button" class="lens-btn" role="tab" aria-selected="false" data-lens="ui" data-cursor="DESIGN">واجهات وتصميم</button>
-                <button type="button" class="lens-btn" role="tab" aria-selected="false" data-lens="agents" data-cursor="AGENTS">وكلاء وMCP</button>
-                <button type="button" class="lens-btn" role="tab" aria-selected="false" data-lens="live" data-cursor="LIVE">مباشر الآن</button>
+                <h2 id="toolsTitle" class="sec-title">الأدوات</h2>
+                <p class="sec-desc">أدوات ومنصات منظومة Agentry المباشرة — واضحة ومجانية الوصول.</p>
               </div>
             </div>
 
-            <div class="spatial-bento-grid" id="bentoGrid" aria-live="polite">
-              <!-- Populated dynamically by app.js -->
-            </div>
-
-            <!-- Subdomains Quick Matrix -->
-            <div class="subdomains-strip glass-panel" data-xray="Z-LAYER // SUBDOMAINS_01-05">
-              <div class="sub-strip-head">
-                <span class="mono sub-kicker">SUBDOMAIN MATRIX // 01–05</span>
-                <div class="sub-quick-links">
-                  <a href="./lab/" class="mini-link mono">lab.agentry.space ↗</a>
-                  <a href="https://carbonum.space" target="_blank" rel="noopener" class="mini-link mono">carbonum.space ↗</a>
-                  <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="mini-link mono">agensi.io/r/AGENTRYSPACE ↗</a>
+            <div class="spatial-bento-grid tools-three-grid" id="toolsGrid">
+              <article class="bento-card glass-panel" style="--card-accent:#a78bfa">
+                <div class="bento-top">
+                  <span class="bento-badge mono"><i></i>01</span>
                 </div>
-              </div>
-              <div class="subdomains-grid" id="subdomainsGrid"></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ================================================================
-           TAB 3: #pipeline — Technical Flow Explaining How the Ecosystem Connects
-           ================================================================ -->
-      <div class="tab-view" data-tab-view="pipeline" id="view-pipeline" hidden>
-        <section class="spatial-section tab-section-pad" id="pipeline" aria-labelledby="pipelineTitle">
-          <div class="container">
-            <div class="sec-head">
-              <div>
-                <p class="sec-kicker mono">02 // CONNECTED WORKFLOWS</p>
-                <h2 id="pipelineTitle" class="sec-title">خط إنتاج Agentry المترابط</h2>
-                <p class="sec-desc">
-                  كيف تتكامل محركاتنا الأربعة من الفحص المصدري الصامت حتى التوثيق الأمني والتشغيل السحابي والنشر المباشر.
-                </p>
-              </div>
-
-              <button type="button" class="btn-cyan" id="runSimBtn" data-cursor="SIMULATE">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6,4 20,12 6,20"/>
-                </svg>
-                <span>تشغيل المحاكاة الحية</span>
-              </button>
-            </div>
-
-            <div class="pipeline-stage glass-panel" id="pipelineStage" data-xray="Z-LAYER // CONDUIT_GRAPH">
-              <svg class="conduits-svg" id="conduitsSvg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="conduitGrad" x1="100%" y1="0%" x2="0%" y2="0%">
-                    <stop offset="0%" stop-color="#ff7b54"/>
-                    <stop offset="35%" stop-color="#38f2d6"/>
-                    <stop offset="70%" stop-color="#a78bfa"/>
-                    <stop offset="100%" stop-color="#f5b971"/>
-                  </linearGradient>
-                  <filter id="pulseGlow">
-                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                    <feMerge>
-                      <feMergeNode in="blur"/>
-                      <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                  </filter>
-                </defs>
-                <path class="conduit-base" id="path-0-1" d="M 875 90 C 790 28, 710 152, 625 90"/>
-                <path class="conduit-base" id="path-1-2" d="M 625 90 C 540 28, 460 152, 375 90"/>
-                <path class="conduit-base" id="path-2-3" d="M 375 90 C 290 28, 210 152, 125 90"/>
-                <path class="conduit-pulse" id="pulse-0-1" d="M 875 90 C 790 28, 710 152, 625 90" stroke="url(#conduitGrad)" filter="url(#pulseGlow)"/>
-                <path class="conduit-pulse" id="pulse-1-2" d="M 625 90 C 540 28, 460 152, 375 90" stroke="url(#conduitGrad)" filter="url(#pulseGlow)"/>
-                <path class="conduit-pulse" id="pulse-2-3" d="M 375 90 C 290 28, 210 152, 125 90" stroke="url(#conduitGrad)" filter="url(#pulseGlow)"/>
-              </svg>
-
-              <div class="pipeline-nodes">
-                <article class="pipe-node" data-stage="0" data-inspect="scanzero" data-cursor="STAGE 01">
-                  <div class="pipe-head">
-                    <span class="pipe-num mono" style="--node-accent: var(--coral);">01</span>
-                    <span class="pipe-tag mono">STATIC AUDIT</span>
-                  </div>
-                  <h3 class="pipe-title">ScanZero</h3>
-                  <p class="pipe-desc">تحليل مصدري حتمي يكشف حقن الأوامر وتسريب الأسرار بدون إرسال الكود لأي LLM.</p>
-                  <span class="pipe-metric mono">0ms LLM · ZERO LEAK</span>
-                </article>
-
-                <article class="pipe-node" data-stage="1" data-inspect="skilltrust" data-cursor="STAGE 02">
-                  <div class="pipe-head">
-                    <span class="pipe-num mono" style="--node-accent: var(--cyan);">02</span>
-                    <span class="pipe-tag mono">SHA-256 PIN</span>
-                  </div>
-                  <h3 class="pipe-title">SkillTrust</h3>
-                  <p class="pipe-desc">توقيع بصمة الحزمة، منح درجة أمان شفافة (Grade A)، ومراقبة التلاعب عبر رادار Rug-Pull.</p>
-                  <span class="pipe-metric mono">SCORE 95/100 · GRADE A</span>
-                </article>
-
-                <article class="pipe-node" data-stage="2" data-inspect="carbonum" data-cursor="STAGE 03">
-                  <div class="pipe-head">
-                    <span class="pipe-num mono" style="--node-accent: var(--violet);">03</span>
-                    <span class="pipe-tag mono">ACP + MCP</span>
-                  </div>
-                  <h3 class="pipe-title">Carbonum</h3>
-                  <p class="pipe-desc">تشغيل الوكيل في بيئة سحابية معزولة مع متصفح حي وتدخل بشري فوري وحواجز Safe Loop.</p>
-                  <span class="pipe-metric mono">SANDBOX · LIVE CDP</span>
-                </article>
-
-                <article class="pipe-node" data-stage="3" data-inspect="agentry-lab" data-cursor="STAGE 04">
-                  <div class="pipe-head">
-                    <span class="pipe-num mono" style="--node-accent: var(--amber);">04</span>
-                    <span class="pipe-tag mono">DESIGN &amp; SHIP</span>
-                  </div>
-                  <h3 class="pipe-title">Agentry Lab &amp; Store</h3>
-                  <p class="pipe-desc">توليد أنظمة DESIGN.md وفحص RTL ثم النشر السريع على Cloudflare Edge ومتجر Agensi.</p>
-                  <span class="pipe-metric mono">EDGE DEPLOY · LIVE</span>
-                </article>
-              </div>
-
-              <div class="pipe-terminal mono" id="pipeTerminal" aria-live="polite">
-                <div class="term-bar">
-                  <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="term-title">agentry-pipeline://telemetry.stream</span>
-                  <span class="term-state" id="termState">IDLE</span>
-                </div>
-                <div class="term-body" id="termBody">
-                  <div class="term-line"><span class="t-dim">[READY]</span> اضغط «تشغيل المحاكاة الحية» لتمرير نبضة الفحص والتشغيل عبر العقد الأربع.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ================================================================
-           TAB 4: #pricing — Tiers, ZainCash, USDT (BEP20), and Agensi Store
-           ================================================================ -->
-      <div class="tab-view" data-tab-view="pricing" id="view-pricing" hidden>
-        <section class="spatial-section portal-section tab-section-pad" id="pricing" aria-labelledby="portalTitle">
-          <div class="container">
-            <div class="sec-head">
-              <div>
-                <p class="sec-kicker mono">03 // ACCESS &amp; DIRECT PAYMENT</p>
-                <h2 id="portalTitle" class="sec-title">الاشتراك والدفع المباشر</h2>
-                <p class="sec-desc">
-                  الكتالوج التفاعلي مجاني بالكامل للاستكشاف والنسخ. وللحصول على النسخة المطبوعة (PDF) أو الحزم المتقدمة وخدمات الوكلاء يمكنك الطلب عبر الدفع المحلي في العراق، USDT (BEP20)، أو متجر Agensi مباشرةً.
-                </p>
-              </div>
-              <div class="portal-head-pills">
-                <a href="mailto:pay@agentry.space?subject=Agentry%20Activation" class="btn-cyan mono" dir="ltr">pay@agentry.space ↗</a>
-              </div>
-            </div>
-
-            <!-- Pricing / Access Tiers -->
-            <div class="tiers-grid">
-              <article class="tier-card glass-panel" data-xray="Z-LAYER // FREE_TIER">
-                <div class="tier-top">
-                  <span class="tier-badge mono">FREE ACCESS</span>
-                  <strong class="tier-price mono" dir="ltr">$0</strong>
-                </div>
-                <h3 class="tier-title">الباقة المجانية المفتوحة</h3>
-                <p class="tier-sub">الكتالوج الكامل والأدوات المفتوحة للبدء الفوري بدون بطاقة دفع أو تسجيل دخول.</p>
-                <ul class="tier-list">
-                  <li><strong>60 نمطاً كاملاً</strong> مفتوحة بالكامل للمعاينة ونسخ الألوان و<code>CSS Tokens</code> و<code>Agent Skill</code>.</li>
-                  <li>الوصول الكامل والمجاني إلى <strong>Agentry Lab</strong> لتوليد <code>DESIGN.md</code> وفحص <code>RTL</code>.</li>
-                  <li>استخدام أدوات <strong>ScanZero</strong> وبوابة تدقيق <strong>SkillTrust</strong> على <code>carbonum.space</code>.</li>
-                </ul>
-                <div class="tier-actions">
-                  <button type="button" class="btn-glass" data-switch-tab="catalog">تصفح الأنماط المجانية</button>
-                  <a href="./lab/" class="btn-cyan">افتح المختبر ↗</a>
+                <h3 class="bento-title">Carbonum</h3>
+                <p class="bento-desc">بيئة عمل سحابية وتطبيق Android لتشغيل وكلاء البرمجة وإدارتهم بسهولة.</p>
+                <div class="bento-foot">
+                  <a href="https://carbonum.space" target="_blank" rel="noopener" class="btn-amber">فتح Carbonum ↗</a>
                 </div>
               </article>
 
-              <article class="tier-card tier-card-pro glass-panel" data-xray="Z-LAYER // CATALOG_PRO_PACK">
-                <div class="tier-top">
-                  <span class="tier-badge tier-badge-pro mono">PDF EDITIONS &amp; BUNDLES</span>
-                  <strong class="tier-price mono text-amber" dir="ltr">$9 – $19</strong>
+              <article class="bento-card glass-panel" style="--card-accent:#38f2d6">
+                <div class="bento-top">
+                  <span class="bento-badge mono"><i></i>02</span>
                 </div>
-                <h3 class="tier-title">حزمة الكتالوك المطبوعة (52 صفحة)</h3>
-                <p class="tier-sub">نسخ PDF جاهزة للقراءة والمشاركة مع ملفات <code>tokens.json</code> و<code>Tailwind @theme</code> و60 مهارة منظّمة.</p>
-                <div class="tier-options">
-                  <div class="tier-opt-row">
-                    <span>النسخة العربية (52 صفحة RTL)</span>
-                    <strong class="mono" dir="ltr">$9</strong>
-                  </div>
-                  <div class="tier-opt-row">
-                    <span>النسخة الإنجليزية (52 صفحة LTR)</span>
-                    <strong class="mono" dir="ltr">$15</strong>
-                  </div>
-                  <div class="tier-opt-row is-featured">
-                    <span><strong>حزمة Pro الكاملة</strong> (AR+EN + <code>tokens.json</code> + <code>styles.css</code> + <code>Tailwind @theme</code> + 60 مهارة)</span>
-                    <strong class="mono text-amber" dir="ltr">$19</strong>
-                  </div>
-                </div>
-                <div class="tier-actions">
-                  <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber">طلب فوري عبر Agensi ↗</a>
-                  <a href="./assets/catalog/UI-UX-Catalog-Sample-AR.pdf" target="_blank" rel="noopener" class="btn-glass mono">عينة PDF ↓</a>
-                </div>
-              </article>
-            </div>
-
-            <!-- Approved Direct Payment Channels -->
-            <div class="pay-grid">
-              <article class="pay-card glass-panel" data-xray="Z-LAYER // ZAINCASH_IQ">
-                <div class="pay-head">
-                  <span class="pay-tag mono" style="--pay-accent: var(--emerald);">تحويل محلي — العراق</span>
-                  <span class="pay-net mono">ZAINCASH IQ</span>
-                </div>
-                <h3 class="pay-title">زين كاش العراق (ZainCash)</h3>
-                <p class="pay-desc">تحويل سريع ومباشر من داخل العراق بدون عمولات دولية.</p>
-                <div class="pay-value-box">
-                  <code class="mono pay-code" dir="ltr">07831707212</code>
-                  <button type="button" class="pay-copy-btn" data-copy-value="07831707212" data-copy-label="تم نسخ رقم زين كاش: 07831707212">نسخ الرقم</button>
+                <h3 class="bento-title">SkillTrust</h3>
+                <p class="bento-desc">تدقيق أمني سريع لمهارات الوكلاء للتأكد من سلامتها قبل التشغيل.</p>
+                <div class="bento-foot">
+                  <a href="https://carbonum.space" target="_blank" rel="noopener" class="btn-cyan">فتح SkillTrust ↗</a>
                 </div>
               </article>
 
-              <article class="pay-card glass-panel" data-xray="Z-LAYER // USDT_BEP20">
-                <div class="pay-head">
-                  <span class="pay-tag mono" style="--pay-accent: var(--amber);">BNB Smart Chain فقط</span>
-                  <span class="pay-net mono">USDT · BEP20</span>
+              <article class="bento-card glass-panel" style="--card-accent:#f5b971">
+                <div class="bento-top">
+                  <span class="bento-badge mono"><i></i>03</span>
                 </div>
-                <h3 class="pay-title">تحويل رقمي USDT (BEP20)</h3>
-                <p class="pay-desc">أرسل قيمة الحزمة عبر شبكة <strong>BEP20</strong> حصراً إلى المحفظة المعتمدة.</p>
-                <div class="pay-value-box">
-                  <code class="mono pay-code pay-addr" dir="ltr">0x277F66F721005d9fEBF2a439098ECD5B3fdF89b3</code>
-                  <button type="button" class="pay-copy-btn" data-copy-value="0x277F66F721005d9fEBF2a439098ECD5B3fdF89b3" data-copy-label="تم نسخ عنوان محفظة USDT (BEP20) ✓">نسخ العنوان</button>
+                <h3 class="bento-title">Agensi</h3>
+                <p class="bento-desc">المتجر الرسمي لاكتشاف وتحميل المهارات الجاهزة لوكلاء الذكاء الاصطناعي.</p>
+                <div class="bento-foot">
+                  <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-glass">فتح متجر Agensi ↗</a>
                 </div>
               </article>
-
-              <article class="pay-card glass-panel" data-xray="Z-LAYER // AGENSI_STORE">
-                <div class="pay-head">
-                  <span class="pay-tag mono" style="--pay-accent: var(--cyan);">دفع دولي وتفعيل فوري</span>
-                  <span class="pay-net mono">AGENSI.IO</span>
-                </div>
-                <h3 class="pay-title">متجر Agensi الرسمي</h3>
-                <p class="pay-desc">اطلب حزمة الكتالوك ومهارات Agentry المفحوصة مباشرةً بتسليم تلقائي.</p>
-                <div class="pay-value-box pay-value-link">
-                  <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="btn-amber" style="width:100%;min-height:44px;">افتح متجر Agensi الرسمي ↗</a>
-                </div>
-              </article>
-            </div>
-
-            <!-- 3-Step Fast Manual Activation + Official Email Box -->
-            <div class="activation-box glass-panel" data-xray="Z-LAYER // FAST_ACTIVATION">
-              <div class="act-steps">
-                <div class="act-step">
-                  <span class="act-num mono">01</span>
-                  <div>
-                    <strong>اختر الحزمة وحوّل</strong>
-                    <p>حوّل قيمة الحزمة عبر <strong>ZainCash</strong> أو <strong>USDT (BEP20)</strong>، أو اطلب مباشرة من <strong>Agensi</strong>.</p>
-                  </div>
-                </div>
-                <div class="act-step">
-                  <span class="act-num mono">02</span>
-                  <div>
-                    <strong>أرسل إيصال التحويل</strong>
-                    <p>أرسل لقطة شاشة أو رقم العملية (<span class="mono">TxID / Hash</span>) إلى <code class="mono">pay@agentry.space</code> مع اسم الحزمة.</p>
-                  </div>
-                </div>
-                <div class="act-step">
-                  <span class="act-num mono">03</span>
-                  <div>
-                    <strong>استلام التفعيل الفوري</strong>
-                    <p>يتم إرسال رابط التحميل الكامل وكود التفعيل مباشرةً إلى بريدك الإلكتروني.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="official-mail-bar">
-                <div class="mail-copy">
-                  <span class="mail-kicker mono">OFFICIAL ACTIVATION DESK · CF EMAIL ROUTING</span>
-                  <strong class="mail-heading">راسلنا للتفعيل أو الاستفسار أو إرسال إيصال الدفع</strong>
-                </div>
-                <div class="mail-actions">
-                  <code class="mail-addr mono" dir="ltr">pay@agentry.space</code>
-                  <button type="button" class="btn-glass" style="min-height:44px;padding:8px 14px;" data-copy-value="pay@agentry.space" data-copy-label="تم نسخ البريد الرسمي: pay@agentry.space">نسخ البريد</button>
-                  <a href="mailto:pay@agentry.space?subject=Agentry%20Activation%20Receipt&amp;body=Package%3A%20Catalog%20Vol.01%20Pro%20(%2419)%0APayment%20Method%3A%20ZainCash%20%2F%20USDT%20BEP20%0ATxID%20%2F%20Receipt%3A%20" class="btn-amber" style="min-height:44px;padding:8px 16px;">إرسال الإيصال ↗</a>
-                </div>
-              </div>
             </div>
 
             <footer class="spatial-footer">
               <div class="foot-brand">
                 <span class="mono foot-logo">AGENTRY.space</span>
                 <span class="foot-sep">·</span>
-                <span class="mono foot-copy">© <span id="year">2026</span> AI Spatial Ecosystem</span>
+                <span class="mono foot-copy">© <span id="year">2027</span> AI Spatial Ecosystem</span>
               </div>
               <div class="foot-links">
-                <button type="button" class="foot-tab-btn" data-switch-tab="catalog">الكتالوك</button>
-                <button type="button" class="foot-tab-btn" data-switch-tab="observatory">المرصد</button>
-                <button type="button" class="foot-tab-btn" data-switch-tab="pipeline">المسار</button>
-                <button type="button" class="foot-tab-btn" data-switch-tab="pricing">الاشتراك والدفع</button>
-                <a href="./lab/" class="mono">Lab</a>
+                <button type="button" class="foot-tab-btn" data-switch-tab="catalog">الكتالوج</button>
+                <a href="./lab/">المختبر</a>
+                <button type="button" class="foot-tab-btn" data-switch-tab="tools">الأدوات</button>
                 <a href="https://carbonum.space" target="_blank" rel="noopener" class="mono">Carbonum</a>
-                <a href="https://carbonum.space" target="_blank" rel="noopener" class="mono">SkillTrust</a>
                 <a href="https://www.agensi.io/r/AGENTRYSPACE" target="_blank" rel="noopener" class="mono">Agensi ↗</a>
-                <a href="https://github.com/carbonum-ai/agentry-space" target="_blank" rel="noopener noreferrer" class="mono">GitHub</a>
               </div>
             </footer>
           </div>
@@ -441,59 +183,32 @@
     </main>
   </div>
 
-  <!-- Floating Bottom Spatial Dock (4 Tab Routes + Quick Tools) -->
+  <!-- Floating Bottom Spatial Dock (3 Balanced Centered Tabs: Catalog, Lab, Tools) -->
   <nav class="spatial-dock" id="spatialDock" aria-label="شريط التنقل السريع">
-    <div class="dock-shell">
-      <button type="button" class="dock-item is-active" data-tab="catalog" data-cursor="60 STYLES" title="الكتالوك">
+    <div class="dock-shell dock-shell-3">
+      <button type="button" class="dock-item is-active" data-tab="catalog" data-cursor="60 STYLES" title="الكتالوج">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M12 2L2 7l10 5 10-5-10-5z"/>
           <path d="M2 17l10 5 10-5"/>
           <path d="M2 12l10 5 10-5"/>
         </svg>
-        <span>الكتالوك</span>
+        <span>الكتالوج</span>
       </button>
-      <button type="button" class="dock-item" data-tab="observatory" data-cursor="OBSERVATORY" title="مرصد المشاريع">
+      <a href="./lab/" class="dock-item" data-cursor="LAB" title="المختبر">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>
+          <path d="M8.5 14h7"/>
+        </svg>
+        <span>المختبر</span>
+      </a>
+      <button type="button" class="dock-item" data-tab="tools" data-cursor="TOOLS" title="الأدوات">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="3" width="8" height="8" rx="2"/>
           <rect x="13" y="3" width="8" height="5" rx="2"/>
           <rect x="13" y="10" width="8" height="11" rx="2"/>
           <rect x="3" y="13" width="8" height="8" rx="2"/>
         </svg>
-        <span>المرصد</span>
-      </button>
-      <button type="button" class="dock-item" data-tab="pipeline" data-cursor="PIPELINE" title="المسار">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="5" cy="12" r="2.5"/>
-          <circle cx="12" cy="6" r="2.5"/>
-          <circle cx="19" cy="12" r="2.5"/>
-          <path d="M7.2 10.6L10 7.8M14 7.8l2.8 2.8"/>
-        </svg>
-        <span>المسار</span>
-      </button>
-      <button type="button" class="dock-item" data-tab="pricing" data-cursor="PRICING" title="الاشتراك والدفع">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <circle cx="12" cy="12" r="4"/>
-        </svg>
-        <span>الدفع</span>
-      </button>
-
-      <span class="dock-divider" aria-hidden="true"></span>
-
-      <button type="button" class="dock-item dock-action" id="dockSearchBtn" data-cursor="CTRL+K" title="بحث سريع (Ctrl+K)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <span class="mono">⌘K</span>
-      </button>
-
-      <button type="button" class="dock-item dock-action" id="dockXrayBtn" aria-pressed="false" data-cursor="X-RAY" title="وضع الأشعة المعمارية">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3"/>
-          <path d="M3 12h18M12 3v18"/>
-        </svg>
-        <span class="mono">X-Ray</span>
+        <span>الأدوات</span>
       </button>
     </div>
   </nav>
@@ -522,13 +237,13 @@
           <path d="M20 20l-3.5-3.5"/>
         </svg>
         <label for="cmdInput" id="cmdHeading" class="sr-only">البحث السريع في Agentry</label>
-        <input type="text" id="cmdInput" class="cmd-input" placeholder="ابحث في الأنماط الـ 60، المشاريع، أو الأوامر..." autocomplete="off" />
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="ابحث في الأنماط الـ 60 أو الأدوات..." autocomplete="off" />
         <kbd class="mono cmd-esc">ESC</kbd>
       </div>
       <div class="cmd-results" id="cmdResults" role="listbox"></div>
       <div class="cmd-foot mono">
         <span>↑↓ للتنقل · Enter للفتح · ESC للإغلاق</span>
-        <span>AGENTRY COMMAND // v3.1</span>
+        <span>AGENTRY COMMAND</span>
       </div>
     </div>
   </div>
@@ -536,7 +251,7 @@
   <!-- Floating Toast -->
   <div id="toast" class="spatial-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./specimens.js?v=17" defer></script>
-  <script src="./app.js?v=17" defer></script>
+  <script src="./specimens.js?v=18" defer></script>
+  <script src="./app.js?v=18" defer></script>
 </body>
 </html>

@@ -4996,3 +4996,53 @@ html[data-mode="xray"] .dock-shell {
 .sp-mst-back.b2 { top: 0; left: 18px; right: 18px; opacity: 0.65; }
 .sp-mst-back.b1 { top: 5px; left: 10px; right: 10px; opacity: 0.85; }
 .sp-mst-front { position: relative; background: #ffffff; border: 1px solid rgba(93,108,138,0.2); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 18px rgba(15,23,42,0.08); display: flex; flex-direction: column; gap: 4px; }
+
+/* ==========================================================================
+   v18 Clean 3-Tab Dock & 3-Card Tools Grid
+   ========================================================================== */
+
+.dock-shell-3 {
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.dock-shell-3 .dock-item {
+  padding-inline: 16px;
+}
+
+.dock-shell-3 .dock-item span {
+  display: inline;
+}
+
+.tools-three-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .tools-three-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.tools-three-grid .bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+}
+
+.tools-three-grid .bento-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tools-three-grid .bento-foot a {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
