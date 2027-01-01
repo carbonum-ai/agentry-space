@@ -239,6 +239,7 @@
   let currentLang = 'ar';
   let activeTab = 'catalog';
   let isTabSwitching = false;
+  let openStyleNum = null;
   let soundEnabled = false;
   let audioCtx = null;
   let toastTimer = null;
@@ -876,6 +877,20 @@
   const catExpandWrapEl = document.getElementById('catExpandWrap');
   const catExpandBtnEl = document.getElementById('catExpandBtn');
 
+  const FAMILY_LABELS = {
+    materials: { ar: 'الخامات والواقعية الملموسة', en: 'Tactile & Material Realism' },
+    swiss: { ar: 'البساطة والخطوط السويسرية', en: 'Minimalism & Swiss Typography' },
+    tech: { ar: 'التقنية والبيانات والخيال العلمي', en: 'Tech, Data & Sci-Fi' },
+    bold: { ar: 'الجرأة والتمرد والتعبير البصري', en: 'Bold, Rebel & Expressive' },
+    sector: { ar: 'الهويات القطاعية والعضوية الحديثة', en: 'Industry & Modern Organic' }
+  };
+
+  function getFamilyLabel(familyId, fallbackAr, fallbackEn, isEn) {
+    const mapped = FAMILY_LABELS[familyId];
+    if (mapped) return isEn ? mapped.en : mapped.ar;
+    return isEn ? (fallbackEn || fallbackAr || '') : (fallbackAr || fallbackEn || '');
+  }
+
   function renderCatalogFamilies() {
     if (!catFamilyBarEl || !catalogData) return;
     const isEn = currentLang === 'en';
@@ -883,7 +898,7 @@
       { id: 'all', label: isEn ? `All (${catalogData.styles.length})` : `الكل (${catalogData.styles.length})` },
       ...catalogData.families.map((f) => ({
         id: f.id,
-        label: isEn ? f.titleEn : f.titleAr
+        label: getFamilyLabel(f.id, f.titleAr, f.titleEn, isEn)
       }))
     ];
     catFamilyBarEl.innerHTML = pills.map((p) => `
@@ -917,7 +932,7 @@
     catGridEl.innerHTML = visible.map((st) => {
       const miniStage = window.AgentrySpecimens ? window.AgentrySpecimens.renderGridMiniPreview(st) : '';
       const displayName = isEn ? st.nameEn : st.nameAr;
-      const categoryTag = isEn ? st.familyEn : st.familyAr;
+      const categoryTag = getFamilyLabel(st.familyId, st.familyAr, st.familyEn, isEn);
       return `
         <button type="button" class="cat-card" data-style-num="${escapeHtml(st.num)}" data-cursor="${escapeHtml(st.nameEn.toUpperCase())}" style="--st-accent:${escapeHtml(st.colors.accent || '#38f2d6')}">
           ${miniStage}
@@ -1063,6 +1078,7 @@
   function closeInspector() {
     if (!inspectorModalEl) return;
     inspectorModalEl.hidden = true;
+    openStyleNum = null;
     syncModalBodyState();
   }
 
@@ -1187,6 +1203,7 @@
     if (!catalogData || !inspectorModalEl) return;
     const st = catalogData.styles.find((x) => x.num === num);
     if (!st) return;
+    openStyleNum = num;
     sfx.click();
 
     const isEn = currentLang === 'en';
@@ -1195,13 +1212,18 @@
       : null;
     const prof = spec?.profile;
 
-    inspKickerEl.textContent = `${isEn ? st.familyEn : st.familyAr} · #${st.num}`;
+    const categoryLabel = getFamilyLabel(st.familyId, st.familyAr, st.familyEn, isEn);
+    inspKickerEl.textContent = `${categoryLabel} · #${st.num}`;
+    inspKickerEl.classList.toggle('mono', isEn);
+    inspKickerEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+
     inspTitleEl.innerHTML = isEn
       ? `${escapeHtml(st.nameEn)}`
-      : `${escapeHtml(st.nameAr)} <span dir="ltr" style="unicode-bidi: isolate; display: inline-block; opacity: 0.72; font-size: 0.85em;">${escapeHtml(st.nameEn)}</span>`;
+      : `${escapeHtml(st.nameAr)}<span dir="ltr" style="display:block;font-size:0.72em;font-weight:500;opacity:0.68;margin-top:2px;unicode-bidi:isolate;">${escapeHtml(st.nameEn)}</span>`;
+    inspTitleEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
 
     const swatchesHtml = (st.swatches || []).slice(0, 5).map((s) => `
-      <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}" aria-label="Copy ${escapeHtml(s.hex)}">
+      <button type="button" class="insp-sw" data-copy-hex="${escapeHtml(s.hex)}" aria-label="${isEn ? 'Copy' : 'نسخ'} ${escapeHtml(s.hex)}">
         <i style="background:${escapeHtml(s.hex)};"></i>
         <span class="mono" dir="ltr">${escapeHtml(s.hex)}</span>
       </button>
@@ -1213,9 +1235,9 @@
 
     inspBodyEl.innerHTML = `
       ${spec ? spec.html : ''}
-      ${shortDesc ? `<p class="insp-desc insp-desc-concise">${escapeHtml(shortDesc)}</p>` : ''}
+      ${shortDesc ? `<p class="insp-desc insp-desc-concise" dir="rtl">${escapeHtml(shortDesc)}</p>` : ''}
       <div class="insp-swatches-block">
-        <div class="insp-sub-label mono">${isEn ? 'COLOR PALETTE — TAP TO COPY HEX' : 'لوحة الألوان — انقر لنسخ كود HEX'}</div>
+        <div class="insp-sub-label${isEn ? ' mono' : ''}" dir="${isEn ? 'ltr' : 'rtl'}">${isEn ? 'COLOR PALETTE — TAP TO COPY HEX' : 'لوحة الألوان — انقر لنسخ الكود'}</div>
         <div class="insp-swatches">${swatchesHtml}</div>
       </div>
       <div class="insp-sticky-actions">
@@ -1223,7 +1245,7 @@
           ${isEn ? 'Copy Agent Skill' : 'نسخ مهارة الوكيل'}
         </button>
         <button type="button" class="btn-glass insp-action-btn" id="inspCopyCssTokens">
-          ${isEn ? 'Copy Code / Tokens' : 'نسخ الكود / Tokens'}
+          ${isEn ? 'Copy Code / Tokens' : 'نسخ الكود / الرموز'}
         </button>
       </div>
     `;
@@ -1235,6 +1257,8 @@
       });
     }
 
+    const copiedBadge = isEn ? 'Copied ✓' : 'تم النسخ ✓';
+
     inspBodyEl.querySelectorAll('[data-copy-hex]').forEach((b) => {
       b.onclick = async () => {
         const hx = b.getAttribute('data-copy-hex');
@@ -1243,7 +1267,7 @@
         sfx.click();
         if (label) {
           if (!label.dataset.origHex) label.dataset.origHex = hx;
-          label.textContent = 'Copied ✓';
+          label.textContent = copiedBadge;
           b.classList.add('is-copied');
           clearTimeout(b._hexTimer);
           b._hexTimer = setTimeout(() => {
@@ -1260,7 +1284,7 @@
       cpPrompt.onclick = async () => {
         await copyTextSafe(skillPrompt);
         sfx.click();
-        setCopyFeedback(cpPrompt, 'Copied ✓');
+        setCopyFeedback(cpPrompt, copiedBadge);
         showToast(isEn ? 'Agent Skill copied ✓' : 'تم نسخ مهارة الوكيل بنجاح ✓');
       };
     }
@@ -1270,8 +1294,8 @@
       cpCss.onclick = async () => {
         await copyTextSafe(cssTokens);
         sfx.click();
-        setCopyFeedback(cpCss, 'Copied ✓');
-        showToast(isEn ? 'Code / Tokens copied ✓' : 'تم نسخ كود CSS Tokens بنجاح ✓');
+        setCopyFeedback(cpCss, copiedBadge);
+        showToast(isEn ? 'Code / Tokens copied ✓' : 'تم نسخ الكود والرموز بنجاح ✓');
       };
     }
 
@@ -1505,7 +1529,7 @@
     const msg = btn.getAttribute('data-copy-label') || `تم النسخ: ${val}`;
     await copyTextSafe(val);
     sfx.click();
-    setCopyFeedback(btn, 'Copied ✓', 1500);
+    setCopyFeedback(btn, currentLang === 'en' ? 'Copied ✓' : 'تم النسخ ✓', 1500);
     showToast(msg);
   });
 
@@ -1658,6 +1682,9 @@
 
     renderCatalogFamilies();
     renderCatalogGrid();
+    if (openStyleNum && !inspectorModalEl.hidden) {
+      openStyleInspector(openStyleNum);
+    }
   }
 
   langToggleBtn?.addEventListener('click', () => {
