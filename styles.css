@@ -4259,3 +4259,624 @@ html[data-mode="xray"] .dock-shell {
     font-size: 0.78rem;
   }
 }
+
+/* ==========================================================================
+   v16 Phase 1 + 2 Unique Specimen Archetypes & Multi-Layered Rotary Knob
+   ========================================================================== */
+
+/* Upgraded Multi-Layered Machined Rotary Knob (#01 Tactile Industrial) */
+.sp-knob {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+    conic-gradient(from 0deg, #4b4944, #2b2926, #5a5751, #2a2825, #4b4944);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(0, 0, 0, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-knob::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 38% 32%, #4a4843 0%, #242320 78%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sp-knob-mark {
+  z-index: 2;
+  width: 3px;
+  height: 12px;
+  top: 7px;
+  border-radius: 2px;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* #18 Monochrome Minimal */
+.sp-mono-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sp-mono-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid #d8d8d8;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sp-mono-switch {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid #111111;
+  border-radius: 2px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sp-mono-switch span {
+  width: 14px;
+  height: 14px;
+  background: #111111;
+  transition: transform 160ms ease;
+}
+
+.sp-mono-switch[aria-checked="true"] {
+  background: #111111;
+}
+
+.sp-mono-switch[aria-checked="true"] span {
+  background: #ffffff;
+  transform: translateX(16px);
+}
+
+/* #21 Blueprint HUD */
+.sp-bp-hud {
+  position: relative;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-bp-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #60a5fa;
+  border-style: solid;
+  border-width: 0;
+}
+
+.sp-bp-corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.sp-bp-corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.sp-bp-corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.sp-bp-corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.sp-bp-reticle {
+  position: relative;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-bp-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px dashed rgba(147, 197, 253, 0.72);
+}
+
+.sp-bp-h { position: absolute; width: 100%; height: 1px; background: rgba(96, 165, 250, 0.35); }
+.sp-bp-v { position: absolute; height: 100%; width: 1px; background: rgba(96, 165, 250, 0.35); }
+.sp-bp-coord {
+  position: relative;
+  padding: 2px 6px;
+  font-size: 0.6rem;
+  background: #07152b;
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+}
+
+/* #23 Refined Cyberpunk */
+.sp-cyber-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-cyber-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.sp-cyber-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-cyber-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6rem;
+  color: #9992b5;
+}
+
+.sp-cyber-row > div {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.sp-cyber-row i {
+  display: block;
+  height: 100%;
+}
+
+/* #51 Swiss Botanical / Herbarium */
+.sp-herb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-herb-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: #526558;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #cfc8b4;
+}
+
+.sp-herb-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-herb-svg {
+  width: 38px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.sp-herb-latin {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: #2d5a3d;
+}
+
+/* #52 Amber CRT Terminal */
+.sp-acrt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.64rem;
+  color: #ffb000;
+}
+
+.sp-acrt-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #4d3710;
+}
+
+.sp-acrt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sp-acrt-grid > div {
+  border: 1px solid #4d3710;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-acrt-grid span { opacity: 0.72; font-size: 0.54rem; }
+.sp-acrt-grid strong { font-size: 0.82rem; }
+.sp-acrt-line { padding-top: 2px; }
+.sp-acrt-cur { display: inline-block; width: 7px; height: 11px; background: #ffb000; vertical-align: middle; margin-left: 2px; }
+
+/* #53 Risograph Duotone Zine */
+.sp-riso-stage {
+  position: relative;
+  padding: 4px;
+}
+
+.sp-riso-blob {
+  position: absolute;
+  top: -4px;
+  right: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(255, 79, 121, 0.28);
+  pointer-events: none;
+}
+
+.sp-riso-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-riso-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 7px;
+  font-size: 0.58rem;
+  background: #ff4f79;
+  color: #fffbf3;
+  font-weight: 700;
+}
+
+.sp-riso-headline {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1e40af;
+}
+
+.sp-riso-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  color: #1e40af;
+  padding-top: 6px;
+  border-top: 2px dashed rgba(30, 64, 175, 0.45);
+}
+
+/* #54 Architectural Blueprint */
+.sp-abp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #f1f5f9;
+  font-size: 0.62rem;
+}
+
+.sp-abp-top,
+.sp-abp-foot {
+  display: flex;
+  justify-content: space-between;
+  color: #93c5fd;
+}
+
+.sp-abp-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.sp-abp-dim-top {
+  font-size: 0.58rem;
+  color: #7dd3fc;
+}
+
+.sp-abp-room {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #93c5fd;
+  background-image:
+    linear-gradient(rgba(147, 197, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 197, 253, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 10px;
+}
+
+.sp-abp-dim-side { color: #7dd3fc; font-size: 0.56rem; }
+
+/* #55 Japanese Wabi-Sabi Paper */
+.sp-wabi-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.sp-wabi-bar {
+  width: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sp-wabi-content {
+  padding-block: 4px;
+}
+
+/* #56 Kinetic Typographic Poster */
+.sp-poster-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-poster-top,
+.sp-poster-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.sp-poster-top {
+  border-bottom: 2px solid #09090b;
+  padding-bottom: 4px;
+}
+
+.sp-poster-display {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #09090b;
+  text-align: left;
+}
+
+.sp-poster-foot {
+  border-top: 2px solid #09090b;
+  padding-top: 4px;
+}
+
+/* #57 Liquid Chrome Y2K */
+.sp-chrome-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-chrome-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(148, 163, 184, 0.16) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #f8fafc;
+}
+
+.sp-chrome-pill.is-accent {
+  background: linear-gradient(135deg, #c084fc 0%, #38bdf8 100%);
+  color: #0d0b26;
+  border-color: #ffffff;
+}
+
+.sp-chrome-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sp-chrome-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sp-chrome-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #c084fc);
+}
+
+/* #58 Retro-Futuristic Cassette Deck */
+.sp-deck-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sp-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: #e5e7eb;
+}
+
+.sp-deck-vu {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.sp-deck-vu i {
+  width: 4px;
+  background: #9ca3af;
+  display: block;
+  border-radius: 1px;
+}
+
+.sp-deck-window {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: #1f242b;
+  border: 1px solid #525b69;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.sp-reel {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 3px solid #9ca3af;
+  background: #111418;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-reel i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px dashed #ea580c;
+}
+
+.is-playing .sp-reel {
+  animation: reelSpin 2.2s linear infinite;
+}
+
+@keyframes reelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sp-tape-strip {
+  flex: 1;
+  height: 3px;
+  background: #3f2b1d;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sp-deck-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sp-deck-keys button {
+  min-height: 30px;
+  border: 1px solid #525b69;
+  border-radius: 3px;
+  background: #434a56;
+  color: #f3f4f6;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #1f242b;
+}
+
+/* #59 Monochrome Newspaper Editorial */
+.sp-news-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #0a0a0a;
+}
+
+.sp-news-mast {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  padding: 3px 0;
+  border-top: 2px solid #0a0a0a;
+  border-bottom: 1px solid #0a0a0a;
+}
+
+.sp-news-headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sp-news-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #1f1f1f;
+}
+
+.sp-news-cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sp-news-cols > div:first-child {
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid #1f1f1f;
+}
+
+.sp-news-cols i {
+  display: block;
+  height: 4px;
+  background: #404040;
+  opacity: 0.45;
+}
+
+/* #60 Bio-Luminescent Deep Sea */
+.sp-sea-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-sea-nodes {
+  position: relative;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.sp-sea-nodes svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sp-sea-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.sp-sea-dot.d1 { left: 22%; top: 34%; }
+.sp-sea-dot.d2 { left: 56%; top: 44%; }
+.sp-sea-dot.d3 { left: 82%; top: 28%; }

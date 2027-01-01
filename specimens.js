@@ -139,9 +139,9 @@
       shadow: '0 18px 40px rgba(0,0,0,0.4)'
     },
     '18': {
-      mat: 'mat-mono', tag: 'MONOCHROME', archetype: 'toggle-control',
+      mat: 'mat-mono', tag: 'MONOCHROME', archetype: 'mono-clean',
       stageBg: '#F2F2F2', cardBg: '#FFFFFF', text: '#111111', muted: '#666666',
-      accent: '#111111', accent2: '#555555', border: '#D8D8D8', radius: '8px',
+      accent: '#111111', accent2: '#555555', border: '#D8D8D8', radius: '4px',
       shadow: '0 4px 14px rgba(0,0,0,0.06)'
     },
     '19': {
@@ -157,9 +157,9 @@
       shadow: '0 0 0 2px #0A0A0A'
     },
     '21': {
-      mat: 'mat-blueprint', tag: 'BLUEPRINT HUD', archetype: 'telemetry',
+      mat: 'mat-blueprint', tag: 'BLUEPRINT HUD', archetype: 'blueprint-hud',
       stageBg: '#07152B', cardBg: 'rgba(9,27,54,0.88)', text: '#E0F2FE', muted: '#7FB2E8',
-      accent: '#60A5FA', accent2: '#93C5FD', border: 'rgba(96,165,250,0.52)', radius: '4px',
+      accent: '#60A5FA', accent2: '#93C5FD', border: 'rgba(96,165,250,0.52)', radius: '2px',
       shadow: 'inset 0 0 24px rgba(96,165,250,0.14)'
     },
     '22': {
@@ -169,7 +169,7 @@
       shadow: '0 16px 34px rgba(0,0,0,0.6)'
     },
     '23': {
-      mat: 'mat-cyberpunk', tag: 'CYBERPUNK NEON', archetype: 'telemetry',
+      mat: 'mat-cyberpunk', tag: 'CYBERPUNK NEON', archetype: 'cyber-deck',
       stageBg: '#07060D', cardBg: '#0F0D1B', text: '#EEF9FF', muted: '#9992B5',
       accent: '#00E5FF', accent2: '#FF2E97', border: 'rgba(0,229,255,0.55)', radius: '2px',
       shadow: '0 0 24px rgba(0,229,255,0.22), inset 0 0 18px rgba(255,46,151,0.1)'
@@ -340,65 +340,65 @@
       orbs: ['#10B981', '#0284C7', '#6EE7B7']
     },
     '51': {
-      mat: 'mat-paper', tag: 'SWISS HERBARIUM', archetype: 'zen-editorial',
+      mat: 'mat-herbarium', tag: 'SWISS HERBARIUM', archetype: 'herbarium-card',
       stageBg: '#F5F1E6', cardBg: '#FBF8F0', text: '#1F3327', muted: '#526558',
       accent: '#2D5A3D', accent2: '#8B9D83', border: '#CFC8B4', radius: '2px',
       shadow: '0 10px 24px rgba(31,51,39,0.08)'
     },
     '52': {
-      mat: 'mat-crt', tag: 'AMBER CRT', archetype: 'terminal',
+      mat: 'mat-amber-crt', tag: 'AMBER CRT', archetype: 'amber-crt-grid',
       stageBg: '#0C0A08', cardBg: '#15110C', text: '#FFB000', muted: '#B87E00',
-      accent: '#FFCC4D', accent2: '#FFB000', border: '#4D3710', radius: '0px',
-      shadow: '0 0 0 1px rgba(255,176,0,0.22), 0 14px 32px rgba(0,0,0,0.65)'
+      accent: '#FFB000', accent2: '#FFCC4D', border: '#4D3710', radius: '0px',
+      shadow: '0 0 0 1px rgba(255,176,0,0.28), 0 14px 32px rgba(0,0,0,0.68)'
     },
     '53': {
-      mat: 'mat-swiss', tag: 'RISOGRAPH ZINE', archetype: 'swiss-grid',
+      mat: 'mat-riso', tag: 'RISOGRAPH ZINE', archetype: 'riso-zine',
       stageBg: '#FAF4EA', cardBg: '#FFFBF3', text: '#1E40AF', muted: '#3B5CC7',
       accent: '#FF4F79', accent2: '#1E40AF', border: '#1E40AF', radius: '4px',
       shadow: '4px 4px 0 #FF4F79'
     },
     '54': {
-      mat: 'mat-blueprint', tag: 'ARCH BLUEPRINT', archetype: 'telemetry',
+      mat: 'mat-arch-bp', tag: 'ARCH BLUEPRINT', archetype: 'arch-blueprint',
       stageBg: '#0B2545', cardBg: '#103159', text: '#F1F5F9', muted: '#93C5FD',
       accent: '#7DD3FC', accent2: '#93C5FD', border: 'rgba(147,197,253,0.48)', radius: '2px',
       shadow: '0 12px 28px rgba(2,12,27,0.52), inset 0 0 0 1px rgba(147,197,253,0.18)'
     },
     '55': {
-      mat: 'mat-paper', tag: 'WABI-SABI PAPER', archetype: 'zen-editorial',
+      mat: 'mat-wabi-sabi', tag: 'WABI-SABI PAPER', archetype: 'wabi-sabi-card',
       stageBg: '#F4F0E8', cardBg: '#FAF7F2', text: '#1C1917', muted: '#78716C',
       accent: '#8A5A44', accent2: '#D6CFC2', border: '#D6CFC2', radius: '6px',
       shadow: '0 10px 26px rgba(28,25,23,0.06)'
     },
     '56': {
-      mat: 'mat-kinetic', tag: 'KINETIC POSTER', archetype: 'kinetic-type',
+      mat: 'mat-poster', tag: 'KINETIC POSTER', archetype: 'poster-grid',
       stageBg: '#FFFFFF', cardBg: '#F4F4F5', text: '#09090B', muted: '#52525B',
       accent: '#E11D48', accent2: '#09090B', border: '#09090B', radius: '0px',
       shadow: '4px 4px 0 #09090B'
     },
     '57': {
-      mat: 'mat-hologram', tag: 'LIQUID CHROME Y2K', archetype: 'spatial-media',
-      stageBg: '#0D0B26', cardBg: 'rgba(255,255,255,0.12)', text: '#F1F5F9', muted: '#CBD5E1',
-      accent: '#C084FC', accent2: '#E2E8F0', border: 'rgba(226,232,240,0.46)', radius: '999px',
-      shadow: '0 16px 36px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.45)',
+      mat: 'mat-chrome-y2k', tag: 'LIQUID CHROME Y2K', archetype: 'chrome-pills',
+      stageBg: '#0D0B26', cardBg: 'rgba(255,255,255,0.11)', text: '#F1F5F9', muted: '#CBD5E1',
+      accent: '#C084FC', accent2: '#E2E8F0', border: 'rgba(226,232,240,0.5)', radius: '999px',
+      shadow: '0 16px 36px rgba(0,0,0,0.52), inset 0 1px 1px rgba(255,255,255,0.5)',
       orbs: ['#C084FC', '#38BDF8', '#E2E8F0']
     },
     '58': {
-      mat: 'mat-industrial', tag: 'CASSETTE DECK', archetype: 'hardware',
+      mat: 'mat-cassette', tag: 'CASSETTE DECK', archetype: 'cassette-deck',
       stageBg: '#2B3038', cardBg: '#373D47', text: '#F3F4F6', muted: '#9CA3AF',
       accent: '#EA580C', accent2: '#F97316', border: '#525B69', radius: '4px',
-      shadow: '0 12px 26px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)'
+      shadow: '0 14px 30px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.14)'
     },
     '59': {
-      mat: 'mat-magazine', tag: 'MONO NEWSPAPER', archetype: 'magazine',
+      mat: 'mat-newspaper', tag: 'MONO NEWSPAPER', archetype: 'newspaper-cols',
       stageBg: '#F7F5F0', cardBg: '#FFFEFB', text: '#0A0A0A', muted: '#404040',
       accent: '#0A0A0A', accent2: '#404040', border: '#1F1F1F', radius: '0px',
       shadow: '0 6px 18px rgba(0,0,0,0.08)'
     },
     '60': {
-      mat: 'mat-aurora', tag: 'DEEP SEA GLOW', archetype: 'telemetry',
-      stageBg: '#020617', cardBg: 'rgba(11,17,32,0.88)', text: '#E2E8F0', muted: '#94A3B8',
-      accent: '#06B6D4', accent2: '#7C3AED', border: 'rgba(6,182,212,0.34)', radius: '14px',
-      shadow: '0 16px 38px rgba(2,6,23,0.75), 0 0 24px rgba(6,182,212,0.12)',
+      mat: 'mat-deep-sea', tag: 'DEEP SEA GLOW', archetype: 'deep-sea-sonar',
+      stageBg: '#020617', cardBg: 'rgba(11,17,32,0.92)', text: '#E2E8F0', muted: '#94A3B8',
+      accent: '#06B6D4', accent2: '#7C3AED', border: 'rgba(6,182,212,0.38)', radius: '14px',
+      shadow: '0 16px 38px rgba(2,6,23,0.78), 0 0 24px rgba(6,182,212,0.14)',
       orbs: ['#06B6D4', '#7C3AED']
     }
   };
@@ -854,6 +854,238 @@
           <div class="sp-title" style="font-size:1.12rem;margin-top:6px;">${titleAr}</div>
           <p class="sp-sub" style="margin:4px 0 10px;">تباين تحريري مقصود، نسب طباعية فاخرة، وتفاصيل مقنّنة.</p>
           <button type="button" class="sp-btn" data-sp-ping="فتح العدد التحريري" style="background:${p.accent};color:${btnInk};">اقرأ العدد ↗</button>
+        `;
+
+      case 'mono-clean':
+        return `
+          <div class="sp-top">
+            <span class="mono" style="font-size:0.62rem;letter-spacing:0.12em;">MONO // #${num}</span>
+            <span class="mono" style="font-size:0.62rem;opacity:0.6;">B&amp;W ONLY</span>
+          </div>
+          <div class="sp-mono-list">
+            <div class="sp-mono-row">
+              <span>Grid Precision</span>
+              <button type="button" class="sp-mono-switch" role="switch" aria-checked="true" data-sp-toggle><span></span></button>
+            </div>
+            <div class="sp-mono-row">
+              <span>Zero Hue Mode</span>
+              <button type="button" class="sp-mono-switch" role="switch" aria-checked="false" data-sp-toggle><span></span></button>
+            </div>
+          </div>
+        `;
+
+      case 'blueprint-hud':
+        return `
+          <div class="sp-bp-hud">
+            <span class="sp-bp-corner tl"></span><span class="sp-bp-corner tr"></span>
+            <span class="sp-bp-corner bl"></span><span class="sp-bp-corner br"></span>
+            <div class="sp-top">
+              <span class="mono" style="font-size:0.62rem;color:${p.accent};">HUD-${num} // LOCK</span>
+              <span class="mono" style="font-size:0.62rem;opacity:0.85;">X:120 Y:48</span>
+            </div>
+            <div class="sp-bp-reticle" aria-hidden="true">
+              <span class="sp-bp-ring"></span>
+              <i class="sp-bp-h"></i><i class="sp-bp-v"></i>
+              <span class="sp-bp-coord mono">0.42mm</span>
+            </div>
+            <div class="sp-top">
+              <span style="font-size:0.82rem;font-weight:700;">${titleAr}</span>
+              <span class="mono" style="font-size:0.6rem;color:${p.accent};">SCALE 1:20</span>
+            </div>
+          </div>
+        `;
+
+      case 'cyber-deck':
+        return `
+          <div class="sp-cyber-frame">
+            <div class="sp-top">
+              <span class="mono" style="font-size:0.62rem;color:${p.accent};">NETRUNNER // ${num}</span>
+              <span class="sp-cyber-badge mono" style="background:${p.accent2};color:#07060D;">LIVE</span>
+            </div>
+            <div class="sp-title" style="font-size:0.98rem;">${titleAr}</div>
+            <div class="sp-cyber-bars mono">
+              <div class="sp-cyber-row"><span>UPLINK</span><div><i style="width:86%;background:${p.accent};"></i></div></div>
+              <div class="sp-cyber-row"><span>SYNC</span><div><i style="width:64%;background:${p.accent2};"></i></div></div>
+            </div>
+          </div>
+        `;
+
+      case 'herbarium-card':
+        return `
+          <div class="sp-herb-card">
+            <div class="sp-herb-head mono">
+              <span>PLATE NO. ${num}</span>
+              <span>FLORA ARCHIVE</span>
+            </div>
+            <div class="sp-herb-body">
+              <svg class="sp-herb-svg" viewBox="0 0 42 54" fill="none" aria-hidden="true">
+                <path d="M21 52V10" stroke="${p.accent}" stroke-width="1.3"/>
+                <path d="M21 36C12 34 9 25 14 21C18 18 21 24 21 36Z" stroke="${p.accent}" stroke-width="1.2"/>
+                <path d="M21 28C30 26 33 17 28 13C24 10 21 16 21 28Z" stroke="${p.accent}" stroke-width="1.2"/>
+                <circle cx="21" cy="7" r="3" stroke="${p.accent}" stroke-width="1.2"/>
+              </svg>
+              <div>
+                <div class="sp-herb-latin">Specimen Botanica</div>
+                <div class="sp-title" style="font-size:0.96rem;margin:2px 0;">${titleAr}</div>
+                <span class="mono" style="font-size:0.6rem;color:${p.muted};">INDEX 051 · ARCHIVAL CREAM</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+      case 'amber-crt-grid':
+        return `
+          <div class="sp-acrt-wrap mono" dir="ltr">
+            <div class="sp-acrt-head">
+              <span>TERM-52 // PHOSPHOR</span>
+              <span>80×24</span>
+            </div>
+            <div class="sp-acrt-grid">
+              <div><span>MEM</span><strong>64K</strong></div>
+              <div><span>CPU</span><strong>4.77</strong></div>
+              <div><span>HEX</span><strong>0xB0</strong></div>
+            </div>
+            <div class="sp-acrt-line">&gt; READY_<span class="sp-acrt-cur"></span></div>
+          </div>
+        `;
+
+      case 'riso-zine':
+        return `
+          <div class="sp-riso-stage">
+            <span class="sp-riso-blob" aria-hidden="true"></span>
+            <div class="sp-riso-card">
+              <span class="sp-riso-tag mono">ZINE #${num} · DUOTONE</span>
+              <div class="sp-riso-headline">${titleAr}</div>
+              <div class="sp-riso-foot mono">
+                <span>COBALT + CORAL</span>
+                <span>OFFSET PRINT</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+      case 'arch-blueprint':
+        return `
+          <div class="sp-abp-wrap mono" dir="ltr">
+            <div class="sp-abp-top">
+              <span>PLAN // #${num}</span>
+              <span>N ▲</span>
+            </div>
+            <div class="sp-abp-box">
+              <span class="sp-abp-dim-top">← 12.4m →</span>
+              <div class="sp-abp-room">
+                <span>STUDIO A</span>
+                <span class="sp-abp-dim-side">8.0m</span>
+              </div>
+            </div>
+            <div class="sp-abp-foot">
+              <span>${titleAr}</span>
+              <span>SCALE 1:50</span>
+            </div>
+          </div>
+        `;
+
+      case 'wabi-sabi-card':
+        return `
+          <div class="sp-wabi-wrap">
+            <div class="sp-wabi-bar" style="background:${p.accent};"></div>
+            <div class="sp-wabi-content">
+              <span class="mono" style="font-size:0.6rem;color:${p.muted};letter-spacing:0.14em;">WABI · ${num}</span>
+              <div class="sp-title" style="font-size:1.02rem;margin:6px 0 4px;">${titleAr}</div>
+              <p class="sp-sub" style="margin:0;line-height:1.6;">هدوء الورق الطبيعي وفراغ تنفّس دافئ.</p>
+            </div>
+          </div>
+        `;
+
+      case 'poster-grid':
+        return `
+          <div class="sp-poster-wrap">
+            <div class="sp-poster-top mono">
+              <span>POSTER / ${num}</span>
+              <span style="color:${p.accent};">2027</span>
+            </div>
+            <div class="sp-poster-display" dir="ltr">TYPE<span style="color:${p.accent};">.</span></div>
+            <div class="sp-poster-foot">
+              <span>${titleAr}</span>
+              <span class="mono" style="color:${p.accent};">→</span>
+            </div>
+          </div>
+        `;
+
+      case 'chrome-pills':
+        return `
+          <div class="sp-chrome-wrap">
+            <div class="sp-top">
+              <span class="sp-chrome-pill mono">CHROME // ${num}</span>
+              <span class="sp-chrome-pill is-accent mono">Y2K ✦</span>
+            </div>
+            <div class="sp-chrome-title">${titleAr}</div>
+            <div class="sp-chrome-bar">
+              <span class="sp-chrome-dot"></span>
+              <span class="mono" style="font-size:0.62rem;">LIQUID SPECULAR</span>
+            </div>
+          </div>
+        `;
+
+      case 'cassette-deck':
+        return `
+          <div class="sp-deck-wrap">
+            <div class="sp-deck-head mono" dir="ltr">
+              <span>DECK-${num}</span>
+              <span class="sp-deck-vu">
+                <i style="height:45%;"></i><i style="height:82%;background:${p.accent};"></i><i style="height:66%;"></i><i style="height:95%;background:${p.accent};"></i><i style="height:50%;"></i>
+              </span>
+              <span>VU +2dB</span>
+            </div>
+            <div class="sp-deck-window">
+              <span class="sp-reel" data-sp-reel><i></i></span>
+              <span class="sp-tape-strip" aria-hidden="true"></span>
+              <span class="sp-reel" data-sp-reel><i></i></span>
+            </div>
+            <div class="sp-deck-keys mono" dir="ltr">
+              <button type="button" data-sp-ping="إرجاع الشريط">◄◄</button>
+              <button type="button" class="is-play" data-sp-play aria-pressed="false" style="background:${p.accent};color:#FFF;">▶</button>
+              <button type="button" data-sp-ping="إيقاف الشريط">■</button>
+            </div>
+          </div>
+        `;
+
+      case 'newspaper-cols':
+        return `
+          <div class="sp-news-wrap">
+            <div class="sp-news-mast mono">
+              <span>VOL. LX · NO.${num}</span>
+              <span>DAILY EDITION</span>
+            </div>
+            <div class="sp-news-headline">${titleAr}</div>
+            <div class="sp-news-cols">
+              <div><i style="width:100%;"></i><i style="width:92%;"></i><i style="width:76%;"></i></div>
+              <div><i style="width:100%;"></i><i style="width:86%;"></i><i style="width:68%;"></i></div>
+            </div>
+          </div>
+        `;
+
+      case 'deep-sea-sonar':
+        return `
+          <div class="sp-sea-wrap">
+            <div class="sp-top">
+              <span class="mono" style="font-size:0.62rem;color:${p.accent};">DEPTH 3,840m</span>
+              <span class="mono" style="font-size:0.62rem;color:${p.accent2};">● BIO-LINK</span>
+            </div>
+            <div class="sp-sea-nodes" aria-hidden="true">
+              <span class="sp-sea-dot d1" style="background:${p.accent};box-shadow:0 0 12px ${p.accent};"></span>
+              <span class="sp-sea-dot d2" style="background:${p.accent2};box-shadow:0 0 14px ${p.accent2};"></span>
+              <span class="sp-sea-dot d3" style="background:${p.accent};box-shadow:0 0 10px ${p.accent};"></span>
+              <svg viewBox="0 0 240 44" fill="none">
+                <path d="M0 30 Q45 10 90 26 T180 18 T240 24" stroke="${p.accent}" stroke-width="1.6" stroke-opacity="0.8"/>
+                <path d="M0 36 Q60 22 120 34 T240 20" stroke="${p.accent2}" stroke-width="1.2" stroke-opacity="0.65"/>
+              </svg>
+            </div>
+            <div class="sp-top">
+              <span style="font-size:0.84rem;font-weight:700;">${titleAr}</span>
+              <span class="mono" style="font-size:0.6rem;opacity:0.75;">2.1°C · 384 ATM</span>
+            </div>
+          </div>
         `;
 
       default:
