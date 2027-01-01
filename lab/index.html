@@ -503,54 +503,97 @@
     .pv-body { margin: 0; font-size: 0.85rem; line-height: 1.62; }
     .pv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
 
-    /* Mobile Natural Flow — Zero Overlap or Clipping at 360px-390px */
+    /* Mobile Natural Flow — Zero Overlap, Zero Horizontal Overflow at 360px-390px */
     @media (max-width: 959px) {
       html, body {
         height: auto;
         min-height: 100dvh;
+        max-width: 100vw;
+        overflow-x: hidden;
         overflow-y: auto;
       }
       .workbench {
         height: auto;
         min-height: 100dvh;
-        overflow: visible;
+        max-width: 100vw;
+        overflow-x: hidden;
+        overflow-y: visible;
       }
       .studio {
         height: auto;
+        max-width: 100vw;
         display: flex;
         flex-direction: column;
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: visible;
       }
       .stage {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         height: auto;
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: visible;
         padding: 12px 12px 16px;
       }
       .stage-canvas {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         height: auto;
         min-height: auto;
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: visible;
         padding: 18px 14px 16px;
         gap: 20px;
         justify-content: flex-start;
       }
       .preview-card {
+        width: 100%;
         max-width: 100%;
+        box-sizing: border-box;
         margin-block: 0;
         padding-bottom: 18px;
         gap: 14px;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+      .preview-card .pv-title,
+      .preview-card .pv-body,
+      .preview-card .pv-badge {
+        white-space: normal;
+        overflow-wrap: break-word;
       }
       .stage-meta-bar {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        overflow-x: auto;
         padding-top: 8px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
       }
+      .swatches-scroll,
+      .swatches-row {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
       .dock {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         height: auto;
         max-height: none;
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: visible;
       }
       .insp-body {
-        overflow: visible;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: visible;
       }
     }
     .pv-cta { display: inline-flex; align-items: center; justify-content: center; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 0; cursor: pointer; transition: transform var(--pv-dur, 240ms) var(--pv-ease, ease); }
